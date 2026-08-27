@@ -1,0 +1,245 @@
+{
+  "solver": "TPDR-MILP-Gurobi-canonical-audited",
+  "model_version": "tpdr-milp-1.0.1-canonical-audited",
+  "solver_file_sha256": "f9d381dd067ecab2300dbbd929d09fd0c865eb85bbde5658f52ce019870dc85c",
+  "model_builder_file_sha256": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+  "solver_configuration_equivalence": "optimization parameters match tpdr-milp-1.0.0; only canonical postsolve reporting is added",
+  "search_controls": {
+    "feasibility_tolerance": 1e-06,
+    "integrality_tolerance": 1e-05,
+    "numeric_focus": 0,
+    "integrality_focus": 0,
+    "mip_gap": 0.0
+  },
+  "instance_id": "hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed203",
+  "instance_hash": "702f964dfbf579c780fc1374bae7d1ef4fb8a999ea95f57b20c859a433e713e0",
+  "instance_file_sha256": "cec6cc19c2404c59a093023ec834fb07f1ab29f17edc72df2ee71f9637ce8087",
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\gate2a_optimality\\hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed203.json",
+  "customers": 5,
+  "stage1_machines": 2,
+  "stage2_machines": 2,
+  "delivery_vehicles": 4,
+  "resource_mapping": "P1=main, P2=sub, V=main+sub",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 362.94130646729866,
+  "best_bound": 362.9413064672986,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 7.796999931335449,
+  "wall_elapsed_seconds": 7.829222399988794,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 203,
+  "node_count": 7756.0,
+  "solution_count": 10,
+  "variables": 313,
+  "binary_variables": 244,
+  "constraints": 695,
+  "horizon_bound": 1165.891486968418,
+  "big_m": 1279.5400681298208,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "error": "",
+  "gurobi_objective": 362.9413064672986,
+  "canonical_objective_adjustment": 5.684341886080802e-14,
+  "canonical_objective_tolerance": 1e-06,
+  "optimality_claim_withdrawn": false,
+  "solution": {
+    "machine_schedule": {
+      "stage_1": {
+        "p1_0": [
+          {
+            "customer": "c2",
+            "start": 0.0,
+            "finish": 49.0,
+            "duration": 49.0
+          },
+          {
+            "customer": "c1",
+            "start": 49.0,
+            "finish": 96.0,
+            "duration": 47.0
+          }
+        ],
+        "p1_1": [
+          {
+            "customer": "c3",
+            "start": 0.0,
+            "finish": 46.0,
+            "duration": 46.0
+          },
+          {
+            "customer": "c4",
+            "start": 46.0,
+            "finish": 95.0,
+            "duration": 49.0
+          },
+          {
+            "customer": "c0",
+            "start": 95.0,
+            "finish": 142.0,
+            "duration": 47.0
+          }
+        ]
+      },
+      "stage_2": {
+        "p2_0": [
+          {
+            "customer": "c3",
+            "start": 46.0,
+            "finish": 96.0,
+            "duration": 50.0
+          },
+          {
+            "customer": "c4",
+            "start": 96.0,
+            "finish": 150.0,
+            "duration": 54.0
+          },
+          {
+            "customer": "c0",
+            "start": 150.0,
+            "finish": 191.0,
+            "duration": 41.0
+          }
+        ],
+        "p2_1": [
+          {
+            "customer": "c2",
+            "start": 49.0,
+            "finish": 98.0,
+            "duration": 49.0
+          },
+          {
+            "customer": "c1",
+            "start": 98.0,
+            "finish": 150.0,
+            "duration": 52.0
+          }
+        ]
+      }
+    },
+    "routes": {
+      "v_0": [
+        "c0"
+      ],
+      "v_1": [
+        "c2",
+        "c3"
+      ],
+      "v_2": [
+        "c1"
+      ],
+      "v_3": [
+        "c4"
+      ]
+    },
+    "selected_arcs": {
+      "v_0": [
+        [
+          "o",
+          "c0"
+        ],
+        [
+          "c0",
+          "op"
+        ]
+      ],
+      "v_1": [
+        [
+          "o",
+          "c2"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c3",
+          "op"
+        ]
+      ],
+      "v_2": [
+        [
+          "o",
+          "c1"
+        ],
+        [
+          "c1",
+          "op"
+        ]
+      ],
+      "v_3": [
+        [
+          "o",
+          "c4"
+        ],
+        [
+          "c4",
+          "op"
+        ]
+      ]
+    },
+    "vehicle_timing": {
+      "v_0": {
+        "used": true,
+        "departure": 191.0,
+        "return": 303.0714058089752,
+        "arrivals": {
+          "c0": 247.0357029044876
+        }
+      },
+      "v_1": {
+        "used": true,
+        "departure": 98.0,
+        "return": 325.297287328328,
+        "arrivals": {
+          "c2": 199.11874208078342,
+          "c3": 211.64870616692508
+        }
+      },
+      "v_2": {
+        "used": true,
+        "departure": 150.0,
+        "return": 338.0957203128237,
+        "arrivals": {
+          "c1": 244.04786015641184
+        }
+      },
+      "v_3": {
+        "used": true,
+        "departure": 150.0,
+        "return": 362.94130646729866,
+        "arrivals": {
+          "c4": 256.47065323364933
+        }
+      }
+    },
+    "customer_vehicle": {
+      "c0": "v_0",
+      "c1": "v_2",
+      "c2": "v_1",
+      "c3": "v_1",
+      "c4": "v_3"
+    },
+    "makespan": 362.94130646729866,
+    "timing_policy": "earliest feasible times for the MILP discrete incumbent"
+  },
+  "solution_validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "parallel_workers": 20,
+  "execution_mode": "within_stage_parallel",
+  "completed_at_utc": "2026-08-25T11:11:56.461879+00:00"
+}

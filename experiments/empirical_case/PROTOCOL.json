@@ -1,0 +1,196 @@
+{
+  "protocol_name": "literature_calibrated_overlap_allowed_case",
+  "protocol_version": "1.0.1",
+  "frozen_date": "2026-08-25",
+  "status": "experiment_in_progress_design_frozen_execution_not_started",
+  "purpose": "Describe HPRP-ITS behaviour on published routing inputs under literature-derived support-dissolution scenarios.",
+  "claim_type": "literature-calibrated case experiment",
+  "sources": {
+    "geometry": {
+      "name": "Thingi10K",
+      "url": "https://github.com/Thingi10K/Thingi10K",
+      "role": "geometry and model-level metadata only"
+    },
+    "routing": {
+      "name": "Wang et al. MoP-VRP Copenhagen-based instances",
+      "doi": "https://doi.org/10.5281/zenodo.4835755",
+      "role": "customer and travel inputs only"
+    },
+    "sub_stage": {
+      "name": "Lusic et al. fluid-based support removal",
+      "doi": "https://doi.org/10.1016/j.procir.2015.12.002",
+      "role": "measured scenario times, not part-specific predictions"
+    }
+  },
+  "operational_scope": {
+    "main_stage": "slicer-estimated material-extrusion build with soluble support",
+    "sub_stage": "enclosed fluid-based dissolution of soluble internal support",
+    "overlap_allowed": true,
+    "stationary_only_variant": false,
+    "handover_duration_minutes": 0,
+    "excluded_operations": [
+      "loading",
+      "rinsing",
+      "drying",
+      "inspection",
+      "packaging",
+      "CNC milling",
+      "manual assembly",
+      "sterilisation"
+    ]
+  },
+  "part_selection": {
+    "selection_seed": 20260825,
+    "target_count": 100,
+    "coordinate_unit_assumption": "millimetres",
+    "orientation": "original_file_orientation",
+    "rescaling_allowed": false,
+    "manual_rotation_allowed": false,
+    "licences": ["CC0", "CC BY", "CC BY-SA"],
+    "required_tags": [
+      "bracket", "mount", "adapter", "clamp", "housing", "gear",
+      "pulley", "hinge", "connector", "fixture", "knob", "handle",
+      "hook", "tool", "replacement", "spare part"
+    ],
+    "excluded_tags": [
+      "weapon", "gun", "rifle", "pistol", "knife", "medical implant",
+      "human", "character", "logo", "trademark"
+    ],
+    "selection_order": "ascending_sha256(selection_seed || immutable_file_id)",
+    "visual_rejection_reasons": ["corrupt_geometry", "prohibited_content"],
+    "replacement_rule": "next_eligible_in_frozen_hash_order"
+  },
+  "slicing": {
+    "planned_software": "PrusaSlicer",
+    "profile_type": "generic_dual_material_with_soluble_support",
+    "observed_time_claim": false,
+    "exact_version_required_before_execution": true,
+    "executable_hash_required_before_execution": true,
+    "profile_hash_required_before_execution": true
+  },
+  "sub_stage_configurations_minutes": {
+    "F1": [24.0, 26.0, 28.5, 82.0],
+    "F2": [34.0, 35.0, 36.5, 72.0],
+    "F3": [35.0, 38.0, 41.0, 134.0],
+    "F4": [40.5, 48.0, 50.5, 162.5]
+  },
+  "archetype_assignment": {
+    "geometry_classifier_used": false,
+    "order": "ascending_sha256(source_instance_id || part_id || assignment_replicate)",
+    "class": "index_mod_4",
+    "rotation": "starting_class_rotates_across_five_blocks",
+    "support_volume_scaling": false
+  },
+  "instance_design": {
+    "customer_sizes": [25, 50, 99],
+    "blocks_per_size": 5,
+    "deduplicate_spatial_records_by": "sha256(customer_ids || travel_matrix)",
+    "fallback_block_type": "deterministic_part_to_location_assignment_replicate",
+    "transfer_count_rule": "ceil(customer_count/5)",
+    "transfer_selection": "deterministic_PAM_k_medoids_no_random_restart_customer_id_tiebreak",
+    "reference_day_minutes": 600,
+    "main_fleet_rule": "max_over_blocks(ceil(sum(p_main)/600))",
+    "sub_fleet_rule": "max_over_blocks_and_F1_F4(ceil(sum(p_sub)/600))"
+  },
+  "solver_design": {
+    "method": "HPRP-ITS_LNS",
+    "comparison_method": null,
+    "configuration": "frozen_Gate_1_selected_configuration",
+    "time_limit_seconds": 300,
+    "search_seeds": [0, 1, 2, 3, 4],
+    "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+    "resource_policy_sha256": "e76050bfb1ab8bc50254996d56ddaf2a10ff0557baab324c4a6a4cde337c6ac3",
+    "pipeline_file_sha256": "6865049a2dca678bce5b0c09e41b4429149a541de481a7f5c351293ccec1e51e",
+    "parallel_support_file_sha256": "4ac90e22f68bf7f49401197db121c0164a2ad5b1d51a0e471599bce99f630a95",
+    "execution_mode": "within_stage_parallel",
+    "parallel_workers": 20,
+    "processes_per_run": 1,
+    "cpu_threads_per_run": 1,
+    "parameter_tuning_allowed": false,
+    "planned_full_runs": 300,
+    "planned_technical_pilot_runs": 12
+  },
+  "outcomes": {
+    "primary": "median_makespan_over_five_search_seeds",
+    "secondary": [
+      "total_travel_time",
+      "fleet_specific_travel_time",
+      "main_utilisation",
+      "sub_utilisation",
+      "main_handover_waiting",
+      "sub_handover_waiting",
+      "overlap_minutes",
+      "overlap_ratio",
+      "vehicle_completion_times",
+      "runtime",
+      "seed_dispersion",
+      "feasibility_validation_status"
+    ],
+    "population_p_values": false,
+    "best_run_main_claim": false
+  },
+  "visualisation": {
+    "manuscript_figures": [
+      {
+        "name": "complete_design_summary",
+        "coverage": "all_60_data_cells",
+        "aggregation": "median_over_five_search_seeds_with_raw_block_values",
+        "metrics": [
+          "makespan",
+          "main_handover_waiting",
+          "sub_handover_waiting",
+          "main_utilisation",
+          "sub_utilisation",
+          "overlap_ratio"
+        ],
+        "missing_cells_shown": true
+      },
+      {
+        "name": "representative_route_timeline",
+        "eligible_customer_size": 50,
+        "cell_rule": "medoid_minimum_L1_distance_to_componentwise_median_of_robustly_scaled_makespan_waiting_utilisation_overlap",
+        "cell_tie_break": "lexicographically_smallest_scenario_id",
+        "run_rule": "median_makespan_search_seed",
+        "run_tie_break": "smallest_search_seed",
+        "panels": ["route_map", "synchronised_vehicle_timeline"]
+      }
+    ],
+    "data_source": "independently_validated_decoded_schedules_only",
+    "required_exports": ["SVG", "PDF", "drawio", "source_CSV_or_JSON", "figure_manifest"],
+    "drawio_allowed_changes": ["labels", "legend_placement", "panel_composition"],
+    "drawio_prohibited_changes": ["routes", "event_times", "scales", "numerical_values"],
+    "manual_case_selection": false
+  },
+  "exclusion_policy": {
+    "performance_based_exclusion": false,
+    "failed_run_replaced_by_new_seed": false,
+    "all_exclusions_require_reason_code": true,
+    "software_fix_requires_versioned_rerun_of_affected_cells": true
+  },
+  "prohibited_claims": [
+    "observed field performance",
+    "real-world empirical validation",
+    "exact part-specific processing time",
+    "physical validation of processing while moving",
+    "economic feasibility or investment value",
+    "general architecture superiority",
+    "population-level generalisation",
+    "LNS optimality or near-optimality on these cases"
+  ],
+  "technical_revision": {
+    "date": "2026-08-25",
+    "reason": "Added content-level verification of retained G-code and transformed-instance files and exact use of the published travel matrix.",
+    "experimental_factor_change": false,
+    "performance_execution_started_before_revision": false
+  },
+  "execution_prerequisites": [
+    "source_archive_hash",
+    "selected_part_manifest_hash",
+    "slicer_executable_hash",
+    "slicer_profile_hash",
+    "transformed_instance_manifest_hash",
+    "solver_release_hash",
+    "validator_release_hash",
+    "technical_pilot_pass"
+  ]
+}

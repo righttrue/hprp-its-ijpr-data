@@ -1,0 +1,57 @@
+{
+  "protocol_id": "hprp-its-lns-ablation-v1",
+  "frozen_before_execution": true,
+  "code_release": "1.0.0",
+  "solver_version": "hprp-its-lns-1.0.0",
+  "solver_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+  "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+  "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03",
+  "instance_schema_version": 4,
+  "run_seconds": 30.0,
+  "search_seeds": [0, 1, 2, 3, 4],
+  "task_order_seed": 20260813,
+  "physical_core_workers": 20,
+  "instance_design": {
+    "customer_counts": [10, 20, 30],
+    "data_seeds": [110, 111, 112, 113, 114, 115, 116, 117, 118, 119],
+    "vehicle_ratio_pair": [0.25, 0.25],
+    "transfer_ratio": 0.25,
+    "production_scale": 0.5,
+    "processing_std": 10.0,
+    "expected_instances": 30
+  },
+  "base_search_config": {
+    "iterations": 1000000000,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true
+  },
+  "variants": [
+    {"id": "A00_full_selected", "overrides": {}},
+    {"id": "A01_no_activation", "overrides": {"activation_probability": 0.0}},
+    {"id": "A02_no_d_relocate", "overrides": {"d_relocate_probability": 0.0}},
+    {"id": "A03_no_structural_moves", "overrides": {"activation_probability": 0.0, "d_relocate_probability": 0.0}},
+    {"id": "A04_no_order_local_search", "overrides": {"local_search_passes": 0}},
+    {"id": "A05_no_repair_noise", "overrides": {"repair_noise": 0.0}},
+    {"id": "A06_near_greedy_acceptance", "overrides": {"initial_worse_fraction": 1e-09, "initial_acceptance_probability": 1e-06, "final_temperature_ratio": 0.001}}
+  ],
+  "analysis": {
+    "reference_variant": "A00_full_selected",
+    "paired_block": "instance_id x search_seed",
+    "tolerance": 1e-08,
+    "primary_metric": "paired objective reduction of the full selected configuration relative to each ablation, percent",
+    "interpretation": "positive values favour the full selected configuration; zero values are ties within tolerance",
+    "multiplicity_note": "Ablation results are diagnostic and effect-size led; confirmatory claims require multiplicity-aware inference."
+  },
+  "gate_rule": "All 1050 runs must complete with valid=true and the frozen solver, generator, and selected-configuration hashes must match."
+}

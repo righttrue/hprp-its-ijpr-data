@@ -1,0 +1,43 @@
+{
+  "protocol_id": "hprp-its-gate2b-compact100-screening-v1",
+  "frozen_before_execution": true,
+  "code_release": "1.0.0",
+  "instance_schema_version": 4,
+  "task_order_seed": 20260814,
+  "frozen_components": {
+    "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+    "lns_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+    "milp_sha256": "ed9147eeef0c7d9a26e5c229e345deffb83a32028775aaef7049aeaee57ea875",
+    "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03"
+  },
+  "instance_design": {
+    "profile": "compact100",
+    "design_mode": "compact_fractional",
+    "customer_counts": [6, 10, 20, 30],
+    "vehicle_ratio_pairs": [[0.10, 0.10], [0.30, 0.30], [0.50, 0.50], [0.10, 0.50], [0.50, 0.10], [0.30, 0.50]],
+    "transfer_ratios": [0.10, 0.25, 0.50],
+    "production_scales": [0.10, 0.25, 0.50, 1.00],
+    "processing_stds": [10.0],
+    "data_seeds": [40, 41, 42],
+    "expected_instances": 96
+  },
+  "milp": {"seconds": 3600.0, "threads": 1, "solver_seed_rule": "data_seed", "target_mip_gap": 0.0},
+  "lns": {"seconds": 300.0, "search_seeds": [0, 1, 2], "processes_per_run": 1, "selected_candidate_id": "C03_repair_low_noise"},
+  "execution_policy": {
+    "physical_core_workers": 20,
+    "milp_and_lns_stages_separate": true,
+    "within_stage_parallel_runs": true,
+    "runtime_interpretation": "descriptive under a fixed 20-worker parallel load; no direct speed claim"
+  },
+  "screening_analysis": {
+    "status": "exploratory screening, not confirmatory inference",
+    "instance_response": "log of the best available feasible makespan from the MILP incumbent and three LNS runs",
+    "algorithm_responses": ["best-LNS versus MILP-incumbent percent difference", "combined certified gap using the MILP lower bound", "three-seed LNS coefficient of variation"],
+    "standardized_main_effects": ["log_customers", "actual_main_vehicle_ratio", "actual_sub_vehicle_ratio", "actual_transfer_ratio", "log_production_scale"],
+    "candidate_interactions": ["log_customers:actual_main_vehicle_ratio", "log_customers:actual_sub_vehicle_ratio", "log_customers:log_production_scale", "actual_main_vehicle_ratio:actual_sub_vehicle_ratio", "actual_transfer_ratio:log_production_scale"],
+    "carry_forward_rule": "carry main effects with absolute standardized coefficient >= 0.10 and interactions >= 0.05 into interpretation of the preregistered Gate 2-C full grid; report all coefficients regardless of threshold",
+    "caution": "transfer ratio and data seed are cycled through the fractional design; no Gate 2-B coefficient is labelled confirmatory"
+  },
+  "comparison": {"absolute_tolerance": 1e-06, "relative_tolerance": 1e-08},
+  "gate_rule": "All 96 MILP records and all 288 structurally valid LNS records must be present; missing MILP incumbents are reported but do not fail the gate."
+}

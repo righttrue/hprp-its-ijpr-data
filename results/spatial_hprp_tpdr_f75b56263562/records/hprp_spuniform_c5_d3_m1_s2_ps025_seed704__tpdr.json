@@ -1,0 +1,229 @@
+{
+  "solver": "TPDR-MILP-Gurobi-canonical-audited",
+  "model_version": "tpdr-milp-1.0.1-canonical-audited",
+  "solver_file_sha256": "f9d381dd067ecab2300dbbd929d09fd0c865eb85bbde5658f52ce019870dc85c",
+  "model_builder_file_sha256": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+  "solver_configuration_equivalence": "optimization parameters match tpdr-milp-1.0.0; only canonical postsolve reporting is added",
+  "search_controls": {
+    "feasibility_tolerance": 1e-06,
+    "integrality_tolerance": 1e-05,
+    "numeric_focus": 0,
+    "integrality_focus": 0,
+    "mip_gap": 0.0
+  },
+  "instance_id": "hprp_spuniform_c5_d3_m1_s2_ps025_seed704",
+  "instance_hash": "a6e9f2d808ca7e9a4b9b2dbf0489481bf264c24b7de500c3fca43c2abe4618ba",
+  "instance_file_sha256": "4a7aa53ab8d935b21aca929fd4542f640913731da5167011ee66e032c6d17d71",
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\spatial_hprp_tpdr_201d7f335478\\hprp_spuniform_c5_d3_m1_s2_ps025_seed704.json",
+  "customers": 5,
+  "stage1_machines": 1,
+  "stage2_machines": 2,
+  "delivery_vehicles": 3,
+  "resource_mapping": "P1=main, P2=sub, V=main+sub",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 202.86181383134664,
+  "best_bound": 202.86181381096037,
+  "mip_gap_pct": 1.004933679325665e-08,
+  "runtime_seconds": 3.498999834060669,
+  "wall_elapsed_seconds": 3.5173252999957185,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 704,
+  "node_count": 6022.0,
+  "solution_count": 10,
+  "variables": 240,
+  "binary_variables": 183,
+  "constraints": 530,
+  "horizon_bound": 806.4659989723823,
+  "big_m": 900.210332134446,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "error": "",
+  "gurobi_objective": 202.86181381096037,
+  "canonical_objective_adjustment": 2.0386266896821326e-08,
+  "canonical_objective_tolerance": 1e-06,
+  "optimality_claim_withdrawn": false,
+  "solution": {
+    "machine_schedule": {
+      "stage_1": {
+        "p1_0": [
+          {
+            "customer": "c1",
+            "start": 0.0,
+            "finish": 24.0,
+            "duration": 24.0
+          },
+          {
+            "customer": "c4",
+            "start": 24.0,
+            "finish": 47.0,
+            "duration": 23.0
+          },
+          {
+            "customer": "c2",
+            "start": 47.0,
+            "finish": 75.0,
+            "duration": 28.0
+          },
+          {
+            "customer": "c0",
+            "start": 75.0,
+            "finish": 97.0,
+            "duration": 22.0
+          },
+          {
+            "customer": "c3",
+            "start": 97.0,
+            "finish": 121.0,
+            "duration": 24.0
+          }
+        ]
+      },
+      "stage_2": {
+        "p2_0": [
+          {
+            "customer": "c0",
+            "start": 97.0,
+            "finish": 124.0,
+            "duration": 27.0
+          },
+          {
+            "customer": "c3",
+            "start": 124.0,
+            "finish": 148.0,
+            "duration": 24.0
+          }
+        ],
+        "p2_1": [
+          {
+            "customer": "c1",
+            "start": 24.0,
+            "finish": 50.0,
+            "duration": 26.0
+          },
+          {
+            "customer": "c4",
+            "start": 50.0,
+            "finish": 73.0,
+            "duration": 23.0
+          },
+          {
+            "customer": "c2",
+            "start": 75.0,
+            "finish": 98.0,
+            "duration": 23.0
+          }
+        ]
+      }
+    },
+    "routes": {
+      "v_0": [
+        "c3",
+        "c0"
+      ],
+      "v_1": [
+        "c2"
+      ],
+      "v_2": [
+        "c4",
+        "c1"
+      ]
+    },
+    "selected_arcs": {
+      "v_0": [
+        [
+          "o",
+          "c3"
+        ],
+        [
+          "c3",
+          "c0"
+        ],
+        [
+          "c0",
+          "op"
+        ]
+      ],
+      "v_1": [
+        [
+          "o",
+          "c2"
+        ],
+        [
+          "c2",
+          "op"
+        ]
+      ],
+      "v_2": [
+        [
+          "o",
+          "c4"
+        ],
+        [
+          "c4",
+          "c1"
+        ],
+        [
+          "c1",
+          "op"
+        ]
+      ]
+    },
+    "vehicle_timing": {
+      "v_0": {
+        "used": true,
+        "departure": 148.0,
+        "return": 191.01881310599023,
+        "arrivals": {
+          "c3": 163.0,
+          "c0": 182.4164878389476
+        }
+      },
+      "v_1": {
+        "used": true,
+        "departure": 98.0,
+        "return": 202.86181383134664,
+        "arrivals": {
+          "c2": 150.43090691567332
+        }
+      },
+      "v_2": {
+        "used": true,
+        "departure": 73.0,
+        "return": 186.30208784259924,
+        "arrivals": {
+          "c4": 110.94733192202055,
+          "c1": 144.96203462541047
+        }
+      }
+    },
+    "customer_vehicle": {
+      "c0": "v_0",
+      "c1": "v_2",
+      "c2": "v_1",
+      "c3": "v_0",
+      "c4": "v_2"
+    },
+    "makespan": 202.86181383134664,
+    "timing_policy": "earliest feasible times for the MILP discrete incumbent"
+  },
+  "solution_validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "experiment_id": "spatial_hprp_tpdr_f75b56263562",
+  "protocol_hash": "ddc6d47a8d7b9cf4059255109c728a9718820d4a13aa5b53885fc67ba355a633",
+  "model_kind": "tpdr",
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "parallel_workers": 20,
+  "execution_mode": "within_stage_parallel",
+  "completed_at_utc": "2026-08-26T04:13:49.314908+00:00"
+}

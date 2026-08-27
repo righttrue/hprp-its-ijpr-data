@@ -1,0 +1,26 @@
+{
+  "status": "VERIFIED",
+  "audited_at": "2026-08-26",
+  "selected_solver_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+  "compatible_solver_sha256": "aec12b52c5d633a32d9a0e3abce594796ea8aa844d662412f0a393bdac75a79a",
+  "scope": "input_loader_extension_with_optional_travel_time",
+  "accepted_input_modes": [
+    "euclidean",
+    "explicit_travel_time"
+  ],
+  "change_classification": "input-loader extension only",
+  "justification": "The compatible solver adds optional support for an explicit travel_time matrix. When that field is absent, the Euclidean calculation is unchanged; when it is present, only the distance lookup changes to the supplied matrix. Construction, neighbourhood, acceptance, decoder, stopping logic, and the Gate-1-selected SearchConfig are unchanged in both modes.",
+  "evidence": {
+    "source_diff": "Only ProblemData.travel_time loading and the conditional distance lookup were added; no construction, neighborhood, acceptance, decoder, or stopping logic changed.",
+    "gate1_calibration_instances_checked": 30,
+    "lns_budget_instances_checked": 15,
+    "sequential_35_instances_checked": 35,
+    "explicit_travel_time_instances_found_in_calibration_sets": 0,
+    "empirical_explicit_travel_time_instances_checked": 60,
+    "empirical_matrix_file_and_content_hashes_checked": 60,
+    "empirical_matrix_symmetry_checks_passed": 60,
+    "empirical_initial_solution_and_dag_checks_passed": 60,
+    "performance_records_created_before_scope_correction": 0
+  },
+  "rejection_rule": "Reject any solver hash other than the two recorded hashes, any input mode outside the two recorded modes, or any record that does not preserve the complete Gate-1-selected SearchConfig apart from the registered time limit and search seed."
+}

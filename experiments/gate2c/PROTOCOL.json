@@ -1,0 +1,71 @@
+{
+  "protocol_id": "hprp-its-gate2c-independent-confirmation-v1",
+  "frozen_before_execution": true,
+  "code_release": "1.0.0",
+  "instance_schema_version": 4,
+  "task_order_seed": 20260815,
+  "frozen_components": {
+    "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+    "lns_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+    "milp_sha256": "ed9147eeef0c7d9a26e5c229e345deffb83a32028775aaef7049aeaee57ea875",
+    "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03"
+  },
+  "instance_design": {
+    "profile": "gate2c_confirmation",
+    "design_mode": "full_factorial",
+    "customer_counts": [10, 20, 30],
+    "fleet_configurations": {
+      "balanced": [0.30, 0.30],
+      "main_constrained": [0.10, 0.50],
+      "sub_constrained": [0.50, 0.10]
+    },
+    "vehicle_ratio_pairs": [[0.30, 0.30], [0.10, 0.50], [0.50, 0.10]],
+    "transfer_ratios": [0.10, 0.50],
+    "production_scales": [0.10, 1.00],
+    "processing_stds": [10.0],
+    "data_seeds": [300, 301, 302, 303, 304],
+    "expected_instances": 180,
+    "pairing": "coordinates and unscaled processing draws are shared within customer-count and data-seed blocks"
+  },
+  "milp": {
+    "seconds": 3600.0,
+    "threads": 1,
+    "solver_seed_rule": "data_seed",
+    "target_mip_gap": 0.0,
+    "selection_rule": "all n=10 and n=20 cells plus all 12 n=30 factorial cells at data_seed=302",
+    "expected_runs": 132
+  },
+  "lns": {
+    "seconds": 300.0,
+    "search_seeds": [0, 1, 2],
+    "processes_per_run": 1,
+    "selected_candidate_id": "C03_repair_low_noise",
+    "expected_runs": 540
+  },
+  "execution_policy": {
+    "physical_core_workers": 20,
+    "milp_and_lns_stages_separate": true,
+    "within_stage_parallel_runs": true,
+    "runtime_interpretation": "descriptive under a fixed 20-worker parallel load; no direct speed claim"
+  },
+  "confirmatory_analysis": {
+    "primary_response": "log of the within-instance median makespan over the three valid LNS runs",
+    "estimand": "geometric percent change, 100*(exp(mean paired log contrast)-1)",
+    "cluster": "data_seed",
+    "interval": "deterministic 10000-resample percentile bootstrap over the five data-seed clusters",
+    "bootstrap_seed": 20260816,
+    "confirmation_rule": "a carried-forward term is directionally replicated only when its prespecified contrast has the Gate 2-B direction and its cluster-bootstrap 95% interval excludes zero",
+    "multiplicity_policy": "all seven prespecified contrasts and intervals are reported; no confirmatory p-values are claimed with five independent seed clusters",
+    "prespecified_contrasts": [
+      {"id": "main_constraint", "definition": "main_constrained minus balanced", "expected_direction": "positive", "screen_term": "actual_main_vehicle_ratio"},
+      {"id": "sub_constraint", "definition": "sub_constrained minus balanced", "expected_direction": "positive", "screen_term": "actual_sub_vehicle_ratio"},
+      {"id": "fleet_balance", "definition": "balanced minus mean(main_constrained, sub_constrained)", "expected_direction": "negative", "screen_term": "actual_main_vehicle_ratio:actual_sub_vehicle_ratio"},
+      {"id": "transfer_high", "definition": "transfer 0.50 minus transfer 0.10", "expected_direction": "negative", "screen_term": "actual_transfer_ratio"},
+      {"id": "production_high", "definition": "production scale 1.00 minus 0.10", "expected_direction": "positive", "screen_term": "log_production_scale"},
+      {"id": "customer_x_main_constraint", "definition": "main-constraint contrast at n=30 minus the same contrast at n=10", "expected_direction": "positive", "screen_term": "log_customers:actual_main_vehicle_ratio"},
+      {"id": "transfer_x_production", "definition": "transfer high-low contrast at scale 1.00 minus the same contrast at scale 0.10", "expected_direction": "negative", "screen_term": "actual_transfer_ratio:log_production_scale"}
+    ]
+  },
+  "comparison": {"absolute_tolerance": 1e-06, "relative_tolerance": 1e-08},
+  "gate_rule": "All 540 LNS records must be structurally valid and all 132 selected one-thread MILP records must complete; missing MILP incumbents are reported but do not fail the gate; no LNS objective may contradict a proven MILP optimum."
+}

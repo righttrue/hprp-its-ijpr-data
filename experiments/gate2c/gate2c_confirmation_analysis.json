@@ -1,0 +1,147 @@
+{
+  "gate": "Gate 2-C confirmatory analysis",
+  "status": "PASS",
+  "protocol_id": "hprp-its-gate2c-independent-confirmation-v1",
+  "observations": 180,
+  "primary_response": "log of the within-instance median makespan over the three valid LNS runs",
+  "estimand": "geometric percent change, 100*(exp(mean paired log contrast)-1)",
+  "interval": "deterministic 10000-resample percentile bootstrap over the five data-seed clusters",
+  "multiplicity_policy": "all seven prespecified contrasts and intervals are reported; no confirmatory p-values are claimed with five independent seed clusters",
+  "contrasts": [
+    {
+      "contrast_id": "main_constraint",
+      "screen_term": "actual_main_vehicle_ratio",
+      "definition": "main_constrained minus balanced",
+      "expected_direction": "positive",
+      "paired_cell_differences": 60,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": 23.288154835084743,
+      "cluster_bootstrap_ci95_low": 22.674713065545326,
+      "cluster_bootstrap_ci95_high": 24.20771179143466,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": 0.20863623914270413,
+        "301": 0.2067307156292999,
+        "302": 0.20263911022093964,
+        "303": 0.20527671521678847,
+        "304": 0.22348797841738607
+      }
+    },
+    {
+      "contrast_id": "sub_constraint",
+      "screen_term": "actual_sub_vehicle_ratio",
+      "definition": "sub_constrained minus balanced",
+      "expected_direction": "positive",
+      "paired_cell_differences": 60,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": 31.26097993440245,
+      "cluster_bootstrap_ci95_low": 30.500429640939053,
+      "cluster_bootstrap_ci95_high": 32.24042727624191,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": 0.26756080220736256,
+        "301": 0.26787599293771946,
+        "302": 0.26401703391620135,
+        "303": 0.2759914647757929,
+        "304": 0.2846415493013547
+      }
+    },
+    {
+      "contrast_id": "fleet_balance",
+      "screen_term": "actual_main_vehicle_ratio:actual_sub_vehicle_ratio",
+      "definition": "balanced minus mean(main_constrained, sub_constrained)",
+      "expected_direction": "negative",
+      "paired_cell_differences": 60,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": -21.39113920740374,
+      "cluster_bootstrap_ci95_low": -21.93889484601885,
+      "cluster_bootstrap_ci95_high": -20.999281718975315,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": -0.23809852067503331,
+        "301": -0.2373033542835096,
+        "302": -0.2333280720685705,
+        "303": -0.24063408999629074,
+        "304": -0.2540647638593705
+      }
+    },
+    {
+      "contrast_id": "transfer_high",
+      "screen_term": "actual_transfer_ratio",
+      "definition": "transfer 0.50 minus transfer 0.10",
+      "expected_direction": "negative",
+      "paired_cell_differences": 90,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": -24.008303591699978,
+      "cluster_bootstrap_ci95_low": -25.162380866568597,
+      "cluster_bootstrap_ci95_high": -22.84560896255026,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": -0.26216177243655436,
+        "301": -0.25141675632373506,
+        "302": -0.2907080565786541,
+        "303": -0.2987925533999812,
+        "304": -0.2696514085428396
+      }
+    },
+    {
+      "contrast_id": "production_high",
+      "screen_term": "log_production_scale",
+      "definition": "production scale 1.00 minus 0.10",
+      "expected_direction": "positive",
+      "paired_cell_differences": 90,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": 218.56957593315002,
+      "cluster_bootstrap_ci95_low": 210.86217325345714,
+      "cluster_bootstrap_ci95_high": 226.78307974612787,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": 1.2056936028373295,
+        "301": 1.1735489758098447,
+        "302": 1.1267840685215007,
+        "303": 1.1300022161517251,
+        "304": 1.157324706366451
+      }
+    },
+    {
+      "contrast_id": "customer_x_main_constraint",
+      "screen_term": "log_customers:actual_main_vehicle_ratio",
+      "definition": "main-constraint contrast at n=30 minus the same contrast at n=10",
+      "expected_direction": "positive",
+      "paired_cell_differences": 20,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": -3.05276314250999,
+      "cluster_bootstrap_ci95_low": -3.564368871436306,
+      "cluster_bootstrap_ci95_high": -2.5489123146483053,
+      "directionally_replicated": false,
+      "cluster_log_effects": {
+        "300": -0.027673916704907597,
+        "301": -0.027748820682351072,
+        "302": -0.03799055064067414,
+        "303": -0.03860256946330165,
+        "304": -0.023000669518372208
+      }
+    },
+    {
+      "contrast_id": "transfer_x_production",
+      "screen_term": "actual_transfer_ratio:log_production_scale",
+      "definition": "transfer high-low contrast at scale 1.00 minus the same contrast at scale 0.10",
+      "expected_direction": "negative",
+      "paired_cell_differences": 45,
+      "data_seed_clusters": 5,
+      "geometric_percent_change": -16.517301919858028,
+      "cluster_bootstrap_ci95_low": -18.532542684145334,
+      "cluster_bootstrap_ci95_high": -14.45221063277486,
+      "directionally_replicated": true,
+      "cluster_log_effects": {
+        "300": -0.18626172534058483,
+        "301": -0.19873094932332297,
+        "302": -0.14643886915964238,
+        "303": -0.1506678337365464,
+        "304": -0.22055454355494397
+      }
+    }
+  ],
+  "replicated_count": 6,
+  "contrast_count": 7
+}

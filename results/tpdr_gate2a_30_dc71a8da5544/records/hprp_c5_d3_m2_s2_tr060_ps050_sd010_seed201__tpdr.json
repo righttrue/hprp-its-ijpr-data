@@ -1,0 +1,245 @@
+{
+  "solver": "TPDR-MILP-Gurobi-canonical-audited",
+  "model_version": "tpdr-milp-1.0.1-canonical-audited",
+  "solver_file_sha256": "f9d381dd067ecab2300dbbd929d09fd0c865eb85bbde5658f52ce019870dc85c",
+  "model_builder_file_sha256": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+  "solver_configuration_equivalence": "optimization parameters match tpdr-milp-1.0.0; only canonical postsolve reporting is added",
+  "search_controls": {
+    "feasibility_tolerance": 1e-06,
+    "integrality_tolerance": 1e-05,
+    "numeric_focus": 0,
+    "integrality_focus": 0,
+    "mip_gap": 0.0
+  },
+  "instance_id": "hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed201",
+  "instance_hash": "e637515b7e80c66d770ffd6b3e50513711abf176aa605e3d539468158d3f5172",
+  "instance_file_sha256": "fa53b62759e08e982948d0816a43cd1df20fbc51089ec62b0f3fabdf3ee49b15",
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\gate2a_optimality\\hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed201.json",
+  "customers": 5,
+  "stage1_machines": 2,
+  "stage2_machines": 2,
+  "delivery_vehicles": 4,
+  "resource_mapping": "P1=main, P2=sub, V=main+sub",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 351.94228015779163,
+  "best_bound": 351.94228015778975,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 3.7960000038146973,
+  "wall_elapsed_seconds": 3.8204087000049185,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 201,
+  "node_count": 5341.0,
+  "solution_count": 10,
+  "variables": 313,
+  "binary_variables": 244,
+  "constraints": 695,
+  "horizon_bound": 1147.0270473480996,
+  "big_m": 1254.8648885727828,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "error": "",
+  "gurobi_objective": 351.94228015778975,
+  "canonical_objective_adjustment": 1.8758328224066645e-12,
+  "canonical_objective_tolerance": 1e-06,
+  "optimality_claim_withdrawn": false,
+  "solution": {
+    "machine_schedule": {
+      "stage_1": {
+        "p1_0": [
+          {
+            "customer": "c2",
+            "start": 0.0,
+            "finish": 58.0,
+            "duration": 58.0
+          },
+          {
+            "customer": "c1",
+            "start": 58.0,
+            "finish": 108.0,
+            "duration": 50.0
+          }
+        ],
+        "p1_1": [
+          {
+            "customer": "c3",
+            "start": 0.0,
+            "finish": 47.0,
+            "duration": 47.0
+          },
+          {
+            "customer": "c0",
+            "start": 47.0,
+            "finish": 94.0,
+            "duration": 47.0
+          },
+          {
+            "customer": "c4",
+            "start": 94.0,
+            "finish": 149.0,
+            "duration": 55.0
+          }
+        ]
+      },
+      "stage_2": {
+        "p2_0": [
+          {
+            "customer": "c3",
+            "start": 47.0,
+            "finish": 95.0,
+            "duration": 48.0
+          },
+          {
+            "customer": "c1",
+            "start": 108.0,
+            "finish": 161.0,
+            "duration": 53.0
+          }
+        ],
+        "p2_1": [
+          {
+            "customer": "c2",
+            "start": 58.0,
+            "finish": 109.0,
+            "duration": 51.0
+          },
+          {
+            "customer": "c0",
+            "start": 109.0,
+            "finish": 157.0,
+            "duration": 48.0
+          },
+          {
+            "customer": "c4",
+            "start": 157.0,
+            "finish": 200.0,
+            "duration": 43.0
+          }
+        ]
+      }
+    },
+    "routes": {
+      "v_0": [
+        "c0"
+      ],
+      "v_1": [
+        "c2",
+        "c3"
+      ],
+      "v_2": [
+        "c1"
+      ],
+      "v_3": [
+        "c4"
+      ]
+    },
+    "selected_arcs": {
+      "v_0": [
+        [
+          "o",
+          "c0"
+        ],
+        [
+          "c0",
+          "op"
+        ]
+      ],
+      "v_1": [
+        [
+          "o",
+          "c2"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c3",
+          "op"
+        ]
+      ],
+      "v_2": [
+        [
+          "o",
+          "c1"
+        ],
+        [
+          "c1",
+          "op"
+        ]
+      ],
+      "v_3": [
+        [
+          "o",
+          "c4"
+        ],
+        [
+          "c4",
+          "op"
+        ]
+      ]
+    },
+    "vehicle_timing": {
+      "v_0": {
+        "used": true,
+        "departure": 157.0,
+        "return": 329.98554852934967,
+        "arrivals": {
+          "c0": 243.49277426467484
+        }
+      },
+      "v_1": {
+        "used": true,
+        "departure": 109.0,
+        "return": 351.94228015779163,
+        "arrivals": {
+          "c2": 209.44899203078148,
+          "c3": 244.10443893310838
+        }
+      },
+      "v_2": {
+        "used": true,
+        "departure": 161.0,
+        "return": 341.8535318980528,
+        "arrivals": {
+          "c1": 251.4267659490264
+        }
+      },
+      "v_3": {
+        "used": true,
+        "departure": 200.0,
+        "return": 315.74109036984225,
+        "arrivals": {
+          "c4": 257.8705451849211
+        }
+      }
+    },
+    "customer_vehicle": {
+      "c0": "v_0",
+      "c1": "v_2",
+      "c2": "v_1",
+      "c3": "v_1",
+      "c4": "v_3"
+    },
+    "makespan": 351.94228015779163,
+    "timing_policy": "earliest feasible times for the MILP discrete incumbent"
+  },
+  "solution_validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "parallel_workers": 20,
+  "execution_mode": "within_stage_parallel",
+  "completed_at_utc": "2026-08-25T11:11:52.416960+00:00"
+}

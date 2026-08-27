@@ -1,0 +1,248 @@
+{
+  "solver": "MILP-Gurobi",
+  "release_version": "1.0.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "ed9147eeef0c7d9a26e5c229e345deffb83a32028775aaef7049aeaee57ea875",
+  "instance_id": "hprp_c10_d3_m2_s2_tr030_ps050_sd010_seed205",
+  "instance_hash": "ea658130f5ca312fc5597d65b32f4366557b906251b309a029a032ba420ea4f7",
+  "customers": 10,
+  "dcs": 3,
+  "main_vehicles": 2,
+  "sub_vehicles": 2,
+  "status": "time_limit_feasible",
+  "gurobi_status": 9,
+  "objective": 436.9660395837658,
+  "best_bound": 255.00000000000003,
+  "mip_gap_pct": 41.64306218329883,
+  "runtime_seconds": 3600.003000020981,
+  "wall_elapsed_seconds": 3600.0581300000194,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "node_count": 359652.0,
+  "solution_count": 10,
+  "variables": 863,
+  "binary_variables": 692,
+  "continuous_variables": 171,
+  "constraints": 2086,
+  "seed": 205,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "big_m": 4325.0,
+  "required_big_m": 4325.0,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\gate2a_optimality\\hprp_c10_d3_m2_s2_tr030_ps050_sd010_seed205.json",
+  "model_version": "hprp-its-milp-1.0.0",
+  "error": "",
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "d1",
+          "d2"
+        ],
+        [
+          "d2",
+          "op"
+        ]
+      ],
+      "m1": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "d0",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "c0",
+          "c3"
+        ],
+        [
+          "c3",
+          "d2"
+        ],
+        [
+          "c4",
+          "c0"
+        ],
+        [
+          "c6",
+          "op"
+        ],
+        [
+          "c7",
+          "c6"
+        ],
+        [
+          "d1",
+          "c4"
+        ],
+        [
+          "d2",
+          "c7"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c1",
+          "c5"
+        ],
+        [
+          "c2",
+          "c8"
+        ],
+        [
+          "c5",
+          "op"
+        ],
+        [
+          "c8",
+          "c1"
+        ],
+        [
+          "c9",
+          "c2"
+        ],
+        [
+          "d0",
+          "c9"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d1",
+        "d2"
+      ],
+      "m1": [
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d1",
+        "c4",
+        "c0",
+        "c3",
+        "d2",
+        "c7",
+        "c6"
+      ],
+      "s1": [
+        "d0",
+        "c9",
+        "c2",
+        "c8",
+        "c1",
+        "c5"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c1": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c2": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c3": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c5": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c6": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d2"
+      },
+      "c7": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d2"
+      },
+      "c8": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c9": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d0"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c4",
+        "c3",
+        "c0",
+        "c6",
+        "c7"
+      ],
+      "m1": [
+        "c1",
+        "c2",
+        "c5",
+        "c8",
+        "c9"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c3",
+        "c4",
+        "c0",
+        "c7",
+        "c6"
+      ],
+      "s1": [
+        "c2",
+        "c5",
+        "c8",
+        "c9",
+        "c1"
+      ]
+    }
+  },
+  "experiment_status": "COMPLETED",
+  "protocol_id": "hprp-its-gate2a-small-optimality-v1",
+  "protocol_hash": "ae4cf28164e5f402832dd0b163be4c494bfabcd7244261fa1bf55eae0620d55d",
+  "worker_wall_seconds": 3600.3538802999537
+}

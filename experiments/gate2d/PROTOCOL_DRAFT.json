@@ -1,0 +1,104 @@
+{
+  "protocol_id": "hprp-its-gate2d-architecture-threshold-draft-v1",
+  "status": "PRE_REVIEW_PASS_WITH_IMPLEMENTATION_PREREQUISITES",
+  "frozen_before_execution": false,
+  "execution_authorized": false,
+  "reason_not_frozen": "The integrated comparator and nonzero-handover specialised decoder do not yet exist in the frozen release and must pass Gate D0 before their hashes can be bound.",
+  "base_release": "1.0.0",
+  "base_frozen_components": {
+    "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+    "lns_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+    "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03"
+  },
+  "research_question": "Under a fixed total chassis budget, at which tested integrated setup times and specialised handover durations does the best-known specialised solution have a lower makespan than the best-known integrated solution?",
+  "interpretation_boundary": "This is a controlled operational comparison, not a cost-equivalent economic break-even study and not an optimal threshold unless both compared outcomes are certified optimal.",
+  "paired_base_design": {
+    "customer_counts": [10, 20, 30],
+    "data_seeds": [400, 401, 402, 403, 404],
+    "coordinate_plane": [0, 100],
+    "total_processing_distribution": "max(2, round_half_up(Normal(mean=100,std=10)))",
+    "shared_randomness": "coordinates and total customer processing work are shared by every architecture and sensitivity level within customer-count and data-seed",
+    "base_random_blocks": 15
+  },
+  "resource_design": {
+    "integrated_chassis": 4,
+    "primary_same_chassis": {
+      "integrated": {"vehicles": 4, "stage_1_servers": 4, "stage_2_servers": 4},
+      "specialised": {"main_vehicles": 2, "sub_vehicles": 2, "total_chassis": 4},
+      "interpretation": "same total chassis; equipment duplication and per-stage parallelism are architectural differences and are not controlled away"
+    },
+    "secondary_same_stage_capacity": {
+      "integrated": {"vehicles": 4, "stage_1_servers": 4, "stage_2_servers": 4},
+      "specialised": {"main_vehicles": 4, "sub_vehicles": 4, "total_chassis": 8},
+      "interpretation": "same nominal stage-specific server count; specialised architecture uses twice as many chassis and is supplementary"
+    },
+    "prohibited_claim": "No comparison is described as simultaneously matching both total chassis and stage capacity."
+  },
+  "sensitivity_factors": {
+    "transfer_ratios_specialised_only": [0.10, 0.50],
+    "main_share_of_total_processing": [0.25, 0.50, 0.75],
+    "integrated_setup_times": [0.0, 25.0, 50.0],
+    "specialised_handover_durations": [0.0, 25.0]
+  },
+  "processing_construction": {
+    "main_processing": "round_half_up(total_processing * main_share), minimum 1",
+    "sub_processing": "total_processing - main_processing, minimum 1",
+    "integrated_processing": "main_processing + sub_processing = total_processing",
+    "setup_definition": "integrated setup time is added between consecutive production jobs on one integrated vehicle, not before its first job",
+    "handover_definition": "specialised handover duration occupies both assigned vehicles after both arrive and main processing completes; sub processing starts after it finishes"
+  },
+  "unique_solver_scenarios": {
+    "integrated": 45,
+    "specialised_same_chassis": 180,
+    "specialised_same_stage_capacity": 180,
+    "total": 405,
+    "analysis_rows_per_comparison_mode": 540,
+    "derivation": "integrated: 3 customer counts x 5 data seeds x 3 setup levels; each specialised mode: 3 x 5 x 2 transfer x 3 processing shares x 2 handover levels"
+  },
+  "algorithm_budget": {
+    "seconds_per_run": 300.0,
+    "search_seeds": [0, 1, 2],
+    "processes_per_run": 1,
+    "physical_core_workers": 20,
+    "expected_runs": 1215,
+    "serial_hours": 101.25,
+    "ideal_20_worker_hours": 5.0625,
+    "runtime_claim": "runtime is descriptive under fixed parallel load; architecture conclusions use solution values, not a cross-solver speed comparison"
+  },
+  "primary_analysis": {
+    "comparison_mode": "primary_same_chassis",
+    "response": "log of the within-scenario median makespan over three search seeds",
+    "paired_effect": "100*(exp(mean(log specialised - log integrated))-1); negative favours specialised",
+    "cluster": "data_seed",
+    "interval": "deterministic 10000-resample percentile bootstrap over five data-seed clusters",
+    "bootstrap_seed": 20260818,
+    "reported_grid": "all 3 setup x 2 handover combinations, stratified by customer count, transfer ratio, and processing share",
+    "crossover_language": "tested-grid crossover based on best-known heuristic solutions; use optimal break-even language only for separately certified cells",
+    "multiplicity": "report all prespecified cells and intervals; no confirmatory p-values with five clusters"
+  },
+  "secondary_analysis": {
+    "comparison_mode": "secondary_same_stage_capacity",
+    "status": "supplementary",
+    "claim_boundary": "any gain includes the additional specialised chassis and cannot be attributed to specialisation alone"
+  },
+  "gate_d0_required_before_freeze": {
+    "integrated_comparator": [
+      "fixed-decision evaluator agrees with an independent event-scheduling MILP within 1e-6 on at least 20 cases",
+      "free exact MILP comparisons on at least 10 n<=7 cases show no heuristic objective below the proven optimum",
+      "setup time 0 and positive setup unit tests cover first-job exclusion and between-job inclusion"
+    ],
+    "specialised_nonzero_handover": [
+      "zero-duration objective matches frozen release-1.0.0 decoder within 1e-6 on at least 20 fixed solutions",
+      "positive-duration fixed decisions agree with an independent event-scheduling MILP within 1e-6 on at least 20 cases",
+      "both vehicles are occupied for the full handover interval and sub-stage processing cannot start early"
+    ],
+    "fairness_and_integrity": [
+      "all solutions pass structural validation",
+      "paired coordinates and total processing work match byte-for-byte across architectures",
+      "scenario, code, configuration, and protocol hashes are present in every record",
+      "resume accepts only completed valid records with all hashes and budgets matching"
+    ]
+  },
+  "freeze_rule": "After Gate D0 passes, replace this draft with PROTOCOL.json containing hashes for the new generator, integrated solver, specialised handover solver, validators, and analysis code; commit that protocol before any Gate 2-D performance run.",
+  "stop_rule": "Do not start Gate 2-D performance runs if any Gate D0 item fails or if the final task matrix differs from the registered counts."
+}

@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{xcolor}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Cmax}{C_{\max}}
+\newcommand{\BigM}{H}
+
+\title{Traditional Two-Stage Parallel-Machine Production and Delivery-Routing MILP\\
+\large Exact comparator for HPRP-ITS}
+\author{Technical formulation note}
+\date{13 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note defines the exact traditional-production comparator approved for the
+HPRP-ITS study.  Customer orders undergo two non-preemptive stages on fixed
+parallel machines at a central depot and are subsequently delivered by a
+vehicle fleet.  Production scheduling, vehicle assignment, dispatch timing,
+and delivery routing are optimized jointly under the same route-completion
+makespan used by HPRP-ITS.  For an HPRP-ITS instance with $|M|$ main vehicles
+and $|S|$ sub vehicles, the comparator receives $|M|$ first-stage machines,
+$|S|$ second-stage machines, and $|M|+|S|$ delivery vehicles.  Thus, a case
+with one main and one sub vehicle is compared with one first-stage machine,
+one second-stage machine, and two delivery vehicles.  This document specifies
+the complete MILP, fairness controls, and exact-comparison decision rule; it
+does not report a performance result in advance.
+\end{abstract}
+
+\section{Approved comparison design}
+
+The comparator is called the \emph{traditional production-and-delivery routing
+problem} (TPDR).  Every product is manufactured at a central facility before
+being transported to its customer.  Its process is
+\begin{align*}
+\text{first-stage processing}
+&\longrightarrow
+\text{second-stage processing}
+\longrightarrow
+\text{vehicle dispatch}\\
+&\longrightarrow
+\text{customer delivery}
+\longrightarrow
+\text{depot return}.
+\end{align*}
+The following rules are fixed for the comparison.
+\begin{enumerate}
+  \item Processing is non-preemptive.  Each machine handles at most one order
+  at a time, and machines within a stage are identical.
+  \item An order may use any first-stage machine and any second-stage machine.
+  No inter-stage setup or transfer time is charged.  This is a comparator-
+  favourable assumption.
+  \item Each delivery vehicle makes at most one depot-to-depot tour.  A used
+  vehicle may leave independently as soon as every order assigned to that
+  vehicle has completed its second-stage operation.  It need not wait for
+  orders assigned to other vehicles.
+  \item Vehicle capacity is non-binding, and customer service, loading, and
+  unloading times are zero, consistently with the base HPRP-ITS model.
+  \item Fixed-facility production may overlap with delivery by other vehicles.
+  \item The objective is the latest depot-return time among delivery vehicles,
+  which matches the route-completion definition of the HPRP-ITS makespan.
+\end{enumerate}
+
+For every paired instance, the resource mapping is
+\begin{equation}
+|P^1|=|M|,\qquad |P^2|=|S|,\qquad |V|=|M|+|S|,
+\label{eq:resource_mapping}
+\end{equation}
+where $P^1$ and $P^2$ are the fixed-machine sets and $V$ is the delivery-
+vehicle set.  For example,
+\[
+(|M|,|S|)=(1,1)
+\quad\Longrightarrow\quad
+(|P^1|,|P^2|,|V|)=(1,1,2).
+\]
+This matches stage-specific processing-unit counts and total vehicle counts.
+It is an operational time comparison, not a capital-cost equivalence claim.
+
+\section{Sets and parameters}
+
+Let $C$ be the customer set, $G=\{1,2\}$ the ordered processing stages,
+$P^g$ the parallel-machine set at stage $g$, and $V$ the delivery-vehicle set.
+The departure depot $o$ and return depot $o'$ are copies of the same central
+facility.  Define
+\begin{equation}
+\mathcal A=
+\{(o,c):c\in C\}
+\cup
+\{(c,c'):c,c'\in C,\ c\neq c'\}
+\cup
+\{(c,o'):c\in C\}.
+\end{equation}
+The processing time of order $c$ at stage $g$ is $p_c^g>0$, and the travel
+time on arc $(i,j)$ is $\tau_{ij}\geq0$.  Both are copied without change from
+the paired HPRP-ITS instance: $p_c^1=p_c^M$, $p_c^2=p_c^S$, and the same
+customer/depot coordinates and Euclidean travel rule are used.  Candidate
+handover nodes are irrelevant to the central-facility comparator and are not
+used.
+
+For a safe finite time bound, let
+\begin{align}
+\bar\tau&=\max_{(i,j)\in\mathcal A}\tau_{ij},\\
+B&=\sum_{c\in C}(p_c^1+p_c^2)+(|C|+1)\bar\tau,\\
+\BigM&=B+\bar\tau.
+\label{eq:big_m}
+\end{align}
+$B$ is a valid horizon because processing all orders sequentially through both
+stages and then serving them in one depot-to-depot tour is feasible.  The
+additional $\bar\tau$ in $\BigM$ fully deactivates a route-time implication
+whose predecessor time is at most $B$.
+
+\section{Decision variables}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{TPDR decision variables.}
+\label{tab:variables}
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Variable & Definition \\
+\midrule
+$a_{hc}^g$ & 1 if order $c$ is assigned to machine $h\in P^g$ at stage $g$; 0 otherwise. \\
+$y_{hcc'}^g$ & 1 if order $c$ precedes order $c'$ on machine $h\in P^g$; 0 otherwise, for $c\neq c'$. \\
+$S_c^g,F_c^g$ & Start and completion times of order $c$ at stage $g$. \\
+$z_{vc}$ & 1 if customer $c$ is assigned to delivery vehicle $v$; 0 otherwise. \\
+$r_v$ & 1 if delivery vehicle $v$ is used; 0 otherwise. \\
+$x_{ij}^v$ & 1 if vehicle $v$ traverses $(i,j)\in\mathcal A$; 0 otherwise. \\
+$D_v,R_v$ & Depot departure and return times of vehicle $v$. \\
+$A_{vc}$ & Arrival/delivery time of vehicle $v$ at customer $c$; zero when $z_{vc}=0$. \\
+$U_{vc}$ & MTZ route-position variable for customer $c$ on vehicle $v$. \\
+$T_{\max}$ & Latest depot-return time among all delivery vehicles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{MILP formulation}
+
+The objective is
+\begin{equation}
+\min\ T_{\max}.
+\label{eq:objective}
+\end{equation}
+
+\subsection{Two-stage parallel-machine scheduling}
+
+Every order is assigned to exactly one machine at each stage:
+\begin{equation}
+\sum_{h\in P^g}a_{hc}^g=1,
+\qquad \forall c\in C,\ g\in G.
+\label{eq:machine_assignment}
+\end{equation}
+Processing completion and technological precedence are
+\begin{align}
+F_c^g&=S_c^g+p_c^g,
+&&\forall c\in C,\ g\in G,
+\label{eq:processing_duration}\\
+S_c^2&\geq F_c^1,
+&&\forall c\in C.
+\label{eq:stage_precedence}
+\end{align}
+For each unordered pair $c<c'$, the order variables are activated only when
+both orders use the same machine:
+\begin{align}
+y_{hcc'}^g&\leq a_{hc}^g,
+&y_{hcc'}^g&\leq a_{hc'}^g,
+&&\forall g,h,\ c\neq c',
+\label{eq:order_link}\\
+y_{hcc'}^g+y_{hc'c}^g
+&\geq a_{hc}^g+a_{hc'}^g-1,
+&&&\forall g,h,\ c<c',
+\label{eq:order_select_lb}\\
+y_{hcc'}^g+y_{hc'c}^g&\leq1,
+&&&\forall g,h,\ c<c'.
+\label{eq:order_select_ub}
+\end{align}
+Non-overlap is then imposed by
+\begin{equation}
+S_{c'}^g\geq F_c^g-\BigM(1-y_{hcc'}^g),
+\qquad \forall g\in G,\ h\in P^g,\ c,c'\in C:c\neq c'.
+\label{eq:machine_nonoverlap}
+\end{equation}
+
+\subsection{Vehicle assignment and routing}
+
+Each customer is assigned to one vehicle:
+\begin{equation}
+\sum_{v\in V}z_{vc}=1,
+\qquad \forall c\in C.
+\label{eq:vehicle_assignment}
+\end{equation}
+Every used vehicle starts once at $o$ and returns once to $o'$:
+\begin{align}
+\sum_{c\in C}x_{oc}^v&=r_v,
+&&\forall v\in V,
+\label{eq:depot_departure}\\
+\sum_{c\in C}x_{co'}^v&=r_v,
+&&\forall v\in V.
+\label{eq:depot_return}
+\end{align}
+Customer flow is linked to the vehicle assignment:
+\begin{align}
+x_{oc}^v+\sum_{i\in C\setminus\{c\}}x_{ic}^v&=z_{vc},
+&&\forall v\in V,\ c\in C,
+\label{eq:customer_inflow}\\
+x_{co'}^v+\sum_{j\in C\setminus\{c\}}x_{cj}^v&=z_{vc},
+&&\forall v\in V,\ c\in C.
+\label{eq:customer_outflow}
+\end{align}
+The following MTZ constraints remove disconnected customer subtours even when
+some travel times are zero:
+\begin{align}
+z_{vc}\leq U_{vc}&\leq |C|z_{vc},
+&&\forall v\in V,\ c\in C,
+\label{eq:mtz_bounds}\\
+U_{vj}&\geq U_{vi}+1-|C|(1-x_{ij}^v),
+&&\forall v\in V,\ i,j\in C:i\neq j.
+\label{eq:mtz_order}
+\end{align}
+
+\subsection{Production--dispatch synchronization and route timing}
+
+A vehicle can depart only after every order assigned to it has completed stage
+2:
+\begin{equation}
+D_v\geq F_c^2-\BigM(1-z_{vc}),
+\qquad \forall v\in V,\ c\in C.
+\label{eq:batch_ready}
+\end{equation}
+This is a vehicle-specific batch-release rule: different vehicles may depart
+at different times, and production may continue for another vehicle after the
+first vehicle has departed.
+
+Travel timing is imposed by
+\begin{align}
+A_{vc}&\geq D_v+\tau_{oc}-\BigM(1-x_{oc}^v),
+&&\forall v\in V,\ c\in C,
+\label{eq:first_customer_time}\\
+A_{vj}&\geq A_{vi}+\tau_{ij}-\BigM(1-x_{ij}^v),
+&&\forall v\in V,\ i,j\in C:i\neq j,
+\label{eq:customer_time}\\
+R_v&\geq A_{vi}+\tau_{io'}-\BigM(1-x_{io'}^v),
+&&\forall v\in V,\ i\in C.
+\label{eq:return_time}
+\end{align}
+The activation and horizon bounds are
+\begin{align}
+0\leq D_v&\leq Br_v,
+&0\leq R_v&\leq Br_v,
+&&\forall v\in V,
+\label{eq:vehicle_time_bounds}\\
+0\leq A_{vc}&\leq Bz_{vc},
+&&&\forall v\in V,\ c\in C,
+\label{eq:arrival_bounds}\\
+0\leq S_c^g&\leq B,
+&0\leq F_c^g&\leq B,
+&&\forall c\in C,\ g\in G.
+\label{eq:production_time_bounds}
+\end{align}
+Finally, the system makespan satisfies
+\begin{align}
+T_{\max}&\geq R_v,
+&&\forall v\in V,
+\label{eq:makespan_return}\\
+T_{\max}&\geq F_c^2,
+&&\forall c\in C,
+\label{eq:makespan_production}\\
+0\leq T_{\max}&\leq B.
+\label{eq:makespan_bound}
+\end{align}
+Constraint~\eqref{eq:makespan_production} is redundant but valid and makes the
+production completion lower bound explicit.
+
+The variables $a$, $y$, $z$, $r$, and $x$ are binary.  The variables $S$, $F$,
+$D$, $A$, $R$, $U$, and $T_{\max}$ are continuous and non-negative.  Continuous
+$U$ variables are sufficient for the MTZ inequalities.
+
+\section{Pairing with HPRP-ITS}
+
+For a valid paired comparison, the following quantities must be identical in
+the two models:
+\begin{itemize}
+  \item customer set, customer coordinates, depot coordinates, and travel-time
+  matrix;
+  \item first- and second-stage processing times for every customer;
+  \item number of first-stage processing units, second-stage processing units,
+  and total vehicles, according to \cref{eq:resource_mapping};
+  \item time origin, non-preemption rule, zero service/handling-time convention,
+  non-binding capacity assumption, and depot-return makespan definition;
+  \item MILP time limit, one Gurobi thread per solve, numerical tolerances, and
+  optimality-status reporting.
+\end{itemize}
+The TPDR model receives two favourable freedoms: zero inter-stage handling time
+and independent dispatch of a ready vehicle while other orders remain in
+production.  Therefore, an HPRP-ITS advantage cannot be attributed to an
+artificial all-orders-ready dispatch restriction in the comparator.
+
+The comparison is nevertheless not an economic equivalence.  Fixed machines
+and vehicle-mounted machines may have different acquisition, staffing, energy,
+and utilisation costs.  The experiment supports a time-performance statement
+under controlled resource counts, not a total-cost dominance statement.
+
+\section{Exact comparison and reporting rule}
+
+Let $Z_i^{T,*}$ be the proven optimal TPDR makespan and $Z_i^{H,*}$ the proven
+optimal HPRP-ITS makespan for paired instance $i$.  When both optima are
+certified, report
+\begin{equation}
+I_i=100\frac{Z_i^{T,*}-Z_i^{H,*}}{Z_i^{T,*}}.
+\label{eq:improvement}
+\end{equation}
+$I_i>0$ means that HPRP-ITS has the smaller optimal makespan; $I_i=0$ is a tie;
+and $I_i<0$ means that TPDR is better.
+
+A valid within-instance dominance certificate is also available before the
+HPRP-ITS optimum is proven.  Let $U_i^H$ be any valid HPRP-ITS incumbent and
+$L_i^T$ a valid TPDR lower bound.  If
+\begin{equation}
+U_i^H<L_i^T-\varepsilon,
+\label{eq:dominance_certificate}
+\end{equation}
+then the demonstrated HPRP-ITS solution is better than every feasible TPDR
+solution for instance $i$.  With a proven TPDR optimum,
+$L_i^T=Z_i^{T,*}$.  The tolerance $\varepsilon$ must be fixed before execution,
+for example
+\[
+\varepsilon=10^{-6}+10^{-6}|L_i^T|.
+\]
+
+No general superiority claim is permitted merely because some selected cases
+favour HPRP-ITS.  The paper-ready interpretation is conditional:
+\begin{quote}
+Under identical stage-specific processing-unit counts, total vehicle counts,
+processing times, travel times, and route-completion objectives, HPRP-ITS
+achieved a smaller makespan than the proven traditional-production optimum in
+the stated paired small instances.
+\end{quote}
+This sentence may be used only if the recorded results support it.  The exact
+number of favourable, tied, and unfavourable cases must be reported.
+
+\section{Approved small-instance experiment scope}
+
+The initial exact experiment uses the already generated paired data and is
+ordered as follows:
+\begin{enumerate}
+  \item solve all five vehicle/transfer configurations for $|C|=5$;
+  \item solve all five configurations for $|C|=7$;
+  \item attempt all five configurations for $|C|=10$ under the same one-hour,
+  one-thread limit, while distinguishing proven optima from time-limited
+  incumbents and bounds.
+\end{enumerate}
+For TPDR, transfer-node counts do not affect the mathematical model.  Cases
+that differ only in the number or location of HPRP-ITS transfer candidates but
+have identical customer/depot data, processing times, and resource counts must
+therefore reuse one TPDR solve rather than be presented as independent
+traditional-system replications.  The paired result table may repeat the same
+TPDR benchmark value for comparison, but its shared benchmark identifier must
+be recorded explicitly.
+
+The experiment notebook will be generated only after this formulation is
+accepted as the frozen TPDR comparator.  It must validate instance hashes,
+record model and protocol hashes, set Gurobi \texttt{Threads=1}, retain
+incumbent/bound/gap/status information, and never label a time-limited solution
+as optimal.
+
+\end{document}

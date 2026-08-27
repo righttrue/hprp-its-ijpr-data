@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "study_release": "1.1.0",
+    "purpose": "paired clustered-versus-uniform HPRP/TPDR makespan comparison",
+    "data_suite_id": "spatial_hprp_tpdr_201d7f335478",
+    "data_suite_hash": "201d7f335478289016d9e9022cce64ab47409eac7ecdd68a6a5aa7e539193c6c",
+    "instance_set_hash": "cfeef613d33e06c83ce6aaa3e9511fe2c54230117995c1f4d4fc3b3c963f8d16",
+    "spatial_design": {
+      "spatial_experiment_version": "1.0.0",
+      "customer_counts": [
+        5,
+        7,
+        10
+      ],
+      "data_seeds": [
+        700,
+        701,
+        702,
+        703,
+        704
+      ],
+      "spatial_distributions": [
+        "uniform",
+        "clustered"
+      ],
+      "main_vehicles": 1,
+      "sub_vehicles": 2,
+      "transfer_nodes": 3,
+      "depot": [
+        50,
+        50
+      ],
+      "uniform_rule": "discrete uniform on [0,100]^2",
+      "clustered_rule": "two separated Gaussian clusters",
+      "cluster_sigma": 5.0,
+      "transfer_placement_rule": "deterministic farthest-first k-means centroids",
+      "production_scale": 0.25,
+      "processing_std_before_scaling": 10.0,
+      "target_processing_mean": 25.0,
+      "target_processing_std": 2.5,
+      "pairing": "same (C, seed), production times, fleets, and d-placement rule"
+    },
+    "solver_files_sha256": {
+      "milp_solver.py": "49543af74d8c6f748f54bbc4ae5d2f4bb13cf2eb3b6ae68c8650fb8db4fabcf7",
+      "milp_solver_reduced.py": "96658843fcf23b845f11e3a9122c5ff6612497162a575087622087726684f5f3",
+      "tpdr_milp_audited.py": "f9d381dd067ecab2300dbbd929d09fd0c865eb85bbde5658f52ce019870dc85c",
+      "tpdr_milp.py": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+      "generate_instances.py": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+      "spatial_distribution_experiment.py": "6222f98353fa311e2871803ffd45e24b1fce49635454f3a3fc52ca8cf44f69d6",
+      "submission_experiment_support.py": "4ac90e22f68bf7f49401197db121c0164a2ad5b1d51a0e471599bce99f630a95"
+    },
+    "release_manifest_sha256": "942856e4df8c0ce49e33ea57412c3765eadc42c396f0fb1c0ed1a7235525a793",
+    "models": [
+      "hprp",
+      "tpdr"
+    ],
+    "expected_runs": 60,
+    "time_limit_seconds": 3600.0,
+    "threads": 1,
+    "parallel_workers": 20,
+    "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+    "resource_policy_sha256": "e76050bfb1ab8bc50254996d56ddaf2a10ff0557baab324c4a6a4cde337c6ac3",
+    "seed_rule": "data_seed",
+    "execution_order": "parallel HPRP stage followed by parallel TPDR stage",
+    "tpdr_transfer_policy": "d nodes excluded from comparator graph",
+    "comparison_rule": "exact only if both optimal; otherwise UB/LB certificate and descriptive incumbent difference",
+    "protocol_id": "spatial_hprp_tpdr_f75b56263562",
+    "configuration_hash": "f75b56263562c9a0fc1d0a99dd8cfff34662ffce9acfecab96d22a814973ad74"
+  },
+  "protocol_hash": "ddc6d47a8d7b9cf4059255109c728a9718820d4a13aa5b53885fc67ba355a633"
+}

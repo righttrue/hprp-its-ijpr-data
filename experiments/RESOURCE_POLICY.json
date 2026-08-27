@@ -1,0 +1,35 @@
+{
+  "policy_id": "hprp-its-compute-resource-policy-v1",
+  "effective_date": "2026-08-25",
+  "workstation": {
+    "logical_cpu_count": 28,
+    "physical_core_count": 20,
+    "parallel_workers": 20
+  },
+  "per_run": {
+    "milp": {
+      "processes": 1,
+      "gurobi_threads": 1
+    },
+    "lns": {
+      "processes": 1,
+      "cpu_threads": 1
+    }
+  },
+  "environment_thread_caps": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "execution": {
+    "within_stage_parallel": true,
+    "cross_stage_parallel": false,
+    "mixed_milp_lns_stage": false,
+    "oversubscription_allowed": false,
+    "task_order": "deterministic protocol order",
+    "record_write_owner": "parent process"
+  },
+  "reuse_rule": "A performance record is reusable only when its protocol explicitly matches this policy, including per-run threads/processes and parallel worker count."
+}

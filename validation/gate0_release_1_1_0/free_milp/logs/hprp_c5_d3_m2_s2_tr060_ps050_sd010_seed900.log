@@ -1,0 +1,82 @@
+
+Gurobi 12.0.1 (win64) logging started Fri Aug 21 16:08:29 2026
+
+Set parameter LogFile to value "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\validation\gate0_release_1_1_0\free_milp\logs\hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed900.log"
+Set parameter LogToConsole to value 0
+Gurobi Optimizer version 12.0.1 build v12.0.1rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: Intel(R) Core(TM) i7-14700, instruction set [SSE2|AVX|AVX2]
+Thread count: 20 physical cores, 28 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  120
+LogToConsole  0
+Seed  900
+Threads  1
+
+Optimize a model with 854 rows, 362 columns and 5040 nonzeros
+Model fingerprint: 0x260a3a80
+Variable types: 94 continuous, 268 integer (268 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+03]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 9e+03]
+Presolve removed 34 rows and 34 columns
+Presolve time: 0.01s
+Presolved: 820 rows, 328 columns, 4958 nonzeros
+Variable types: 60 continuous, 268 integer (268 binary)
+
+Root relaxation: objective 1.260000e+02, 159 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0  126.00000    0   54          -  126.00000      -     -    0s
+     0     0  126.00000    0   61          -  126.00000      -     -    0s
+     0     0  126.00000    0   55          -  126.00000      -     -    0s
+     0     0  126.00000    0   47          -  126.00000      -     -    0s
+     0     0  126.00000    0   47          -  126.00000      -     -    0s
+     0     0  126.00000    0   45          -  126.00000      -     -    0s
+     0     0  126.00000    0   45          -  126.00000      -     -    0s
+     0     0  126.00000    0   44          -  126.00000      -     -    0s
+     0     0  126.00000    0   44          -  126.00000      -     -    0s
+     0     0  126.00000    0   47          -  126.00000      -     -    0s
+     0     0  126.00000    0   43          -  126.00000      -     -    0s
+H    0     0                     646.4837366  126.00000  80.5%     -    0s
+H    0     0                     556.5214591  126.00000  77.4%     -    0s
+     0     2  126.00000    0   26  556.52146  126.00000  77.4%     -    0s
+H  183   100                     372.2608420  130.43456  65.0%  33.7    0s
+H  183   100                     367.2646758  130.43456  64.5%  33.7    0s
+H  209   104                     348.6299121  130.70963  62.5%  31.5    0s
+H  209    96                     321.6062948  130.70963  59.4%  31.5    0s
+H 1776   432                     320.4831224  151.87687  52.6%  31.5    1s
+H 1995   433                     317.0477739  151.87687  52.1%  31.2    1s
+H 4670   995                     317.0477739  156.10877  50.8%  29.8    4s
+  5676  1135  233.25689   32   23  317.04777  162.49130  48.7%  29.7    5s
+* 9763  1612              50     316.5604798  188.41768  40.5%  28.9    8s
+ 10203  1642  308.42597   35   43  316.56048  191.28442  39.6%  28.7   10s
+H10453  1587                     316.5604798  191.28442  39.6%  29.2   10s
+*11540  1453              52     312.4009395  191.28442  38.8%  29.1   12s
+*11552  1372              44     312.0881163  191.28442  38.7%  29.1   12s
+ 14958   783  297.08161   39   23  312.08812  211.31987  32.3%  28.9   15s
+*16461   855              47     311.6851576  224.47846  28.0%  28.9   16s
+ 21510   402 infeasible   36       311.68516  273.23377  12.3%  28.8   20s
+
+Cutting planes:
+  Gomory: 2
+  Implied bound: 23
+  MIR: 13
+  Flow cover: 10
+  Zero half: 1
+  RLT: 5
+  Relax-and-lift: 5
+  BQP: 2
+
+Explored 23409 nodes (659290 simplex iterations) in 20.90 seconds (30.63 work units)
+Thread count was 1 (of 28 available processors)
+
+Solution count 10: 311.685 312.088 312.401 ... 321.606
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 3.116851576253e+02, best bound 3.116851576253e+02, gap 0.0000%

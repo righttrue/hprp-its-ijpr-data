@@ -1,0 +1,112 @@
+{
+  "gate": "Gate 2-B screening analysis",
+  "status": "PASS",
+  "protocol_id": "hprp-its-gate2b-compact100-screening-v1",
+  "observations": 96,
+  "response": "log of the best available feasible makespan from the MILP incumbent and three LNS runs",
+  "design_matrix_rank": 11,
+  "design_matrix_columns": 11,
+  "design_matrix_condition_number": 1.3413169402139329,
+  "r_squared_descriptive": 0.7553255407219897,
+  "coefficients": [
+    {
+      "term": "intercept",
+      "kind": "intercept",
+      "standardized_coefficient": -0.004193369269997277,
+      "hc3_standard_error_descriptive": 0.056500954147060994,
+      "screening_threshold": null,
+      "carried_forward": false
+    },
+    {
+      "term": "log_customers",
+      "kind": "main",
+      "standardized_coefficient": 0.05561092236368692,
+      "hc3_standard_error_descriptive": 0.05046543758724681,
+      "screening_threshold": 0.1,
+      "carried_forward": false
+    },
+    {
+      "term": "actual_main_vehicle_ratio",
+      "kind": "main",
+      "standardized_coefficient": -0.11318124246825875,
+      "hc3_standard_error_descriptive": 0.0607684210697484,
+      "screening_threshold": 0.1,
+      "carried_forward": true
+    },
+    {
+      "term": "actual_sub_vehicle_ratio",
+      "kind": "main",
+      "standardized_coefficient": -0.21926059836044684,
+      "hc3_standard_error_descriptive": 0.059148044285695894,
+      "screening_threshold": 0.1,
+      "carried_forward": true
+    },
+    {
+      "term": "actual_transfer_ratio",
+      "kind": "main",
+      "standardized_coefficient": -0.31671339940025817,
+      "hc3_standard_error_descriptive": 0.05781390629585277,
+      "screening_threshold": 0.1,
+      "carried_forward": true
+    },
+    {
+      "term": "log_production_scale",
+      "kind": "main",
+      "standardized_coefficient": 0.7381109057341348,
+      "hc3_standard_error_descriptive": 0.059654165787217085,
+      "screening_threshold": 0.1,
+      "carried_forward": true
+    },
+    {
+      "term": "log_customers:actual_main_vehicle_ratio",
+      "kind": "interaction",
+      "standardized_coefficient": -0.055845578913201216,
+      "hc3_standard_error_descriptive": 0.051615088748168204,
+      "screening_threshold": 0.05,
+      "carried_forward": true
+    },
+    {
+      "term": "log_customers:actual_sub_vehicle_ratio",
+      "kind": "interaction",
+      "standardized_coefficient": -0.015064597333368674,
+      "hc3_standard_error_descriptive": 0.05114499830322513,
+      "screening_threshold": 0.05,
+      "carried_forward": false
+    },
+    {
+      "term": "log_customers:log_production_scale",
+      "kind": "interaction",
+      "standardized_coefficient": 0.029856197090870357,
+      "hc3_standard_error_descriptive": 0.04908264957675024,
+      "screening_threshold": 0.05,
+      "carried_forward": false
+    },
+    {
+      "term": "actual_main_vehicle_ratio:actual_sub_vehicle_ratio",
+      "kind": "interaction",
+      "standardized_coefficient": -0.08330453688260288,
+      "hc3_standard_error_descriptive": 0.053403423542354896,
+      "screening_threshold": 0.05,
+      "carried_forward": true
+    },
+    {
+      "term": "actual_transfer_ratio:log_production_scale",
+      "kind": "interaction",
+      "standardized_coefficient": -0.15348855478742307,
+      "hc3_standard_error_descriptive": 0.0670313051817497,
+      "screening_threshold": 0.05,
+      "carried_forward": true
+    }
+  ],
+  "carried_forward_terms": [
+    "actual_main_vehicle_ratio",
+    "actual_sub_vehicle_ratio",
+    "actual_transfer_ratio",
+    "log_production_scale",
+    "log_customers:actual_main_vehicle_ratio",
+    "actual_main_vehicle_ratio:actual_sub_vehicle_ratio",
+    "actual_transfer_ratio:log_production_scale"
+  ],
+  "interpretation": "Exploratory standardized coefficients only; no confirmatory p-values are reported.",
+  "fractional_design_caution": "transfer ratio and data seed are cycled through the fractional design; no Gate 2-B coefficient is labelled confirmatory"
+}

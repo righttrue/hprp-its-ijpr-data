@@ -1,0 +1,142 @@
+{
+  "protocol_id": "hprp-its-gate1-calibration-v1",
+  "frozen_before_execution": true,
+  "code_release": "1.0.0",
+  "solver_version": "hprp-its-lns-1.0.0",
+  "solver_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+  "instance_schema_version": 4,
+  "run_seconds": 30.0,
+  "search_seeds": [0, 1, 2, 3, 4],
+  "task_order_seed": 20260811,
+  "instance_design": {
+    "customer_counts": [10, 20, 30],
+    "data_seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+    "vehicle_ratio_pair": [0.25, 0.25],
+    "transfer_ratio": 0.25,
+    "production_scale": 0.5,
+    "processing_std": 10.0,
+    "expected_instances": 30
+  },
+  "fixed_parameters": {
+    "iterations": 1000000000,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "verbose_interval": 0,
+    "assert_role_boundaries": true
+  },
+  "candidates": [
+    {
+      "id": "C00_baseline",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.5,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C01_destroy_narrow",
+      "min_remove_fraction": 0.05,
+      "max_remove_fraction": 0.2,
+      "repair_noise": 0.5,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C02_destroy_wide",
+      "min_remove_fraction": 0.15,
+      "max_remove_fraction": 0.5,
+      "repair_noise": 0.5,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C03_repair_low_noise",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.1,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C04_repair_high_noise",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.9,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C05_structure_low",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.5,
+      "activation_probability": 0.05,
+      "d_relocate_probability": 0.05,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C06_structure_high",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.5,
+      "activation_probability": 0.3,
+      "d_relocate_probability": 0.2,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001
+    },
+    {
+      "id": "C07_annealing_cold",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.5,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.02,
+      "initial_acceptance_probability": 0.2,
+      "final_temperature_ratio": 0.0001
+    },
+    {
+      "id": "C08_annealing_hot",
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "repair_noise": 0.5,
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "initial_worse_fraction": 0.1,
+      "initial_acceptance_probability": 0.8,
+      "final_temperature_ratio": 0.01
+    }
+  ],
+  "selection_rule": {
+    "eligibility": "all 150 runs completed with valid=true",
+    "block": "instance_id x search_seed",
+    "primary_metric": "median paired relative gap (%) to the best candidate in each block",
+    "near_best_margin_percentage_points": 0.1,
+    "near_best_tiebreakers": [
+      "lowest p90 paired relative gap",
+      "lowest median within-instance objective CV across search seeds",
+      "highest median DAG evaluations per second",
+      "lexicographically smallest candidate id"
+    ]
+  },
+  "telemetry_note": "Release 1.0.0 records best-improvement iterations but not timestamps. Gate 1 therefore reports best-iteration fraction instead of exact time-to-best; no frozen solver file is modified."
+}

@@ -1,0 +1,424 @@
+{
+  "protocol_id": "hprp-its-lns-ablation-v1",
+  "protocol_hash": "5ee349ccbd2eb45b7eb0dd8d9c9268663750a0773d4257dd915ee223ecd4f52b",
+  "status": "PASS",
+  "raw_record_count": 1050,
+  "inference_method": {
+    "test": "two-sided exact paired sign test, ties excluded",
+    "multiplicity": "Holm family-wise adjustment across six full-versus-ablation contrasts",
+    "interval": "deterministic 10000-resample paired bootstrap CI for the mean percent reduction",
+    "alpha": 0.05
+  },
+  "comparisons": [
+    {
+      "variant_id": "A01_no_activation",
+      "paired_blocks": 150,
+      "full_wins": 60,
+      "ties": 48,
+      "full_losses": 42,
+      "mean_full_objective_reduction_percent": 2.4697896229794174,
+      "mean_bootstrap_ci95_low": 1.5067671070054096,
+      "mean_bootstrap_ci95_high": 3.5564342425103033,
+      "sign_test_p_raw": 0.09183767826908232,
+      "sign_test_p_holm": 0.45918839134541156
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "paired_blocks": 150,
+      "full_wins": 57,
+      "ties": 41,
+      "full_losses": 52,
+      "mean_full_objective_reduction_percent": 1.3068235206309011,
+      "mean_bootstrap_ci95_low": 0.6426035689961636,
+      "mean_bootstrap_ci95_high": 2.0318040788834173,
+      "sign_test_p_raw": 0.701811182064683,
+      "sign_test_p_holm": 1.0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "paired_blocks": 150,
+      "full_wins": 56,
+      "ties": 41,
+      "full_losses": 53,
+      "mean_full_objective_reduction_percent": 2.1557739555228643,
+      "mean_bootstrap_ci95_low": 1.187823919598953,
+      "mean_bootstrap_ci95_high": 3.2109059042916166,
+      "sign_test_p_raw": 0.8481947835965659,
+      "sign_test_p_holm": 1.0
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "paired_blocks": 150,
+      "full_wins": 44,
+      "ties": 57,
+      "full_losses": 49,
+      "mean_full_objective_reduction_percent": -0.01632405717482138,
+      "mean_bootstrap_ci95_low": -0.2690027285685032,
+      "mean_bootstrap_ci95_high": 0.22652393012259087,
+      "sign_test_p_raw": 0.6785320136533252,
+      "sign_test_p_holm": 1.0
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "paired_blocks": 150,
+      "full_wins": 119,
+      "ties": 20,
+      "full_losses": 11,
+      "mean_full_objective_reduction_percent": 2.2318529495910493,
+      "mean_bootstrap_ci95_low": 1.8426543360414138,
+      "mean_bootstrap_ci95_high": 2.62989691832199,
+      "sign_test_p_raw": 4.6966135406816054e-24,
+      "sign_test_p_holm": 2.817968124408963e-23
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "paired_blocks": 150,
+      "full_wins": 44,
+      "ties": 51,
+      "full_losses": 55,
+      "mean_full_objective_reduction_percent": -0.23247703690734753,
+      "mean_bootstrap_ci95_low": -0.5338565404256218,
+      "mean_bootstrap_ci95_high": 0.05912100122004135,
+      "sign_test_p_raw": 0.31487989103762243,
+      "sign_test_p_holm": 1.0
+    }
+  ],
+  "operator_use_audit": [
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "activate_d",
+      "calls": 61,
+      "changed": 61,
+      "accepted": 25,
+      "new_best": 9
+    },
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "assignment_destroy",
+      "calls": 2920616,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "assignment_projection",
+      "calls": 2920616,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "assignment_regret2_repair",
+      "calls": 2920616,
+      "changed": 1752375,
+      "accepted": 1297168,
+      "new_best": 1769
+    },
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "relocate_d_ownership",
+      "calls": 292377,
+      "changed": 292377,
+      "accepted": 6139,
+      "new_best": 44
+    },
+    {
+      "variant_id": "A00_full_selected",
+      "operator": "route_order_relocate",
+      "calls": 1919,
+      "changed": 322,
+      "accepted": 322,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "activate_d",
+      "calls": 0,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "assignment_destroy",
+      "calls": 2958171,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "assignment_projection",
+      "calls": 2958171,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "assignment_regret2_repair",
+      "calls": 2958171,
+      "changed": 1683230,
+      "accepted": 1308817,
+      "new_best": 1673
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "relocate_d_ownership",
+      "calls": 296569,
+      "changed": 296569,
+      "accepted": 19362,
+      "new_best": 38
+    },
+    {
+      "variant_id": "A01_no_activation",
+      "operator": "route_order_relocate",
+      "calls": 1823,
+      "changed": 320,
+      "accepted": 320,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "activate_d",
+      "calls": 54,
+      "changed": 54,
+      "accepted": 25,
+      "new_best": 14
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "assignment_destroy",
+      "calls": 3040532,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "assignment_projection",
+      "calls": 3040532,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "assignment_regret2_repair",
+      "calls": 3040532,
+      "changed": 1798365,
+      "accepted": 1414734,
+      "new_best": 1700
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "relocate_d_ownership",
+      "calls": 0,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A02_no_d_relocate",
+      "operator": "route_order_relocate",
+      "calls": 1850,
+      "changed": 317,
+      "accepted": 317,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "activate_d",
+      "calls": 0,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "assignment_destroy",
+      "calls": 3008706,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "assignment_projection",
+      "calls": 3008706,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "assignment_regret2_repair",
+      "calls": 3008706,
+      "changed": 1627926,
+      "accepted": 1473598,
+      "new_best": 1621
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "relocate_d_ownership",
+      "calls": 0,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A03_no_structural_moves",
+      "operator": "route_order_relocate",
+      "calls": 1771,
+      "changed": 278,
+      "accepted": 278,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "activate_d",
+      "calls": 62,
+      "changed": 62,
+      "accepted": 25,
+      "new_best": 10
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "assignment_destroy",
+      "calls": 3039512,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "assignment_projection",
+      "calls": 3039512,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "assignment_regret2_repair",
+      "calls": 3039512,
+      "changed": 1820480,
+      "accepted": 1372122,
+      "new_best": 1998
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "relocate_d_ownership",
+      "calls": 303429,
+      "changed": 303429,
+      "accepted": 7517,
+      "new_best": 56
+    },
+    {
+      "variant_id": "A04_no_order_local_search",
+      "operator": "route_order_relocate",
+      "calls": 2148,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "activate_d",
+      "calls": 42,
+      "changed": 42,
+      "accepted": 25,
+      "new_best": 10
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "assignment_destroy",
+      "calls": 2963966,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "assignment_projection",
+      "calls": 2963966,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "assignment_regret2_repair",
+      "calls": 2963966,
+      "changed": 935903,
+      "accepted": 1939648,
+      "new_best": 1296
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "relocate_d_ownership",
+      "calls": 296123,
+      "changed": 296123,
+      "accepted": 8700,
+      "new_best": 77
+    },
+    {
+      "variant_id": "A05_no_repair_noise",
+      "operator": "route_order_relocate",
+      "calls": 1446,
+      "changed": 303,
+      "accepted": 303,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "activate_d",
+      "calls": 254,
+      "changed": 254,
+      "accepted": 25,
+      "new_best": 19
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "assignment_destroy",
+      "calls": 2942504,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "assignment_projection",
+      "calls": 2942504,
+      "changed": 0,
+      "accepted": 0,
+      "new_best": 0
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "assignment_regret2_repair",
+      "calls": 2942504,
+      "changed": 1838885,
+      "accepted": 966103,
+      "new_best": 1882
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "relocate_d_ownership",
+      "calls": 294085,
+      "changed": 294085,
+      "accepted": 91,
+      "new_best": 37
+    },
+    {
+      "variant_id": "A06_near_greedy_acceptance",
+      "operator": "route_order_relocate",
+      "calls": 2032,
+      "changed": 359,
+      "accepted": 359,
+      "new_best": 0
+    }
+  ]
+}

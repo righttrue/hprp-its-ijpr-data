@@ -1,0 +1,175 @@
+{
+  "schema_version": 4,
+  "generator_version": "hprp-its-generator-1.0.0",
+  "problem": {
+    "name": "Hierarchical Production-Routing Problem with Inter-Vehicle Transfers and Synchronisation",
+    "acronym": "HPRP-ITS"
+  },
+  "instance_id": "hprp_spclustered_c10_d3_m1_s2_ps025_seed704",
+  "family": "controlled_spatial_hprp_tpdr",
+  "seed": 704,
+  "data_seed": 704,
+  "sets": {
+    "customers": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9"
+    ],
+    "dcs": [
+      "d0",
+      "d1",
+      "d2"
+    ],
+    "main": [
+      "m0"
+    ],
+    "sub": [
+      "s0",
+      "s1"
+    ]
+  },
+  "coordinates": {
+    "o": [
+      50,
+      50
+    ],
+    "op": [
+      50,
+      50
+    ],
+    "c0": [
+      80,
+      27
+    ],
+    "c1": [
+      75,
+      20
+    ],
+    "c2": [
+      74,
+      18
+    ],
+    "c3": [
+      83,
+      21
+    ],
+    "c4": [
+      28,
+      74
+    ],
+    "c5": [
+      31,
+      79
+    ],
+    "c6": [
+      24,
+      73
+    ],
+    "c7": [
+      30,
+      68
+    ],
+    "c8": [
+      64,
+      24
+    ],
+    "c9": [
+      30,
+      72
+    ],
+    "d0": [
+      29,
+      73
+    ],
+    "d1": [
+      78,
+      22
+    ],
+    "d2": [
+      65,
+      24
+    ]
+  },
+  "processing_time_main": {
+    "c0": 23,
+    "c1": 23,
+    "c2": 24,
+    "c3": 25,
+    "c4": 26,
+    "c5": 28,
+    "c6": 23,
+    "c7": 26,
+    "c8": 20,
+    "c9": 28
+  },
+  "processing_time_sub": {
+    "c0": 27,
+    "c1": 26,
+    "c2": 29,
+    "c3": 25,
+    "c4": 27,
+    "c5": 21,
+    "c6": 30,
+    "c7": 26,
+    "c8": 22,
+    "c9": 25
+  },
+  "big_m": 2865.0,
+  "distance_rule": "euclidean",
+  "objective": "minimize_makespan",
+  "capacity_constraints": false,
+  "generation": {
+    "coordinate_bounds": [
+      0,
+      100
+    ],
+    "base_processing_distribution": "Normal(mean=100, std=10.0)",
+    "base_processing_mean": 100.0,
+    "base_processing_variance": 100.0,
+    "base_processing_std": 10.0,
+    "production_scale": 0.25,
+    "expected_scaled_mean": 25.0,
+    "requested_main_vehicle_ratio": 0.1,
+    "requested_sub_vehicle_ratio": 0.2,
+    "requested_total_vehicle_ratio": 0.30000000000000004,
+    "requested_transfer_ratio": 0.3,
+    "actual_main_vehicle_ratio": 0.1,
+    "actual_sub_vehicle_ratio": 0.2,
+    "total_vehicle_count": 3,
+    "actual_total_vehicle_ratio": 0.3,
+    "vehicle_imbalance_count": 1,
+    "vehicle_imbalance_ratio": 0.1,
+    "main_share_of_total_fleet": 0.3333333333333333,
+    "actual_transfer_ratio": 0.3,
+    "paired_design_id": "c10_seed704",
+    "paired_random_streams": true,
+    "processing_draw_rule": "max(1, round_half_up(N(mean=100, std) * scale))",
+    "transfer_ratio_0_comma_1_interpretation": 0.1,
+    "spatial_experiment_version": "1.0.0",
+    "spatial_distribution": "clustered",
+    "spatial_pair_id": "c10_seed704",
+    "cluster_count": 2,
+    "cluster_sigma": 5.0,
+    "cluster_centers": [
+      [
+        30,
+        74
+      ],
+      [
+        74,
+        21
+      ]
+    ],
+    "depot_rule": "fixed center (50,50)",
+    "transfer_placement_rule": "deterministic farthest-first k-means centroids",
+    "mean_nearest_neighbor_distance": 4.916135937964426
+  },
+  "instance_hash": "8c2632f37f1ef21533154b626f31262607fb0863b1c32f9a197d9ccdc47a1a31"
+}

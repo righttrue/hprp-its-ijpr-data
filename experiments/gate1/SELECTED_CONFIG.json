@@ -1,0 +1,37 @@
+{
+  "status": "SELECTED",
+  "selected_at_gate": "Gate 1",
+  "candidate_id": "C03_repair_low_noise",
+  "code_release": "1.0.0",
+  "solver_version": "hprp-its-lns-1.0.0",
+  "solver_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+  "protocol_id": "hprp-its-gate1-calibration-v1",
+  "protocol_hash": "d10783e910acb3af61e1f1049b4e69b18098650b46a20e2f113f4bde6132349e",
+  "search_config": {
+    "iterations": 1000000000,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true
+  },
+  "selection_metrics": {
+    "completed_valid_runs": 150,
+    "median_paired_gap_percent": 0.10577396764211039,
+    "mean_paired_gap_percent": 0.9312170456181985,
+    "p90_paired_gap_percent": 2.6829068326549033,
+    "maximum_paired_gap_percent": 6.005539336488341,
+    "median_seed_cv_percent": 0.5050428625435897,
+    "median_dag_evaluations_per_second": 487.96528906210415,
+    "median_best_iteration_fraction": 0.40756996017773733
+  },
+  "application_rule": "Gate 2 runners must load this complete SearchConfig and set only time_limit and seed per run. The frozen lns_solver.py default profile is not the calibrated configuration."
+}

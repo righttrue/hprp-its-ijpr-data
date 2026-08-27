@@ -1,0 +1,68 @@
+{
+  "report_date": "2026-08-25",
+  "status": "experiment_in_progress_inputs_complete_ready_for_pilot",
+  "performance_execution_started": false,
+  "protocol_version": "1.0.1",
+  "protocol_sha256": "01757ce2258b650f1f6668f23b396735cf6fa59da9fad5a0b10618dd7be96a60",
+  "preparation_script_sha256": "ae2089b98fdb6e62850a8a73ab33f2885a142170b8551954132b9ec08966c568",
+  "pipeline_sha256": "6865049a2dca678bce5b0c09e41b4429149a541de481a7f5c351293ccec1e51e",
+  "lns_loader_sha256": "aec12b52c5d633a32d9a0e3abce594796ea8aa844d662412f0a393bdac75a79a",
+  "manifests": {
+    "source_sha256": "ea5e512903b802e47c63f0fb89f28889ac2dc12e45050ed932d16fa8a5d12233",
+    "selection_sha256": "8f6f71440d6959e57e3c2e1a596af9295aae2212c03de47b6c38e13ff9c8ea0f",
+    "slicing_sha256": "9a336bdade77affe37e3bc79f4f2b9db0916cdd8a2aaea50a8ce29fd9abc4aa0",
+    "instances_sha256": "4ff62a44236ddf8712356307acd38470a80c57801811f228c88f5b3910446eca",
+    "instance_manifest_content_sha256": "bfd5b3f6843216036a7d7d0e0923c0e6eb71ed0f0d7fa63450c97d21f4353c1d"
+  },
+  "slicing": {
+    "selected_parts": 100,
+    "successful_slices": 100,
+    "retained_compressed_gcodes": 100,
+    "compressed_gcode_bytes": 38791278,
+    "visual_review": "PASS",
+    "main_stage_minutes": {"minimum": 0.5, "median": 28.90833333333333, "maximum": 579.2333333333333},
+    "positive_support_toolpath_parts": 43,
+    "positive_soluble_filament_parts": 43,
+    "support_presence_used_as_selection_criterion": false,
+    "technical_exclusions": [
+      {
+        "file_id": 91606,
+        "reason_code": "profile_unsliceable_no_extrusions_generated",
+        "replacement_file_id": 343543,
+        "replacement_rule": "next eligible candidate in frozen selection-key order"
+      }
+    ]
+  },
+  "instances": {
+    "count": 60,
+    "overlap_allowed": true,
+    "complete_design": "3 customer sizes x 4 configurations x 5 blocks",
+    "customer_sizes": [25, 50, 99],
+    "fleet_sizes": {
+      "25": {"main": 5, "sub": 4, "transfer_nodes": 5},
+      "50": {"main": 6, "sub": 7, "transfer_nodes": 10},
+      "99": {"main": 11, "sub": 13, "transfer_nodes": 20}
+    },
+    "unique_published_spatial_matrices_per_size": 1,
+    "remaining_blocks": "four deterministic part-assignment replicates per customer size",
+    "travel_matrix_used_exactly_for_optimisation": true,
+    "mds_coordinates_used_for_optimisation": false,
+    "mds_relative_frobenius_error_for_visualisation": {
+      "25": 0.24367300321758825,
+      "50": 3.824631567857033,
+      "99": 3.9133247814646617
+    }
+  },
+  "verification": {
+    "preflight_checks_passed": 17,
+    "preflight_checks_failed": 0,
+    "instance_file_and_content_hashes_verified": 60,
+    "solver_loader_and_symmetric_travel_checks_passed": 60,
+    "initial_solution_and_dag_feasibility_checks_passed": 60,
+    "notebook_code_cells_executed": 6,
+    "notebook_error_outputs": 0,
+    "technical_pilot_executed": false,
+    "performance_runs_executed": 0
+  },
+  "interpretation_limit": "The post-processing values are literature-derived scenarios and are not part-specific physical measurements. Only 43 of the 100 original-orientation slices generated support toolpaths; this fact is retained transparently and was not used for performance-based selection."
+}

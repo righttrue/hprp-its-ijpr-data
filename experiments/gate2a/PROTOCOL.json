@@ -1,0 +1,60 @@
+{
+  "protocol_id": "hprp-its-gate2a-small-optimality-v1",
+  "frozen_before_execution": true,
+  "code_release": "1.0.0",
+  "instance_schema_version": 4,
+  "task_order_seed": 20260812,
+  "frozen_components": {
+    "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+    "lns_sha256": "98ff24f3815f46226a9fef53d9f8efc2fd4b08c3e2645ed933d8c7a5e78924a9",
+    "milp_sha256": "ed9147eeef0c7d9a26e5c229e345deffb83a32028775aaef7049aeaee57ea875",
+    "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03",
+    "prepare_instances_sha256": "5aea1b1b757aca38578b4c9e7b656b2afba20529c9e066910effa38aee01cb06",
+    "runner_sha256": "6cd2666dcec4fc38af1bf1a138a9eddb5f98bb9620ecce3ff1e4d6b1431e21bd"
+  },
+  "instance_design": {
+    "customer_counts": [5, 7, 10],
+    "data_seeds": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209],
+    "main_vehicles": 2,
+    "sub_vehicles": 2,
+    "transfer_nodes": 3,
+    "production_scale": 0.5,
+    "processing_std": 10.0,
+    "expected_instances": 30
+  },
+  "milp": {
+    "seconds": 3600.0,
+    "threads": 1,
+    "solver_seed_rule": "data_seed",
+    "target_mip_gap": 0.0
+  },
+  "lns": {
+    "seconds": 300.0,
+    "search_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "processes_per_run": 1,
+    "selected_candidate_id": "C03_repair_low_noise"
+  },
+  "execution_policy": {
+    "physical_core_workers": 20,
+    "milp_and_lns_stages_separate": true,
+    "simultaneous_milp_lns_execution": false,
+    "within_stage_parallel_runs": true,
+    "timing_interpretation": "Runtimes are measured under fixed within-stage parallel load and are not used for a direct solver-speed claim."
+  },
+  "comparison": {
+    "absolute_tolerance": 1e-06,
+    "relative_tolerance": 1e-08,
+    "exact_hit_definition": "abs(lns_objective - proven_optimum) <= absolute_tolerance + relative_tolerance * abs(proven_optimum)",
+    "primary_metrics": [
+      "MILP optimal count",
+      "LNS exact-hit rate on proven-optimal instances",
+      "mean and median exact gap",
+      "instances with at least one exact hit"
+    ],
+    "nonoptimal_milp_metrics": [
+      "LNS-MILP incumbent difference",
+      "certified gap using min(LNS, MILP incumbent) and MILP lower bound"
+    ]
+  },
+  "gate_rule": "All 30 MILP records and all 300 valid LNS records must be present; no LNS objective may be below a proven optimum beyond tolerance. MILP optimality is an outcome, not a pass requirement."
+}
