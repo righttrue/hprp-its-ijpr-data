@@ -1,0 +1,2866 @@
+C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\zmq\_future.py:724: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+Traceback (most recent call last):
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\notebooks\run_resource_controlled_master.py", line 104, in main
+    client.execute()
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+if not EXECUTE_INCOMPLETE:
+    print("Execution skipped. The audit above is read-only for performance records.")
+elif CONFIRMATION != REQUIRED_CONFIRMATION:
+    raise RuntimeError(
+        f"confirmation mismatch; expected {REQUIRED_CONFIRMATION!r}"
+    )
+else:
+    running = other_running_masters()
+    if running and not ALLOW_CONCURRENT_MASTER:
+        raise RuntimeError(
+            "another experiment master is marked running; resume or finish it first: "
+            + "; ".join(running)
+        )
+    for stage in STAGES:
+        execute_stage(stage)
+    master_progress["status"] = "completed"
+    master_progress["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    store_progress()
+    print("All registered experiment stages are complete.")
+
+------------------
+
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+time limit: 3600.0
+threads: 1
+record constraint tolerance: 1e-06
+record integrality tolerance: 1e-05
+long run enabled: True
+----- stdout -----
+instance preflight: PASS
+experiment ID: vi_r1_1_0_confirm_f0ac2b1f32cb
+protocol hash: 3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3
+workspace: resumed
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 0,
+  "pending_runs": 50,
+  "updated_at_utc": "2026-08-25T09:08:12.874868+00:00"
+}
+----- stdout -----
+parallel pending tasks: 50 / workers: 20
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 1,
+  "pending_runs": 49,
+  "updated_at_utc": "2026-08-25T09:08:16.121110+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 2,
+  "pending_runs": 48,
+  "updated_at_utc": "2026-08-25T09:08:16.910305+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 3,
+  "pending_runs": 47,
+  "updated_at_utc": "2026-08-25T09:08:18.158551+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 4,
+  "pending_runs": 46,
+  "updated_at_utc": "2026-08-25T09:08:21.441571+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 5,
+  "pending_runs": 45,
+  "updated_at_utc": "2026-08-25T09:08:30.575434+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 6,
+  "pending_runs": 44,
+  "updated_at_utc": "2026-08-25T09:09:23.446137+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 7,
+  "pending_runs": 43,
+  "updated_at_utc": "2026-08-25T09:09:53.683323+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 8,
+  "pending_runs": 42,
+  "updated_at_utc": "2026-08-25T09:10:09.483332+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 9,
+  "pending_runs": 41,
+  "updated_at_utc": "2026-08-25T09:11:44.005295+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 10,
+  "pending_runs": 40,
+  "updated_at_utc": "2026-08-25T09:11:44.834992+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 11,
+  "pending_runs": 39,
+  "updated_at_utc": "2026-08-25T09:13:27.536993+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 12,
+  "pending_runs": 38,
+  "updated_at_utc": "2026-08-25T09:14:16.026860+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 13,
+  "pending_runs": 37,
+  "updated_at_utc": "2026-08-25T09:14:20.692716+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 14,
+  "pending_runs": 36,
+  "updated_at_utc": "2026-08-25T09:18:55.137731+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 15,
+  "pending_runs": 35,
+  "updated_at_utc": "2026-08-25T09:24:32.896233+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 16,
+  "pending_runs": 34,
+  "updated_at_utc": "2026-08-25T09:45:15.889862+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 17,
+  "pending_runs": 33,
+  "updated_at_utc": "2026-08-25T10:08:13.436421+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 18,
+  "pending_runs": 32,
+  "updated_at_utc": "2026-08-25T10:08:13.565087+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 19,
+  "pending_runs": 31,
+  "updated_at_utc": "2026-08-25T10:08:13.694912+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 20,
+  "pending_runs": 30,
+  "updated_at_utc": "2026-08-25T10:08:13.949113+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 21,
+  "pending_runs": 29,
+  "updated_at_utc": "2026-08-25T10:08:14.358732+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 22,
+  "pending_runs": 28,
+  "updated_at_utc": "2026-08-25T10:08:17.720733+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 23,
+  "pending_runs": 27,
+  "updated_at_utc": "2026-08-25T10:08:19.169538+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 24,
+  "pending_runs": 26,
+  "updated_at_utc": "2026-08-25T10:08:22.077097+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 25,
+  "pending_runs": 25,
+  "updated_at_utc": "2026-08-25T10:08:31.196435+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 26,
+  "pending_runs": 24,
+  "updated_at_utc": "2026-08-25T10:09:24.438353+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 27,
+  "pending_runs": 23,
+  "updated_at_utc": "2026-08-25T10:09:53.891910+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 28,
+  "pending_runs": 22,
+  "updated_at_utc": "2026-08-25T10:10:09.812122+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 29,
+  "pending_runs": 21,
+  "updated_at_utc": "2026-08-25T10:11:44.307093+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 30,
+  "pending_runs": 20,
+  "updated_at_utc": "2026-08-25T10:11:46.052398+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 31,
+  "pending_runs": 19,
+  "updated_at_utc": "2026-08-25T10:13:27.939150+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 32,
+  "pending_runs": 18,
+  "updated_at_utc": "2026-08-25T10:14:17.698985+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 33,
+  "pending_runs": 17,
+  "updated_at_utc": "2026-08-25T10:14:21.114892+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 34,
+  "pending_runs": 16,
+  "updated_at_utc": "2026-08-25T10:18:55.536771+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 35,
+  "pending_runs": 15,
+  "updated_at_utc": "2026-08-25T10:24:33.497660+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 36,
+  "pending_runs": 14,
+  "updated_at_utc": "2026-08-25T10:45:17.320819+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 37,
+  "pending_runs": 13,
+  "updated_at_utc": "2026-08-25T11:08:13.994188+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 38,
+  "pending_runs": 12,
+  "updated_at_utc": "2026-08-25T11:08:14.063388+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 39,
+  "pending_runs": 11,
+  "updated_at_utc": "2026-08-25T11:08:14.156282+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 40,
+  "pending_runs": 10,
+  "updated_at_utc": "2026-08-25T11:08:14.574973+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 41,
+  "pending_runs": 9,
+  "updated_at_utc": "2026-08-25T11:08:14.961573+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 42,
+  "pending_runs": 8,
+  "updated_at_utc": "2026-08-25T11:08:18.031942+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 43,
+  "pending_runs": 7,
+  "updated_at_utc": "2026-08-25T11:08:19.677799+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 44,
+  "pending_runs": 6,
+  "updated_at_utc": "2026-08-25T11:08:22.592742+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 45,
+  "pending_runs": 5,
+  "updated_at_utc": "2026-08-25T11:08:31.625024+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 46,
+  "pending_runs": 4,
+  "updated_at_utc": "2026-08-25T11:09:24.969896+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 47,
+  "pending_runs": 3,
+  "updated_at_utc": "2026-08-25T11:09:54.334929+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 48,
+  "pending_runs": 2,
+  "updated_at_utc": "2026-08-25T11:10:10.187812+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 49,
+  "pending_runs": 1,
+  "updated_at_utc": "2026-08-25T11:11:44.683325+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 50,
+  "pending_runs": 0,
+  "updated_at_utc": "2026-08-25T11:11:46.406321+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 50,
+  "pending_runs": 0,
+  "updated_at_utc": "2026-08-25T11:11:46.481961+00:00",
+  "complete_pairs": 25,
+  "all_pairs_complete": true
+}
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+source preflight: PASS
+experiment ID: tpdr_gate2a_30_dc71a8da5544
+protocol hash: 27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f
+workspace: resumed
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 0,
+  "pending_runs": 30,
+  "record_origin_counts": {
+    "pending": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 30
+  },
+  "updated_at_utc": "2026-08-25T11:11:48.278666+00:00"
+}
+----- stdout -----
+parallel pending tasks: 30 / workers: 20
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 1,
+  "pending_runs": 29,
+  "record_origin_counts": {
+    "pending": 29,
+    "audited_solver_run": 1
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 29,
+    "hprp_better": 1
+  },
+  "updated_at_utc": "2026-08-25T11:11:51.555122+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 2,
+  "pending_runs": 28,
+  "record_origin_counts": {
+    "pending": 28,
+    "audited_solver_run": 2
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 28,
+    "hprp_better": 2
+  },
+  "updated_at_utc": "2026-08-25T11:11:51.701157+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 3,
+  "pending_runs": 27,
+  "record_origin_counts": {
+    "pending": 27,
+    "audited_solver_run": 3
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 27,
+    "hprp_better": 3
+  },
+  "updated_at_utc": "2026-08-25T11:11:52.190029+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 4,
+  "pending_runs": 26,
+  "record_origin_counts": {
+    "pending": 26,
+    "audited_solver_run": 4
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 26,
+    "hprp_better": 4
+  },
+  "updated_at_utc": "2026-08-25T11:11:52.317945+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 5,
+  "pending_runs": 25,
+  "record_origin_counts": {
+    "pending": 25,
+    "audited_solver_run": 5
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 25,
+    "hprp_better": 5
+  },
+  "updated_at_utc": "2026-08-25T11:11:53.061757+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 6,
+  "pending_runs": 24,
+  "record_origin_counts": {
+    "pending": 24,
+    "audited_solver_run": 6
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 24,
+    "hprp_better": 6
+  },
+  "updated_at_utc": "2026-08-25T11:11:53.300119+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 7,
+  "pending_runs": 23,
+  "record_origin_counts": {
+    "audited_solver_run": 7,
+    "pending": 23
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 7,
+    "pending": 23
+  },
+  "updated_at_utc": "2026-08-25T11:11:55.514778+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 8,
+  "pending_runs": 22,
+  "record_origin_counts": {
+    "audited_solver_run": 8,
+    "pending": 22
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 8,
+    "pending": 22
+  },
+  "updated_at_utc": "2026-08-25T11:11:56.506647+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 9,
+  "pending_runs": 21,
+  "record_origin_counts": {
+    "audited_solver_run": 9,
+    "pending": 21
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 9,
+    "pending": 21
+  },
+  "updated_at_utc": "2026-08-25T11:12:06.971133+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 10,
+  "pending_runs": 20,
+  "record_origin_counts": {
+    "audited_solver_run": 10,
+    "pending": 20
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 10,
+    "pending": 20
+  },
+  "updated_at_utc": "2026-08-25T11:12:10.211935+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 11,
+  "pending_runs": 19,
+  "record_origin_counts": {
+    "audited_solver_run": 11,
+    "pending": 19
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "pending": 19
+  },
+  "updated_at_utc": "2026-08-25T11:15:55.955398+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 12,
+  "pending_runs": 18,
+  "record_origin_counts": {
+    "audited_solver_run": 12,
+    "pending": 18
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "pending": 18,
+    "hprp_certified_better": 1
+  },
+  "updated_at_utc": "2026-08-25T11:16:40.272650+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 13,
+  "pending_runs": 17,
+  "record_origin_counts": {
+    "audited_solver_run": 13,
+    "pending": 17
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 2,
+    "pending": 17
+  },
+  "updated_at_utc": "2026-08-25T11:16:46.742250+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 14,
+  "pending_runs": 16,
+  "record_origin_counts": {
+    "audited_solver_run": 14,
+    "pending": 16
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 3,
+    "pending": 16
+  },
+  "updated_at_utc": "2026-08-25T11:16:49.470863+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 15,
+  "pending_runs": 15,
+  "record_origin_counts": {
+    "audited_solver_run": 15,
+    "pending": 15
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 4,
+    "pending": 15
+  },
+  "updated_at_utc": "2026-08-25T11:18:29.982840+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 16,
+  "pending_runs": 14,
+  "record_origin_counts": {
+    "audited_solver_run": 16,
+    "pending": 14
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 4,
+    "pending": 14
+  },
+  "updated_at_utc": "2026-08-25T11:19:17.925189+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 17,
+  "pending_runs": 13,
+  "record_origin_counts": {
+    "audited_solver_run": 17,
+    "pending": 13
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 5,
+    "pending": 13
+  },
+  "updated_at_utc": "2026-08-25T11:19:52.363889+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 18,
+  "pending_runs": 12,
+  "record_origin_counts": {
+    "audited_solver_run": 18,
+    "pending": 12
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 6,
+    "pending": 12
+  },
+  "updated_at_utc": "2026-08-25T11:20:10.942886+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 19,
+  "pending_runs": 11,
+  "record_origin_counts": {
+    "audited_solver_run": 19,
+    "pending": 11
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "pending": 11
+  },
+  "updated_at_utc": "2026-08-25T11:20:47.848389+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 20,
+  "pending_runs": 10,
+  "record_origin_counts": {
+    "audited_solver_run": 20,
+    "pending": 10
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 1,
+    "pending": 10
+  },
+  "updated_at_utc": "2026-08-25T12:11:49.121211+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 21,
+  "pending_runs": 9,
+  "record_origin_counts": {
+    "audited_solver_run": 21,
+    "pending": 9
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 2,
+    "pending": 9
+  },
+  "updated_at_utc": "2026-08-25T12:11:51.927948+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 22,
+  "pending_runs": 8,
+  "record_origin_counts": {
+    "audited_solver_run": 22,
+    "pending": 8
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 3,
+    "pending": 8
+  },
+  "updated_at_utc": "2026-08-25T12:11:52.665407+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 23,
+  "pending_runs": 7,
+  "record_origin_counts": {
+    "audited_solver_run": 23,
+    "pending": 7
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 4,
+    "pending": 7
+  },
+  "updated_at_utc": "2026-08-25T12:11:53.459575+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 24,
+  "pending_runs": 6,
+  "record_origin_counts": {
+    "audited_solver_run": 24,
+    "pending": 6
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 5,
+    "pending": 6
+  },
+  "updated_at_utc": "2026-08-25T12:11:53.670922+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 25,
+  "pending_runs": 5,
+  "record_origin_counts": {
+    "audited_solver_run": 25,
+    "pending": 5
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 6,
+    "pending": 5
+  },
+  "updated_at_utc": "2026-08-25T12:11:54.316047+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 26,
+  "pending_runs": 4,
+  "record_origin_counts": {
+    "audited_solver_run": 26,
+    "pending": 4
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 7,
+    "pending": 4
+  },
+  "updated_at_utc": "2026-08-25T12:11:54.512171+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 27,
+  "pending_runs": 3,
+  "record_origin_counts": {
+    "audited_solver_run": 27,
+    "pending": 3
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 8,
+    "pending": 3
+  },
+  "updated_at_utc": "2026-08-25T12:11:55.717100+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 28,
+  "pending_runs": 2,
+  "record_origin_counts": {
+    "audited_solver_run": 28,
+    "pending": 2
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 9,
+    "pending": 2
+  },
+  "updated_at_utc": "2026-08-25T12:11:58.132454+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 29,
+  "pending_runs": 1,
+  "record_origin_counts": {
+    "audited_solver_run": 29,
+    "pending": 1
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 10,
+    "pending": 1
+  },
+  "updated_at_utc": "2026-08-25T12:12:07.213014+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 30,
+  "pending_runs": 0,
+  "record_origin_counts": {
+    "audited_solver_run": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 11
+  },
+  "updated_at_utc": "2026-08-25T12:12:11.408579+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 30,
+  "pending_runs": 0,
+  "record_origin_counts": {
+    "audited_solver_run": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 11
+  },
+  "updated_at_utc": "2026-08-25T12:12:11.526147+00:00",
+  "exact_pairs": 12,
+  "mean_exact_improvement_percent": 12.96556979479262,
+  "median_exact_improvement_percent": 13.946285113330397,
+  "all_records_valid": true
+}
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+selection preflight: PASS
+experiment ID: lns_budget_30_60_300_b0c4054aac61
+protocol hash: b31b37df80a93efdbee91bfcb29e0411718eae339ba298380965dfc1ec634144
+workspace: created
+----- stdout -----
+{
+  "experiment_id": "lns_budget_30_60_300_b0c4054aac61",
+  "protocol_hash": "b31b37df80a93efdbee91bfcb29e0411718eae339ba298380965dfc1ec634144",
+  "expected_runs": 135,
+  "completed_runs": 0,
+  "pending_runs": 135,
+  "updated_at_utc": "2026-08-25T12:12:13.174891+00:00"
+}
+----- stdout -----
+parallel pending tasks: 135 / workers: 20
+----- stdout -----
+[1;31m---------------------------------------------------------------------------[0m
+[1;31m_RemoteTraceback[0m                          Traceback (most recent call last)
+[1;31m_RemoteTraceback[0m: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 126, in _execute_parallel_task
+    record = run_selected_lns(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 738, in run_selected_lns
+    return selected_runner.run(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 47, in run
+    selected, config = load_selected_config(config_path, seconds, seed)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 35, in load_selected_config
+    raise ValueError("selected configuration does not match frozen LNS hash")
+ValueError: selected configuration does not match frozen LNS hash
+"""
+
+The above exception was the direct cause of the following exception:
+
+[1;31mValueError[0m                                Traceback (most recent call last)
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:163[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    162[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:449[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    448[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 449[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    451[0m [38;5;28mself[39m[38;5;241m.[39m_condition[38;5;241m.[39mwait(timeout)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    400[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m     [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m     [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+
+[1;31mValueError[0m: selected configuration does not match frozen LNS hash
+
+The above exception was the direct cause of the following exception:
+
+[1;31mRuntimeError[0m                              Traceback (most recent call last)
+Cell [1;32mIn[4], line 22[0m
+[0;32m     11[0m                 tasks[38;5;241m.[39mappend({
+[0;32m     12[0m                     [38;5;124m"[39m[38;5;124mtask_id[39m[38;5;124m"[39m: [38;5;124mf[39m[38;5;124m"[39m[38;5;132;01m{[39;00mrow[[38;5;124m'[39m[38;5;124minstance_id[39m[38;5;124m'[39m][38;5;132;01m}[39;00m[38;5;124m::t[39m[38;5;132;01m{[39;00m[38;5;28mint[39m(seconds)[38;5;132;01m}[39;00m[38;5;124m::s[39m[38;5;132;01m{[39;00msearch_seed[38;5;132;01m}[39;00m[38;5;124m"[39m,
+[0;32m     13[0m                     [38;5;124m"[39m[38;5;124mkind[39m[38;5;124m"[39m: [38;5;124m"[39m[38;5;124mlns[39m[38;5;124m"[39m,
+[1;32m   (...)[0m
+[0;32m     19[0m                     [38;5;124m"[39m[38;5;124mseed[39m[38;5;124m"[39m: search_seed,
+[0;32m     20[0m                 })
+[0;32m     21[0m [38;5;28mprint[39m([38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel pending tasks: [39m[38;5;132;01m{[39;00m[38;5;28mlen[39m(tasks)[38;5;132;01m}[39;00m[38;5;124m / workers: [39m[38;5;132;01m{[39;00mPARALLEL_WORKERS[38;5;132;01m}[39;00m[38;5;124m"[39m)
+[1;32m---> 22[0m [38;5;28;01mfor[39;00m outcome [38;5;129;01min[39;00m run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+[0;32m     23[0m             task [38;5;241m=[39m outcome[[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m]
+[0;32m     24[0m             row [38;5;241m=[39m row_by_id[task[[38;5;124m"[39m[38;5;124minstance_id[39m[38;5;124m"[39m]]
+
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:165[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+[1;32m--> 165[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    166[0m         [38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel task failed: [39m[38;5;132;01m{[39;00mtask[38;5;241m.[39mget([38;5;124m'[39m[38;5;124mtask_id[39m[38;5;124m'[39m)[38;5;132;01m}[39;00m[38;5;124m"[39m
+[0;32m    167[0m     ) [38;5;28;01mfrom[39;00m [38;5;21;01merror[39;00m
+[0;32m    168[0m [38;5;28;01myield[39;00m {[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m: task, [38;5;241m*[39m[38;5;241m*[39moutcome}
+
+[1;31mRuntimeError[0m: parallel task failed: hprp_c10_d5_m3_s3_tr050_ps100_sd010_seed300::t30::s0
+------------------
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mCellExecutionError[0m                        Traceback (most recent call last)
+Cell [1;32mIn[7], line 15[0m
+[0;32m     10[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m     11[0m         [38;5;124m"[39m[38;5;124manother experiment master is marked running; resume or finish it first: [39m[38;5;124m"[39m
+[0;32m     12[0m         [38;5;241m+[39m [38;5;124m"[39m[38;5;124m; [39m[38;5;124m"[39m[38;5;241m.[39mjoin(running)
+[0;32m     13[0m     )
+[0;32m     14[0m [38;5;28;01mfor[39;00m stage [38;5;129;01min[39;00m STAGES:
+[1;32m---> 15[0m     execute_stage(stage)
+[0;32m     16[0m master_progress[[38;5;124m"[39m[38;5;124mstatus[39m[38;5;124m"[39m] [38;5;241m=[39m [38;5;124m"[39m[38;5;124mcompleted[39m[38;5;124m"[39m
+[0;32m     17[0m master_progress[[38;5;124m"[39m[38;5;124mcompleted_at_utc[39m[38;5;124m"[39m] [38;5;241m=[39m datetime[38;5;241m.[39mnow(timezone[38;5;241m.[39mutc)[38;5;241m.[39misoformat()
+
+Cell [1;32mIn[6], line 131[0m, in [0;36mexecute_stage[1;34m(stage)[0m
+[0;32m    124[0m [38;5;28;01mtry[39;00m:
+[0;32m    125[0m     client [38;5;241m=[39m StreamingNotebookClient(
+[0;32m    126[0m         document,
+[0;32m    127[0m         timeout[38;5;241m=[39m[38;5;28;01mNone[39;00m,
+[0;32m    128[0m         kernel_name[38;5;241m=[39mCHILD_KERNEL,
+[0;32m    129[0m         resources[38;5;241m=[39m{[38;5;124m"[39m[38;5;124mmetadata[39m[38;5;124m"[39m: {[38;5;124m"[39m[38;5;124mpath[39m[38;5;124m"[39m: [38;5;28mstr[39m(STUDY_ROOT)}},
+[0;32m    130[0m     )
+[1;32m--> 131[0m     client[38;5;241m.[39mexecute()
+[0;32m    132[0m     atomic_notebook(snapshot, document)
+[0;32m    133[0m     after [38;5;241m=[39m workspace_status(stage)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py:159[0m, in [0;36mrun_sync.<locals>.wrapped[1;34m(*args, **kwargs)[0m
+[0;32m    157[0m     [38;5;28;01mif[39;00m name [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m _runner_map:
+[0;32m    158[0m         _runner_map[name] [38;5;241m=[39m _TaskRunner()
+[1;32m--> 159[0m     [38;5;28;01mreturn[39;00m _runner_map[name][38;5;241m.[39mrun(inner)
+[0;32m    160[0m [38;5;28;01mexcept[39;00m [38;5;167;01mRuntimeError[39;00m:
+[0;32m    161[0m     [38;5;28;01mpass[39;00m
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py:126[0m, in [0;36m_TaskRunner.run[1;34m(self, coro)[0m
+[0;32m    124[0m         [38;5;28mself[39m[38;5;241m.[39m__runner_thread[38;5;241m.[39mstart()
+[0;32m    125[0m fut [38;5;241m=[39m asyncio[38;5;241m.[39mrun_coroutine_threadsafe(coro, [38;5;28mself[39m[38;5;241m.[39m__io_loop)
+[1;32m--> 126[0m [38;5;28;01mreturn[39;00m fut[38;5;241m.[39mresult([38;5;28;01mNone[39;00m)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:456[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    454[0m     [38;5;28;01mraise[39;00m CancelledError()
+[0;32m    455[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 456[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    457[0m [38;5;28;01melse[39;00m:
+[0;32m    458[0m     [38;5;28;01mraise[39;00m [38;5;167;01mTimeoutError[39;00m()
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    399[0m [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception:
+[0;32m    400[0m     [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m         [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m     [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m         [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+[0;32m    404[0m         [38;5;28mself[39m [38;5;241m=[39m [38;5;28;01mNone[39;00m
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:709[0m, in [0;36mNotebookClient.async_execute[1;34m(self, reset_kc, **kwargs)[0m
+[0;32m    702[0m             [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    703[0m                 [38;5;124m'[39m[38;5;124mKernel info received message content has no [39m[38;5;124m"[39m[38;5;124mlanguage_info[39m[38;5;124m"[39m[38;5;124m key. [39m[38;5;124m'[39m
+[0;32m    704[0m                 [38;5;124m"[39m[38;5;124mContent is:[39m[38;5;130;01m\n[39;00m[38;5;124m"[39m [38;5;241m+[39m [38;5;28mstr[39m(info_msg[[38;5;124m"[39m[38;5;124mcontent[39m[38;5;124m"[39m])
+[0;32m    705[0m             )
+[0;32m    706[0m     [38;5;28;01mfor[39;00m index, cell [38;5;129;01min[39;00m [38;5;28menumerate[39m([38;5;28mself[39m[38;5;241m.[39mnb[38;5;241m.[39mcells):
+[0;32m    707[0m         [38;5;66;03m# Ignore `'execution_count' in content` as it's always 1[39;00m
+[0;32m    708[0m         [38;5;66;03m# when store_history is False[39;00m
+[1;32m--> 709[0m         [38;5;28;01mawait[39;00m [38;5;28mself[39m[38;5;241m.[39masync_execute_cell(
+[0;32m    710[0m             cell, index, execution_count[38;5;241m=[39m[38;5;28mself[39m[38;5;241m.[39mcode_cells_executed [38;5;241m+[39m [38;5;241m1[39m
+[0;32m    711[0m         )
+[0;32m    712[0m     [38;5;28mself[39m[38;5;241m.[39mset_widgets_metadata()
+[0;32m    714[0m [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39mnb
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:1062[0m, in [0;36mNotebookClient.async_execute_cell[1;34m(self, cell, cell_index, execution_count, store_history)[0m
+[0;32m   1058[0m                 new_outputs[38;5;241m.[39minsert(i, stdout)
+[0;32m   1060[0m     cell[38;5;241m.[39moutputs [38;5;241m=[39m new_outputs
+[1;32m-> 1062[0m [38;5;28;01mawait[39;00m [38;5;28mself[39m[38;5;241m.[39m_check_raise_for_error(cell, cell_index, exec_reply)
+[0;32m   1064[0m [38;5;28mself[39m[38;5;241m.[39mnb[[38;5;124m"[39m[38;5;124mcells[39m[38;5;124m"[39m][cell_index] [38;5;241m=[39m cell
+[0;32m   1065[0m [38;5;28;01mreturn[39;00m cell
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:918[0m, in [0;36mNotebookClient._check_raise_for_error[1;34m(self, cell, cell_index, exec_reply)[0m
+[0;32m    914[0m [38;5;28;01mawait[39;00m run_hook(
+[0;32m    915[0m     [38;5;28mself[39m[38;5;241m.[39mon_cell_error, cell[38;5;241m=[39mcell, cell_index[38;5;241m=[39mcell_index, execute_reply[38;5;241m=[39mexec_reply
+[0;32m    916[0m )
+[0;32m    917[0m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m cell_allows_errors:
+[1;32m--> 918[0m     [38;5;28;01mraise[39;00m CellExecutionError[38;5;241m.[39mfrom_cell_and_msg(cell, exec_reply_content)
+
+[1;31mCellExecutionError[0m: An error occurred while executing the following cell:
+------------------
+if not EXECUTE_LONG_RUN:
+    print("Long run skipped. Set EXECUTE_LONG_RUN=True to start.")
+else:
+    RECORD_DIR.mkdir(parents=True, exist_ok=True)
+    row_by_id = {row["instance_id"]: row for row in instances}
+    tasks = []
+    for row in instances:
+        for seconds in TIME_BUDGETS:
+            for search_seed in SEARCH_SEEDS:
+                if load_valid_budget_record(row, seconds, search_seed) is None:
+                    tasks.append({
+                        "task_id": f"{row['instance_id']}::t{int(seconds)}::s{search_seed}",
+                        "kind": "lns",
+                        "instance_id": row["instance_id"],
+                        "seconds": seconds,
+                        "search_seed": search_seed,
+                        "study_root": str(STUDY_ROOT),
+                        "instance_path": str(STUDY_ROOT / row["relative_path"]),
+                        "seed": search_seed,
+                    })
+    print(f"parallel pending tasks: {len(tasks)} / workers: {PARALLEL_WORKERS}")
+    for outcome in run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+                task = outcome["task"]
+                row = row_by_id[task["instance_id"]]
+                seconds = float(task["seconds"])
+                search_seed = int(task["search_seed"])
+                record = outcome["record"]
+                record.update({
+                    "experiment_id": EXPERIMENT_ID,
+                    "protocol_hash": protocol_hash,
+                    "execution_mode": "within_stage_parallel",
+                    "parallel_workers": PARALLEL_WORKERS,
+                    "processes_per_run": 1,
+                    "cpu_threads_per_run": 1,
+                    "resource_policy_id": RESOURCE_POLICY["policy_id"],
+                    "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                })
+                atomic_json(budget_record_path(row, seconds, search_seed), record)
+                if load_valid_budget_record(row, seconds, search_seed) is None:
+                    raise RuntimeError(
+                        f"stored LNS budget record failed validation: "
+                        f"{row['instance_id']} / {seconds} / {search_seed}"
+                    )
+                print(json.dumps(write_budget_progress(), indent=2))
+
+------------------
+
+----- stdout -----
+parallel pending tasks: 135 / workers: 20
+------------------
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31m_RemoteTraceback[0m                          Traceback (most recent call last)
+[1;31m_RemoteTraceback[0m: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 126, in _execute_parallel_task
+    record = run_selected_lns(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 738, in run_selected_lns
+    return selected_runner.run(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 47, in run
+    selected, config = load_selected_config(config_path, seconds, seed)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 35, in load_selected_config
+    raise ValueError("selected configuration does not match frozen LNS hash")
+ValueError: selected configuration does not match frozen LNS hash
+"""
+
+The above exception was the direct cause of the following exception:
+
+[1;31mValueError[0m                                Traceback (most recent call last)
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:163[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    162[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:449[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    448[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 449[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    451[0m [38;5;28mself[39m[38;5;241m.[39m_condition[38;5;241m.[39mwait(timeout)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    400[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m     [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m     [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+
+[1;31mValueError[0m: selected configuration does not match frozen LNS hash
+
+The above exception was the direct cause of the following exception:
+
+[1;31mRuntimeError[0m                              Traceback (most recent call last)
+Cell [1;32mIn[4], line 22[0m
+[0;32m     11[0m                 tasks[38;5;241m.[39mappend({
+[0;32m     12[0m                     [38;5;124m"[39m[38;5;124mtask_id[39m[38;5;124m"[39m: [38;5;124mf[39m[38;5;124m"[39m[38;5;132;01m{[39;00mrow[[38;5;124m'[39m[38;5;124minstance_id[39m[38;5;124m'[39m][38;5;132;01m}[39;00m[38;5;124m::t[39m[38;5;132;01m{[39;00m[38;5;28mint[39m(seconds)[38;5;132;01m}[39;00m[38;5;124m::s[39m[38;5;132;01m{[39;00msearch_seed[38;5;132;01m}[39;00m[38;5;124m"[39m,
+[0;32m     13[0m                     [38;5;124m"[39m[38;5;124mkind[39m[38;5;124m"[39m: [38;5;124m"[39m[38;5;124mlns[39m[38;5;124m"[39m,
+[1;32m   (...)[0m
+[0;32m     19[0m                     [38;5;124m"[39m[38;5;124mseed[39m[38;5;124m"[39m: search_seed,
+[0;32m     20[0m                 })
+[0;32m     21[0m [38;5;28mprint[39m([38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel pending tasks: [39m[38;5;132;01m{[39;00m[38;5;28mlen[39m(tasks)[38;5;132;01m}[39;00m[38;5;124m / workers: [39m[38;5;132;01m{[39;00mPARALLEL_WORKERS[38;5;132;01m}[39;00m[38;5;124m"[39m)
+[1;32m---> 22[0m [38;5;28;01mfor[39;00m outcome [38;5;129;01min[39;00m run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+[0;32m     23[0m             task [38;5;241m=[39m outcome[[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m]
+[0;32m     24[0m             row [38;5;241m=[39m row_by_id[task[[38;5;124m"[39m[38;5;124minstance_id[39m[38;5;124m"[39m]]
+
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:165[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+[1;32m--> 165[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    166[0m         [38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel task failed: [39m[38;5;132;01m{[39;00mtask[38;5;241m.[39mget([38;5;124m'[39m[38;5;124mtask_id[39m[38;5;124m'[39m)[38;5;132;01m}[39;00m[38;5;124m"[39m
+[0;32m    167[0m     ) [38;5;28;01mfrom[39;00m [38;5;21;01merror[39;00m
+[0;32m    168[0m [38;5;28;01myield[39;00m {[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m: task, [38;5;241m*[39m[38;5;241m*[39moutcome}
+
+[1;31mRuntimeError[0m: parallel task failed: hprp_c10_d5_m3_s3_tr050_ps100_sd010_seed300::t30::s0
+
+
+Traceback (most recent call last):
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\notebooks\run_resource_controlled_master.py", line 141, in <module>
+    main()
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\notebooks\run_resource_controlled_master.py", line 104, in main
+    client.execute()
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+if not EXECUTE_INCOMPLETE:
+    print("Execution skipped. The audit above is read-only for performance records.")
+elif CONFIRMATION != REQUIRED_CONFIRMATION:
+    raise RuntimeError(
+        f"confirmation mismatch; expected {REQUIRED_CONFIRMATION!r}"
+    )
+else:
+    running = other_running_masters()
+    if running and not ALLOW_CONCURRENT_MASTER:
+        raise RuntimeError(
+            "another experiment master is marked running; resume or finish it first: "
+            + "; ".join(running)
+        )
+    for stage in STAGES:
+        execute_stage(stage)
+    master_progress["status"] = "completed"
+    master_progress["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+    store_progress()
+    print("All registered experiment stages are complete.")
+
+------------------
+
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+time limit: 3600.0
+threads: 1
+record constraint tolerance: 1e-06
+record integrality tolerance: 1e-05
+long run enabled: True
+----- stdout -----
+instance preflight: PASS
+experiment ID: vi_r1_1_0_confirm_f0ac2b1f32cb
+protocol hash: 3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3
+workspace: resumed
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 0,
+  "pending_runs": 50,
+  "updated_at_utc": "2026-08-25T09:08:12.874868+00:00"
+}
+----- stdout -----
+parallel pending tasks: 50 / workers: 20
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 1,
+  "pending_runs": 49,
+  "updated_at_utc": "2026-08-25T09:08:16.121110+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 2,
+  "pending_runs": 48,
+  "updated_at_utc": "2026-08-25T09:08:16.910305+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 3,
+  "pending_runs": 47,
+  "updated_at_utc": "2026-08-25T09:08:18.158551+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 4,
+  "pending_runs": 46,
+  "updated_at_utc": "2026-08-25T09:08:21.441571+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 5,
+  "pending_runs": 45,
+  "updated_at_utc": "2026-08-25T09:08:30.575434+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 6,
+  "pending_runs": 44,
+  "updated_at_utc": "2026-08-25T09:09:23.446137+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 7,
+  "pending_runs": 43,
+  "updated_at_utc": "2026-08-25T09:09:53.683323+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 8,
+  "pending_runs": 42,
+  "updated_at_utc": "2026-08-25T09:10:09.483332+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 9,
+  "pending_runs": 41,
+  "updated_at_utc": "2026-08-25T09:11:44.005295+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 10,
+  "pending_runs": 40,
+  "updated_at_utc": "2026-08-25T09:11:44.834992+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 11,
+  "pending_runs": 39,
+  "updated_at_utc": "2026-08-25T09:13:27.536993+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 12,
+  "pending_runs": 38,
+  "updated_at_utc": "2026-08-25T09:14:16.026860+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 13,
+  "pending_runs": 37,
+  "updated_at_utc": "2026-08-25T09:14:20.692716+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 14,
+  "pending_runs": 36,
+  "updated_at_utc": "2026-08-25T09:18:55.137731+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 15,
+  "pending_runs": 35,
+  "updated_at_utc": "2026-08-25T09:24:32.896233+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 16,
+  "pending_runs": 34,
+  "updated_at_utc": "2026-08-25T09:45:15.889862+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 17,
+  "pending_runs": 33,
+  "updated_at_utc": "2026-08-25T10:08:13.436421+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 18,
+  "pending_runs": 32,
+  "updated_at_utc": "2026-08-25T10:08:13.565087+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 19,
+  "pending_runs": 31,
+  "updated_at_utc": "2026-08-25T10:08:13.694912+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 20,
+  "pending_runs": 30,
+  "updated_at_utc": "2026-08-25T10:08:13.949113+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 21,
+  "pending_runs": 29,
+  "updated_at_utc": "2026-08-25T10:08:14.358732+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 22,
+  "pending_runs": 28,
+  "updated_at_utc": "2026-08-25T10:08:17.720733+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 23,
+  "pending_runs": 27,
+  "updated_at_utc": "2026-08-25T10:08:19.169538+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 24,
+  "pending_runs": 26,
+  "updated_at_utc": "2026-08-25T10:08:22.077097+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 25,
+  "pending_runs": 25,
+  "updated_at_utc": "2026-08-25T10:08:31.196435+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 26,
+  "pending_runs": 24,
+  "updated_at_utc": "2026-08-25T10:09:24.438353+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 27,
+  "pending_runs": 23,
+  "updated_at_utc": "2026-08-25T10:09:53.891910+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 28,
+  "pending_runs": 22,
+  "updated_at_utc": "2026-08-25T10:10:09.812122+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 29,
+  "pending_runs": 21,
+  "updated_at_utc": "2026-08-25T10:11:44.307093+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 30,
+  "pending_runs": 20,
+  "updated_at_utc": "2026-08-25T10:11:46.052398+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 31,
+  "pending_runs": 19,
+  "updated_at_utc": "2026-08-25T10:13:27.939150+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 32,
+  "pending_runs": 18,
+  "updated_at_utc": "2026-08-25T10:14:17.698985+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 33,
+  "pending_runs": 17,
+  "updated_at_utc": "2026-08-25T10:14:21.114892+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 34,
+  "pending_runs": 16,
+  "updated_at_utc": "2026-08-25T10:18:55.536771+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 35,
+  "pending_runs": 15,
+  "updated_at_utc": "2026-08-25T10:24:33.497660+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 36,
+  "pending_runs": 14,
+  "updated_at_utc": "2026-08-25T10:45:17.320819+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 37,
+  "pending_runs": 13,
+  "updated_at_utc": "2026-08-25T11:08:13.994188+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 38,
+  "pending_runs": 12,
+  "updated_at_utc": "2026-08-25T11:08:14.063388+00:00"
+}
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 39,
+  "pending_runs": 11,
+  "updated_at_utc": "2026-08-25T11:08:14.156282+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 40,
+  "pending_runs": 10,
+  "updated_at_utc": "2026-08-25T11:08:14.574973+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 41,
+  "pending_runs": 9,
+  "updated_at_utc": "2026-08-25T11:08:14.961573+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 42,
+  "pending_runs": 8,
+  "updated_at_utc": "2026-08-25T11:08:18.031942+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 43,
+  "pending_runs": 7,
+  "updated_at_utc": "2026-08-25T11:08:19.677799+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 44,
+  "pending_runs": 6,
+  "updated_at_utc": "2026-08-25T11:08:22.592742+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 45,
+  "pending_runs": 5,
+  "updated_at_utc": "2026-08-25T11:08:31.625024+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 46,
+  "pending_runs": 4,
+  "updated_at_utc": "2026-08-25T11:09:24.969896+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 47,
+  "pending_runs": 3,
+  "updated_at_utc": "2026-08-25T11:09:54.334929+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 48,
+  "pending_runs": 2,
+  "updated_at_utc": "2026-08-25T11:10:10.187812+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 49,
+  "pending_runs": 1,
+  "updated_at_utc": "2026-08-25T11:11:44.683325+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 50,
+  "pending_runs": 0,
+  "updated_at_utc": "2026-08-25T11:11:46.406321+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "vi_r1_1_0_confirm_f0ac2b1f32cb",
+  "protocol_hash": "3d20872fbf1ebfe8fcb115a67e2c4af9ef887f10c9e6cfdf74d310ea8feedbd3",
+  "expected_runs": 50,
+  "completed_runs": 50,
+  "pending_runs": 0,
+  "updated_at_utc": "2026-08-25T11:11:46.481961+00:00",
+  "complete_pairs": 25,
+  "all_pairs_complete": true
+}
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+source preflight: PASS
+experiment ID: tpdr_gate2a_30_dc71a8da5544
+protocol hash: 27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f
+workspace: resumed
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 0,
+  "pending_runs": 30,
+  "record_origin_counts": {
+    "pending": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 30
+  },
+  "updated_at_utc": "2026-08-25T11:11:48.278666+00:00"
+}
+----- stdout -----
+parallel pending tasks: 30 / workers: 20
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 1,
+  "pending_runs": 29,
+  "record_origin_counts": {
+    "pending": 29,
+    "audited_solver_run": 1
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 29,
+    "hprp_better": 1
+  },
+  "updated_at_utc": "2026-08-25T11:11:51.555122+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 2,
+  "pending_runs": 28,
+  "record_origin_counts": {
+    "pending": 28,
+    "audited_solver_run": 2
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 28,
+    "hprp_better": 2
+  },
+  "updated_at_utc": "2026-08-25T11:11:51.701157+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 3,
+  "pending_runs": 27,
+  "record_origin_counts": {
+    "pending": 27,
+    "audited_solver_run": 3
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 27,
+    "hprp_better": 3
+  },
+  "updated_at_utc": "2026-08-25T11:11:52.190029+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 4,
+  "pending_runs": 26,
+  "record_origin_counts": {
+    "pending": 26,
+    "audited_solver_run": 4
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 26,
+    "hprp_better": 4
+  },
+  "updated_at_utc": "2026-08-25T11:11:52.317945+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 5,
+  "pending_runs": 25,
+  "record_origin_counts": {
+    "pending": 25,
+    "audited_solver_run": 5
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 25,
+    "hprp_better": 5
+  },
+  "updated_at_utc": "2026-08-25T11:11:53.061757+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 6,
+  "pending_runs": 24,
+  "record_origin_counts": {
+    "pending": 24,
+    "audited_solver_run": 6
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "pending": 24,
+    "hprp_better": 6
+  },
+  "updated_at_utc": "2026-08-25T11:11:53.300119+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 7,
+  "pending_runs": 23,
+  "record_origin_counts": {
+    "audited_solver_run": 7,
+    "pending": 23
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 7,
+    "pending": 23
+  },
+  "updated_at_utc": "2026-08-25T11:11:55.514778+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 8,
+  "pending_runs": 22,
+  "record_origin_counts": {
+    "audited_solver_run": 8,
+    "pending": 22
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 8,
+    "pending": 22
+  },
+  "updated_at_utc": "2026-08-25T11:11:56.506647+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 9,
+  "pending_runs": 21,
+  "record_origin_counts": {
+    "audited_solver_run": 9,
+    "pending": 21
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 9,
+    "pending": 21
+  },
+  "updated_at_utc": "2026-08-25T11:12:06.971133+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 10,
+  "pending_runs": 20,
+  "record_origin_counts": {
+    "audited_solver_run": 10,
+    "pending": 20
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 10,
+    "pending": 20
+  },
+  "updated_at_utc": "2026-08-25T11:12:10.211935+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 11,
+  "pending_runs": 19,
+  "record_origin_counts": {
+    "audited_solver_run": 11,
+    "pending": 19
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "pending": 19
+  },
+  "updated_at_utc": "2026-08-25T11:15:55.955398+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 12,
+  "pending_runs": 18,
+  "record_origin_counts": {
+    "audited_solver_run": 12,
+    "pending": 18
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "pending": 18,
+    "hprp_certified_better": 1
+  },
+  "updated_at_utc": "2026-08-25T11:16:40.272650+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 13,
+  "pending_runs": 17,
+  "record_origin_counts": {
+    "audited_solver_run": 13,
+    "pending": 17
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 2,
+    "pending": 17
+  },
+  "updated_at_utc": "2026-08-25T11:16:46.742250+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 14,
+  "pending_runs": 16,
+  "record_origin_counts": {
+    "audited_solver_run": 14,
+    "pending": 16
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 3,
+    "pending": 16
+  },
+  "updated_at_utc": "2026-08-25T11:16:49.470863+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 15,
+  "pending_runs": 15,
+  "record_origin_counts": {
+    "audited_solver_run": 15,
+    "pending": 15
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 11,
+    "hprp_certified_better": 4,
+    "pending": 15
+  },
+  "updated_at_utc": "2026-08-25T11:18:29.982840+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 16,
+  "pending_runs": 14,
+  "record_origin_counts": {
+    "audited_solver_run": 16,
+    "pending": 14
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 4,
+    "pending": 14
+  },
+  "updated_at_utc": "2026-08-25T11:19:17.925189+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 17,
+  "pending_runs": 13,
+  "record_origin_counts": {
+    "audited_solver_run": 17,
+    "pending": 13
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 5,
+    "pending": 13
+  },
+  "updated_at_utc": "2026-08-25T11:19:52.363889+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 18,
+  "pending_runs": 12,
+  "record_origin_counts": {
+    "audited_solver_run": 18,
+    "pending": 12
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 6,
+    "pending": 12
+  },
+  "updated_at_utc": "2026-08-25T11:20:10.942886+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 19,
+  "pending_runs": 11,
+  "record_origin_counts": {
+    "audited_solver_run": 19,
+    "pending": 11
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "pending": 11
+  },
+  "updated_at_utc": "2026-08-25T11:20:47.848389+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 20,
+  "pending_runs": 10,
+  "record_origin_counts": {
+    "audited_solver_run": 20,
+    "pending": 10
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 1,
+    "pending": 10
+  },
+  "updated_at_utc": "2026-08-25T12:11:49.121211+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 21,
+  "pending_runs": 9,
+  "record_origin_counts": {
+    "audited_solver_run": 21,
+    "pending": 9
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 2,
+    "pending": 9
+  },
+  "updated_at_utc": "2026-08-25T12:11:51.927948+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 22,
+  "pending_runs": 8,
+  "record_origin_counts": {
+    "audited_solver_run": 22,
+    "pending": 8
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 3,
+    "pending": 8
+  },
+  "updated_at_utc": "2026-08-25T12:11:52.665407+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 23,
+  "pending_runs": 7,
+  "record_origin_counts": {
+    "audited_solver_run": 23,
+    "pending": 7
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 4,
+    "pending": 7
+  },
+  "updated_at_utc": "2026-08-25T12:11:53.459575+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 24,
+  "pending_runs": 6,
+  "record_origin_counts": {
+    "audited_solver_run": 24,
+    "pending": 6
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 5,
+    "pending": 6
+  },
+  "updated_at_utc": "2026-08-25T12:11:53.670922+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 25,
+  "pending_runs": 5,
+  "record_origin_counts": {
+    "audited_solver_run": 25,
+    "pending": 5
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 6,
+    "pending": 5
+  },
+  "updated_at_utc": "2026-08-25T12:11:54.316047+00:00"
+}
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 26,
+  "pending_runs": 4,
+  "record_origin_counts": {
+    "audited_solver_run": 26,
+    "pending": 4
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 7,
+    "pending": 4
+  },
+  "updated_at_utc": "2026-08-25T12:11:54.512171+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 27,
+  "pending_runs": 3,
+  "record_origin_counts": {
+    "audited_solver_run": 27,
+    "pending": 3
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 8,
+    "pending": 3
+  },
+  "updated_at_utc": "2026-08-25T12:11:55.717100+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 28,
+  "pending_runs": 2,
+  "record_origin_counts": {
+    "audited_solver_run": 28,
+    "pending": 2
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 9,
+    "pending": 2
+  },
+  "updated_at_utc": "2026-08-25T12:11:58.132454+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 29,
+  "pending_runs": 1,
+  "record_origin_counts": {
+    "audited_solver_run": 29,
+    "pending": 1
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 10,
+    "pending": 1
+  },
+  "updated_at_utc": "2026-08-25T12:12:07.213014+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 30,
+  "pending_runs": 0,
+  "record_origin_counts": {
+    "audited_solver_run": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 11
+  },
+  "updated_at_utc": "2026-08-25T12:12:11.408579+00:00"
+}
+----- stdout -----
+{
+  "experiment_id": "tpdr_gate2a_30_dc71a8da5544",
+  "protocol_hash": "27be0fde5ee2531494ea78e15dbb58d59b2305b8b13240371f1e10e6d278359f",
+  "expected_runs": 30,
+  "completed_runs": 30,
+  "pending_runs": 0,
+  "record_origin_counts": {
+    "audited_solver_run": 30
+  },
+  "warm_start_used": false,
+  "verdict_counts": {
+    "hprp_better": 12,
+    "hprp_certified_better": 7,
+    "unresolved": 11
+  },
+  "updated_at_utc": "2026-08-25T12:12:11.526147+00:00",
+  "exact_pairs": 12,
+  "mean_exact_improvement_percent": 12.96556979479262,
+  "median_exact_improvement_percent": 13.946285113330397,
+  "all_records_valid": true
+}
+----- stdout -----
+study root: C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study
+python: C:\Users\korea\anaconda3\envs\groubi\python.exe
+resource policy: hprp-its-compute-resource-policy-v1
+parallel workers: 20
+----- stdout -----
+selection preflight: PASS
+experiment ID: lns_budget_30_60_300_b0c4054aac61
+protocol hash: b31b37df80a93efdbee91bfcb29e0411718eae339ba298380965dfc1ec634144
+workspace: created
+----- stdout -----
+{
+  "experiment_id": "lns_budget_30_60_300_b0c4054aac61",
+  "protocol_hash": "b31b37df80a93efdbee91bfcb29e0411718eae339ba298380965dfc1ec634144",
+  "expected_runs": 135,
+  "completed_runs": 0,
+  "pending_runs": 135,
+  "updated_at_utc": "2026-08-25T12:12:13.174891+00:00"
+}
+----- stdout -----
+parallel pending tasks: 135 / workers: 20
+----- stdout -----
+[1;31m---------------------------------------------------------------------------[0m
+[1;31m_RemoteTraceback[0m                          Traceback (most recent call last)
+[1;31m_RemoteTraceback[0m: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 126, in _execute_parallel_task
+    record = run_selected_lns(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 738, in run_selected_lns
+    return selected_runner.run(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 47, in run
+    selected, config = load_selected_config(config_path, seconds, seed)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 35, in load_selected_config
+    raise ValueError("selected configuration does not match frozen LNS hash")
+ValueError: selected configuration does not match frozen LNS hash
+"""
+
+The above exception was the direct cause of the following exception:
+
+[1;31mValueError[0m                                Traceback (most recent call last)
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:163[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    162[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:449[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    448[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 449[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    451[0m [38;5;28mself[39m[38;5;241m.[39m_condition[38;5;241m.[39mwait(timeout)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    400[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m     [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m     [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+
+[1;31mValueError[0m: selected configuration does not match frozen LNS hash
+
+The above exception was the direct cause of the following exception:
+
+[1;31mRuntimeError[0m                              Traceback (most recent call last)
+Cell [1;32mIn[4], line 22[0m
+[0;32m     11[0m                 tasks[38;5;241m.[39mappend({
+[0;32m     12[0m                     [38;5;124m"[39m[38;5;124mtask_id[39m[38;5;124m"[39m: [38;5;124mf[39m[38;5;124m"[39m[38;5;132;01m{[39;00mrow[[38;5;124m'[39m[38;5;124minstance_id[39m[38;5;124m'[39m][38;5;132;01m}[39;00m[38;5;124m::t[39m[38;5;132;01m{[39;00m[38;5;28mint[39m(seconds)[38;5;132;01m}[39;00m[38;5;124m::s[39m[38;5;132;01m{[39;00msearch_seed[38;5;132;01m}[39;00m[38;5;124m"[39m,
+[0;32m     13[0m                     [38;5;124m"[39m[38;5;124mkind[39m[38;5;124m"[39m: [38;5;124m"[39m[38;5;124mlns[39m[38;5;124m"[39m,
+[1;32m   (...)[0m
+[0;32m     19[0m                     [38;5;124m"[39m[38;5;124mseed[39m[38;5;124m"[39m: search_seed,
+[0;32m     20[0m                 })
+[0;32m     21[0m [38;5;28mprint[39m([38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel pending tasks: [39m[38;5;132;01m{[39;00m[38;5;28mlen[39m(tasks)[38;5;132;01m}[39;00m[38;5;124m / workers: [39m[38;5;132;01m{[39;00mPARALLEL_WORKERS[38;5;132;01m}[39;00m[38;5;124m"[39m)
+[1;32m---> 22[0m [38;5;28;01mfor[39;00m outcome [38;5;129;01min[39;00m run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+[0;32m     23[0m             task [38;5;241m=[39m outcome[[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m]
+[0;32m     24[0m             row [38;5;241m=[39m row_by_id[task[[38;5;124m"[39m[38;5;124minstance_id[39m[38;5;124m"[39m]]
+
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:165[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+[1;32m--> 165[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    166[0m         [38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel task failed: [39m[38;5;132;01m{[39;00mtask[38;5;241m.[39mget([38;5;124m'[39m[38;5;124mtask_id[39m[38;5;124m'[39m)[38;5;132;01m}[39;00m[38;5;124m"[39m
+[0;32m    167[0m     ) [38;5;28;01mfrom[39;00m [38;5;21;01merror[39;00m
+[0;32m    168[0m [38;5;28;01myield[39;00m {[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m: task, [38;5;241m*[39m[38;5;241m*[39moutcome}
+
+[1;31mRuntimeError[0m: parallel task failed: hprp_c10_d5_m3_s3_tr050_ps100_sd010_seed300::t30::s0
+------------------
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mCellExecutionError[0m                        Traceback (most recent call last)
+Cell [1;32mIn[7], line 15[0m
+[0;32m     10[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m     11[0m         [38;5;124m"[39m[38;5;124manother experiment master is marked running; resume or finish it first: [39m[38;5;124m"[39m
+[0;32m     12[0m         [38;5;241m+[39m [38;5;124m"[39m[38;5;124m; [39m[38;5;124m"[39m[38;5;241m.[39mjoin(running)
+[0;32m     13[0m     )
+[0;32m     14[0m [38;5;28;01mfor[39;00m stage [38;5;129;01min[39;00m STAGES:
+[1;32m---> 15[0m     execute_stage(stage)
+[0;32m     16[0m master_progress[[38;5;124m"[39m[38;5;124mstatus[39m[38;5;124m"[39m] [38;5;241m=[39m [38;5;124m"[39m[38;5;124mcompleted[39m[38;5;124m"[39m
+[0;32m     17[0m master_progress[[38;5;124m"[39m[38;5;124mcompleted_at_utc[39m[38;5;124m"[39m] [38;5;241m=[39m datetime[38;5;241m.[39mnow(timezone[38;5;241m.[39mutc)[38;5;241m.[39misoformat()
+
+Cell [1;32mIn[6], line 131[0m, in [0;36mexecute_stage[1;34m(stage)[0m
+[0;32m    124[0m [38;5;28;01mtry[39;00m:
+[0;32m    125[0m     client [38;5;241m=[39m StreamingNotebookClient(
+[0;32m    126[0m         document,
+[0;32m    127[0m         timeout[38;5;241m=[39m[38;5;28;01mNone[39;00m,
+[0;32m    128[0m         kernel_name[38;5;241m=[39mCHILD_KERNEL,
+[0;32m    129[0m         resources[38;5;241m=[39m{[38;5;124m"[39m[38;5;124mmetadata[39m[38;5;124m"[39m: {[38;5;124m"[39m[38;5;124mpath[39m[38;5;124m"[39m: [38;5;28mstr[39m(STUDY_ROOT)}},
+[0;32m    130[0m     )
+[1;32m--> 131[0m     client[38;5;241m.[39mexecute()
+[0;32m    132[0m     atomic_notebook(snapshot, document)
+[0;32m    133[0m     after [38;5;241m=[39m workspace_status(stage)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py:159[0m, in [0;36mrun_sync.<locals>.wrapped[1;34m(*args, **kwargs)[0m
+[0;32m    157[0m     [38;5;28;01mif[39;00m name [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m _runner_map:
+[0;32m    158[0m         _runner_map[name] [38;5;241m=[39m _TaskRunner()
+[1;32m--> 159[0m     [38;5;28;01mreturn[39;00m _runner_map[name][38;5;241m.[39mrun(inner)
+[0;32m    160[0m [38;5;28;01mexcept[39;00m [38;5;167;01mRuntimeError[39;00m:
+[0;32m    161[0m     [38;5;28;01mpass[39;00m
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\jupyter_core\utils\__init__.py:126[0m, in [0;36m_TaskRunner.run[1;34m(self, coro)[0m
+[0;32m    124[0m         [38;5;28mself[39m[38;5;241m.[39m__runner_thread[38;5;241m.[39mstart()
+[0;32m    125[0m fut [38;5;241m=[39m asyncio[38;5;241m.[39mrun_coroutine_threadsafe(coro, [38;5;28mself[39m[38;5;241m.[39m__io_loop)
+[1;32m--> 126[0m [38;5;28;01mreturn[39;00m fut[38;5;241m.[39mresult([38;5;28;01mNone[39;00m)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:456[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    454[0m     [38;5;28;01mraise[39;00m CancelledError()
+[0;32m    455[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 456[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    457[0m [38;5;28;01melse[39;00m:
+[0;32m    458[0m     [38;5;28;01mraise[39;00m [38;5;167;01mTimeoutError[39;00m()
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    399[0m [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception:
+[0;32m    400[0m     [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m         [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m     [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m         [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+[0;32m    404[0m         [38;5;28mself[39m [38;5;241m=[39m [38;5;28;01mNone[39;00m
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:709[0m, in [0;36mNotebookClient.async_execute[1;34m(self, reset_kc, **kwargs)[0m
+[0;32m    702[0m             [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    703[0m                 [38;5;124m'[39m[38;5;124mKernel info received message content has no [39m[38;5;124m"[39m[38;5;124mlanguage_info[39m[38;5;124m"[39m[38;5;124m key. [39m[38;5;124m'[39m
+[0;32m    704[0m                 [38;5;124m"[39m[38;5;124mContent is:[39m[38;5;130;01m\n[39;00m[38;5;124m"[39m [38;5;241m+[39m [38;5;28mstr[39m(info_msg[[38;5;124m"[39m[38;5;124mcontent[39m[38;5;124m"[39m])
+[0;32m    705[0m             )
+[0;32m    706[0m     [38;5;28;01mfor[39;00m index, cell [38;5;129;01min[39;00m [38;5;28menumerate[39m([38;5;28mself[39m[38;5;241m.[39mnb[38;5;241m.[39mcells):
+[0;32m    707[0m         [38;5;66;03m# Ignore `'execution_count' in content` as it's always 1[39;00m
+[0;32m    708[0m         [38;5;66;03m# when store_history is False[39;00m
+[1;32m--> 709[0m         [38;5;28;01mawait[39;00m [38;5;28mself[39m[38;5;241m.[39masync_execute_cell(
+[0;32m    710[0m             cell, index, execution_count[38;5;241m=[39m[38;5;28mself[39m[38;5;241m.[39mcode_cells_executed [38;5;241m+[39m [38;5;241m1[39m
+[0;32m    711[0m         )
+[0;32m    712[0m     [38;5;28mself[39m[38;5;241m.[39mset_widgets_metadata()
+[0;32m    714[0m [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39mnb
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:1062[0m, in [0;36mNotebookClient.async_execute_cell[1;34m(self, cell, cell_index, execution_count, store_history)[0m
+[0;32m   1058[0m                 new_outputs[38;5;241m.[39minsert(i, stdout)
+[0;32m   1060[0m     cell[38;5;241m.[39moutputs [38;5;241m=[39m new_outputs
+[1;32m-> 1062[0m [38;5;28;01mawait[39;00m [38;5;28mself[39m[38;5;241m.[39m_check_raise_for_error(cell, cell_index, exec_reply)
+[0;32m   1064[0m [38;5;28mself[39m[38;5;241m.[39mnb[[38;5;124m"[39m[38;5;124mcells[39m[38;5;124m"[39m][cell_index] [38;5;241m=[39m cell
+[0;32m   1065[0m [38;5;28;01mreturn[39;00m cell
+
+File [1;32m~\anaconda3\envs\groubi\Lib\site-packages\nbclient\client.py:918[0m, in [0;36mNotebookClient._check_raise_for_error[1;34m(self, cell, cell_index, exec_reply)[0m
+[0;32m    914[0m [38;5;28;01mawait[39;00m run_hook(
+[0;32m    915[0m     [38;5;28mself[39m[38;5;241m.[39mon_cell_error, cell[38;5;241m=[39mcell, cell_index[38;5;241m=[39mcell_index, execute_reply[38;5;241m=[39mexec_reply
+[0;32m    916[0m )
+[0;32m    917[0m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m cell_allows_errors:
+[1;32m--> 918[0m     [38;5;28;01mraise[39;00m CellExecutionError[38;5;241m.[39mfrom_cell_and_msg(cell, exec_reply_content)
+
+[1;31mCellExecutionError[0m: An error occurred while executing the following cell:
+------------------
+if not EXECUTE_LONG_RUN:
+    print("Long run skipped. Set EXECUTE_LONG_RUN=True to start.")
+else:
+    RECORD_DIR.mkdir(parents=True, exist_ok=True)
+    row_by_id = {row["instance_id"]: row for row in instances}
+    tasks = []
+    for row in instances:
+        for seconds in TIME_BUDGETS:
+            for search_seed in SEARCH_SEEDS:
+                if load_valid_budget_record(row, seconds, search_seed) is None:
+                    tasks.append({
+                        "task_id": f"{row['instance_id']}::t{int(seconds)}::s{search_seed}",
+                        "kind": "lns",
+                        "instance_id": row["instance_id"],
+                        "seconds": seconds,
+                        "search_seed": search_seed,
+                        "study_root": str(STUDY_ROOT),
+                        "instance_path": str(STUDY_ROOT / row["relative_path"]),
+                        "seed": search_seed,
+                    })
+    print(f"parallel pending tasks: {len(tasks)} / workers: {PARALLEL_WORKERS}")
+    for outcome in run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+                task = outcome["task"]
+                row = row_by_id[task["instance_id"]]
+                seconds = float(task["seconds"])
+                search_seed = int(task["search_seed"])
+                record = outcome["record"]
+                record.update({
+                    "experiment_id": EXPERIMENT_ID,
+                    "protocol_hash": protocol_hash,
+                    "execution_mode": "within_stage_parallel",
+                    "parallel_workers": PARALLEL_WORKERS,
+                    "processes_per_run": 1,
+                    "cpu_threads_per_run": 1,
+                    "resource_policy_id": RESOURCE_POLICY["policy_id"],
+                    "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                })
+                atomic_json(budget_record_path(row, seconds, search_seed), record)
+                if load_valid_budget_record(row, seconds, search_seed) is None:
+                    raise RuntimeError(
+                        f"stored LNS budget record failed validation: "
+                        f"{row['instance_id']} / {seconds} / {search_seed}"
+                    )
+                print(json.dumps(write_budget_progress(), indent=2))
+
+------------------
+
+----- stdout -----
+parallel pending tasks: 135 / workers: 20
+------------------
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31m_RemoteTraceback[0m                          Traceback (most recent call last)
+[1;31m_RemoteTraceback[0m: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\korea\anaconda3\envs\groubi\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 126, in _execute_parallel_task
+    record = run_selected_lns(
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py", line 738, in run_selected_lns
+    return selected_runner.run(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 47, in run
+    selected, config = load_selected_config(config_path, seconds, seed)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\korea\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\experiments\gate1\run_selected_lns.py", line 35, in load_selected_config
+    raise ValueError("selected configuration does not match frozen LNS hash")
+ValueError: selected configuration does not match frozen LNS hash
+"""
+
+The above exception was the direct cause of the following exception:
+
+[1;31mValueError[0m                                Traceback (most recent call last)
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:163[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    162[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:449[0m, in [0;36mFuture.result[1;34m(self, timeout)[0m
+[0;32m    448[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_state [38;5;241m==[39m FINISHED:
+[1;32m--> 449[0m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m__get_result()
+[0;32m    451[0m [38;5;28mself[39m[38;5;241m.[39m_condition[38;5;241m.[39mwait(timeout)
+
+File [1;32m~\anaconda3\envs\groubi\Lib\concurrent\futures\_base.py:401[0m, in [0;36mFuture.__get_result[1;34m(self)[0m
+[0;32m    400[0m [38;5;28;01mtry[39;00m:
+[1;32m--> 401[0m     [38;5;28;01mraise[39;00m [38;5;28mself[39m[38;5;241m.[39m_exception
+[0;32m    402[0m [38;5;28;01mfinally[39;00m:
+[0;32m    403[0m     [38;5;66;03m# Break a reference cycle with the exception in self._exception[39;00m
+
+[1;31mValueError[0m: selected configuration does not match frozen LNS hash
+
+The above exception was the direct cause of the following exception:
+
+[1;31mRuntimeError[0m                              Traceback (most recent call last)
+Cell [1;32mIn[4], line 22[0m
+[0;32m     11[0m                 tasks[38;5;241m.[39mappend({
+[0;32m     12[0m                     [38;5;124m"[39m[38;5;124mtask_id[39m[38;5;124m"[39m: [38;5;124mf[39m[38;5;124m"[39m[38;5;132;01m{[39;00mrow[[38;5;124m'[39m[38;5;124minstance_id[39m[38;5;124m'[39m][38;5;132;01m}[39;00m[38;5;124m::t[39m[38;5;132;01m{[39;00m[38;5;28mint[39m(seconds)[38;5;132;01m}[39;00m[38;5;124m::s[39m[38;5;132;01m{[39;00msearch_seed[38;5;132;01m}[39;00m[38;5;124m"[39m,
+[0;32m     13[0m                     [38;5;124m"[39m[38;5;124mkind[39m[38;5;124m"[39m: [38;5;124m"[39m[38;5;124mlns[39m[38;5;124m"[39m,
+[1;32m   (...)[0m
+[0;32m     19[0m                     [38;5;124m"[39m[38;5;124mseed[39m[38;5;124m"[39m: search_seed,
+[0;32m     20[0m                 })
+[0;32m     21[0m [38;5;28mprint[39m([38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel pending tasks: [39m[38;5;132;01m{[39;00m[38;5;28mlen[39m(tasks)[38;5;132;01m}[39;00m[38;5;124m / workers: [39m[38;5;132;01m{[39;00mPARALLEL_WORKERS[38;5;132;01m}[39;00m[38;5;124m"[39m)
+[1;32m---> 22[0m [38;5;28;01mfor[39;00m outcome [38;5;129;01min[39;00m run_parallel_tasks(tasks, PARALLEL_WORKERS, THREAD_CAPS):
+[0;32m     23[0m             task [38;5;241m=[39m outcome[[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m]
+[0;32m     24[0m             row [38;5;241m=[39m row_by_id[task[[38;5;124m"[39m[38;5;124minstance_id[39m[38;5;124m"[39m]]
+
+File [1;32m~\Dropbox\Project\03.AdditiveManufacturing\05.Final_Study\code\submission_experiment_support.py:165[0m, in [0;36mrun_parallel_tasks[1;34m(tasks, max_workers, thread_caps)[0m
+[0;32m    163[0m     outcome [38;5;241m=[39m future[38;5;241m.[39mresult()
+[0;32m    164[0m [38;5;28;01mexcept[39;00m [38;5;167;01mBaseException[39;00m [38;5;28;01mas[39;00m error:
+[1;32m--> 165[0m     [38;5;28;01mraise[39;00m [38;5;167;01mRuntimeError[39;00m(
+[0;32m    166[0m         [38;5;124mf[39m[38;5;124m"[39m[38;5;124mparallel task failed: [39m[38;5;132;01m{[39;00mtask[38;5;241m.[39mget([38;5;124m'[39m[38;5;124mtask_id[39m[38;5;124m'[39m)[38;5;132;01m}[39;00m[38;5;124m"[39m
+[0;32m    167[0m     ) [38;5;28;01mfrom[39;00m [38;5;21;01merror[39;00m
+[0;32m    168[0m [38;5;28;01myield[39;00m {[38;5;124m"[39m[38;5;124mtask[39m[38;5;124m"[39m: task, [38;5;241m*[39m[38;5;241m*[39moutcome}
+
+[1;31mRuntimeError[0m: parallel task failed: hprp_c10_d5_m3_s3_tr050_ps100_sd010_seed300::t30::s0
+
+

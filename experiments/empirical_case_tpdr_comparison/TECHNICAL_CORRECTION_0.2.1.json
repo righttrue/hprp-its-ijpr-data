@@ -1,0 +1,60 @@
+{
+  "correction_id": "exact-disconnected-zero-cycle-hotfix-0.2.1",
+  "status": "실험 진행 중",
+  "date": "2026-08-27",
+  "scope": "HPRP exact wrapper and result-summary validity classification",
+  "affected_instances": [
+    "ex_src025_w7_f1_b3",
+    "ex_src099_w7_f3_b3"
+  ],
+  "observed_failure": "The incumbent passed the MILP flow constraints but contained a disconnected cycle among zero-distance colocated internal nodes, so the depot-connected route extractor could not recover every required transfer node.",
+  "model_correction": "Route-order constraints are added for selected internal arcs. They eliminate disconnected cycles while preserving every depot-connected feasible route.",
+  "summary_correction": "A pair is now classified as invalid unless both architecture records pass the registered reuse and independent-validation checks. Merely having two record files no longer produces complete status.",
+  "legacy_model_module_sha256": "996bb8ff69b3575011638b0f1fe3b0131c6db38eaee3a56ad9fb85a5c8de2c22",
+  "corrected_model_module_sha256": "8050258efb26553f71f4b80c533992697e52995a5e9aa55f910fc7a1b45b0d65",
+  "corrected_runner_sha256": "7bddcba59c08f28c916547d6ebec58facee3fa92576941a8f04049e4f988b8e1",
+  "follow_up_runner_sha256": "a4fb5051b3739429c74d8148e383117e8ff4e8905711708db6a976d4af06a4b3",
+  "follow_up_audit_sha256": "f4e9d986aae208892d2b0b555658690884e6d6776e410f1a7f427d22771d3aa5",
+  "registered_execution_manifest_sha256": "a7c9cb754e184568fe4a2dbec1c52d0d5b2aded520924edccae40d45dc8162e7",
+  "current_manifest_sha256": "53719788037876370f7603f8c07bf2d122ae5cb359d07b9d599fbbcf75a48eae",
+  "current_manifest_semantic_sha256": "bf2ee6d853d906c51fee2c89bd6c6f6cf03f8d1e8d8179f7ca3b661d66d7329f",
+  "legacy_hprp_builder_sha256": "96658843fcf23b845f11e3a9122c5ff6612497162a575087622087726684f5f3",
+  "legacy_hprp_dependency_sha256": "dabf97257dfb36e64a5c598cb143e966eced21f689737a94ed87a63a72aa6f5b",
+  "compatibility_statement": "The 238 previously accepted records remain reusable because their incumbents were independently validated and their lower bounds were obtained from a relaxation that contains the intended route-connected feasible set. The correction is applied only to the two rejected records.",
+  "follow_up_audit": {
+    "status": "PASS",
+    "solver_rerun_required": false,
+    "reason_no_additional_rerun": "Both affected HPRP records had already been rerun for 3600 seconds under model 0.2.1 and passed independent validation. The remaining invalid labels were stale summary/provenance classifications.",
+    "input_compatibility": "All 120 canonical instance hashes match the registered result records. Among the 240 architecture records, 214 byte-hash differences from the current files are restricted to LF/CRLF serialisation; the remaining 26 records are byte-identical, and every canonical instance hash is unchanged.",
+    "legacy_result_policy": "Legacy HPRP records are accepted only outside the two affected instances, only with the registered legacy model, builder, and dependency hashes, and only after independent incumbent and bound validation.",
+    "affected_results": {
+      "ex_src025_w7_f1_b3": {
+        "status": "time_limit_feasible",
+        "objective": 382.466666666667,
+        "best_bound": 356.999999999999,
+        "classification": "certified_HPRP_better"
+      },
+      "ex_src099_w7_f3_b3": {
+        "status": "time_limit_feasible",
+        "objective": 471.433333333333,
+        "best_bound": 424.233333333333,
+        "classification": "unresolved"
+      }
+    },
+    "final_classification_counts": {
+      "jointly_optimal": 60,
+      "certified_HPRP_better": 28,
+      "certified_TPDR_better": 2,
+      "unresolved": 30,
+      "invalid": 0,
+      "incomplete": 0
+    }
+  },
+  "rerun_policy": {
+    "time_limit_seconds": 3600,
+    "threads_per_run": 1,
+    "seed": 500,
+    "warm_start": false,
+    "parallel_runs": 2
+  }
+}

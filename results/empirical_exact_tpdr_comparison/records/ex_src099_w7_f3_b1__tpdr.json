@@ -1,0 +1,267 @@
+{
+  "architecture": "TPDR",
+  "solver": "Gurobi",
+  "model_version": "empirical-exact-matrix-models-0.2.0",
+  "model_module_sha256": "996bb8ff69b3575011638b0f1fe3b0131c6db38eaee3a56ad9fb85a5c8de2c22",
+  "instance_id": "ex_src099_w7_f3_b1",
+  "instance_hash": "f588b445726c5d1e855eb00ac90d5d821c8b14161b6644c232d642af3f2bb21c",
+  "instance_file_sha256": "f9077c246f88ca64900506cfd2a01e53a726bfe80e9fd7dfe69bf167bab1cd3d",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "gurobi_objective": 478.33333333333337,
+  "objective": 478.33333333333337,
+  "best_bound": 478.33333333333337,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 3095.53200006485,
+  "wall_elapsed_seconds": 3095.541771600023,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 500,
+  "node_count": 7220087.0,
+  "solution_count": 10,
+  "variables": 287,
+  "binary_variables": 226,
+  "constraints": 675,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "explicit_travel_time_used": true,
+  "warm_start_used": false,
+  "error": "",
+  "model_builder_sha256": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+  "model_dependency_sha256": "86adc540e5f3d3f9e01e18d887f5da00ffd2439617f91602b964c37c855ccb2c",
+  "canonical_objective_adjustment": 0.0,
+  "solution": {
+    "machine_schedule": {
+      "stage_1": {
+        "p1_0": [
+          {
+            "customer": "c79",
+            "start": 0.0,
+            "finish": 0.6833333333333333,
+            "duration": 0.6833333333333333
+          },
+          {
+            "customer": "c90",
+            "start": 0.6833333333333333,
+            "finish": 7.55,
+            "duration": 6.866666666666666
+          },
+          {
+            "customer": "c74",
+            "start": 7.55,
+            "finish": 18.25,
+            "duration": 10.7
+          },
+          {
+            "customer": "c20",
+            "start": 18.25,
+            "finish": 50.75,
+            "duration": 32.5
+          },
+          {
+            "customer": "c47",
+            "start": 50.75,
+            "finish": 85.45,
+            "duration": 34.7
+          },
+          {
+            "customer": "c44",
+            "start": 85.45,
+            "finish": 114.55000000000001,
+            "duration": 29.10000000000001
+          },
+          {
+            "customer": "c25",
+            "start": 114.55000000000001,
+            "finish": 424.83333333333337,
+            "duration": 310.28333333333336
+          }
+        ]
+      },
+      "stage_2": {
+        "p2_0": [
+          {
+            "customer": "c79",
+            "start": 0.6833333333333333,
+            "finish": 35.68333333333333,
+            "duration": 35.0
+          },
+          {
+            "customer": "c74",
+            "start": 35.68333333333333,
+            "finish": 169.68333333333334,
+            "duration": 134.0
+          },
+          {
+            "customer": "c47",
+            "start": 169.68333333333334,
+            "finish": 204.68333333333334,
+            "duration": 35.0
+          },
+          {
+            "customer": "c20",
+            "start": 204.68333333333334,
+            "finish": 242.68333333333334,
+            "duration": 38.0
+          },
+          {
+            "customer": "c90",
+            "start": 242.68333333333334,
+            "finish": 376.68333333333334,
+            "duration": 134.0
+          },
+          {
+            "customer": "c44",
+            "start": 376.68333333333334,
+            "finish": 414.68333333333334,
+            "duration": 38.0
+          },
+          {
+            "customer": "c25",
+            "start": 424.83333333333337,
+            "finish": 465.83333333333337,
+            "duration": 41.0
+          }
+        ]
+      }
+    },
+    "routes": {
+      "v_0": [
+        "c25"
+      ],
+      "v_1": [
+        "c90",
+        "c20",
+        "c79",
+        "c47",
+        "c44",
+        "c74"
+      ]
+    },
+    "selected_arcs": {
+      "v_0": [
+        [
+          "o",
+          "c25"
+        ],
+        [
+          "c25",
+          "op"
+        ]
+      ],
+      "v_1": [
+        [
+          "o",
+          "c90"
+        ],
+        [
+          "c20",
+          "c79"
+        ],
+        [
+          "c44",
+          "c74"
+        ],
+        [
+          "c47",
+          "c44"
+        ],
+        [
+          "c79",
+          "c47"
+        ],
+        [
+          "c90",
+          "c20"
+        ],
+        [
+          "c74",
+          "op"
+        ]
+      ]
+    },
+    "vehicle_timing": {
+      "v_0": {
+        "used": true,
+        "departure": 465.83333333333337,
+        "return": 478.33333333333337,
+        "arrivals": {
+          "c25": 472.08333333333337
+        }
+      },
+      "v_1": {
+        "used": true,
+        "departure": 414.68333333333334,
+        "return": 458.43333333333334,
+        "arrivals": {
+          "c90": 425.6333333333333,
+          "c20": 428.3333333333333,
+          "c79": 430.0833333333333,
+          "c47": 435.0833333333333,
+          "c44": 444.8833333333333,
+          "c74": 451.8833333333333
+        }
+      }
+    },
+    "customer_vehicle": {
+      "c20": "v_1",
+      "c25": "v_0",
+      "c44": "v_1",
+      "c47": "v_1",
+      "c74": "v_1",
+      "c79": "v_1",
+      "c90": "v_1"
+    },
+    "makespan": 478.33333333333337,
+    "timing_policy": "earliest feasible times for the MILP discrete incumbent"
+  },
+  "solution_validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "managerial_metrics": {
+    "customer_completion_times": {
+      "c20": 428.3333333333333,
+      "c25": 472.08333333333337,
+      "c44": 444.8833333333333,
+      "c47": 435.0833333333333,
+      "c74": 451.8833333333333,
+      "c79": 430.0833333333333,
+      "c90": 425.6333333333333
+    },
+    "first_customer_completion": 425.6333333333333,
+    "median_customer_completion": 435.0833333333333,
+    "p90_customer_completion": 459.96333333333337,
+    "last_customer_completion": 472.08333333333337,
+    "total_travel_time": 56.25,
+    "total_depot_dwell": 1044.0,
+    "depot_dwell_per_order": {
+      "c20": 172.0,
+      "c25": 0.0,
+      "c44": 0.0,
+      "c47": 210.0,
+      "c74": 245.0,
+      "c79": 379.0,
+      "c90": 38.0
+    },
+    "last_stage_1_completion": 424.83333333333337,
+    "last_stage_2_completion": 465.83333333333337
+  },
+  "independently_validated": true,
+  "experiment_protocol_sha256": "413294d98b7188a03b2d323394b108201ee1a90d2984d45d7f278b6472be5fe1",
+  "microcase_manifest_sha256": "a7c9cb754e184568fe4a2dbec1c52d0d5b2aded520924edccae40d45dc8162e7",
+  "resource_policy_sha256": "e76050bfb1ab8bc50254996d56ddaf2a10ff0557baab324c4a6a4cde337c6ac3",
+  "runner_sha256": "272a141938cfac773b120ea85eabb76833984c91ae3a077bd27307c70b79abaa",
+  "source_customer_size": 99,
+  "dispatch_wave_size": 7,
+  "configuration": "F3",
+  "block_index": 1,
+  "completed_at_utc": "2026-08-27T04:51:01.322510+00:00"
+}

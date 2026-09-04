@@ -18,15 +18,16 @@ speed claim.
 
 ## Solution-quality evidence by size
 
-Best-LNS W/T/L is computed only where the MILP returned an incumbent. Negative
-mean differences mean that the best of three LNS runs has a smaller makespan.
+The three comparison counts use only cells where the MILP returned an
+incumbent. Negative mean differences mean that the best of three LNS runs has
+a smaller makespan.
 
-| Customers | Instances | MILP O/F/N | Best-LNS W/T/L | Mean LNS-incumbent difference | Median certified gap | Median LNS CV |
-|---:|---:|---:|---:|---:|---:|---:|
-| 6  | 24 | 22/2/0  | 0/12/12 | 0.211% | 0.000% | 0.000% |
-| 10 | 24 | 0/24/0  | 10/0/14 | -1.341% | 27.619% | 0.000% |
-| 20 | 24 | 0/16/8  | 15/0/1  | -18.610% | 44.420% | 0.176% |
-| 30 | 24 | 0/6/18  | 6/0/0   | -28.183% | 48.496% | 0.372% |
+| Customers | Instances | MILP optimal | MILP feasible | No incumbent | LNS lower | Equal | MILP lower | Mean LNS-incumbent difference | Median certified gap | Median LNS CV |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6  | 24 | 22 | 2  | 0  | 0  | 12 | 12 | 0.211% | 0.000% | 0.000% |
+| 10 | 24 | 0  | 24 | 0  | 10 | 0  | 14 | -1.341% | 27.619% | 0.000% |
+| 20 | 24 | 0  | 16 | 8  | 15 | 0  | 1  | -18.610% | 44.420% | 0.176% |
+| 30 | 24 | 0  | 6  | 18 | 6  | 0  | 0  | -28.183% | 48.496% | 0.372% |
 
 For 20 and 30 customers, LNS usually improves the available MILP incumbent,
 but the large certified gaps prohibit a near-optimality claim. MILP returned no

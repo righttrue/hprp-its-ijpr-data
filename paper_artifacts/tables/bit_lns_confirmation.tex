@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\caption{Final-configuration confirmation against the unidirectional search configuration.}
+\label{tab:bit_lns_confirmation}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{60-s instance count} & & \multicolumn{3}{c}{20k instance count} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Suite & Final lower & Equal & Unidirectional lower & Mean [95\% CI] (\%) & Final lower & Equal & Unidirectional lower & Mean [95\% CI] (\%) & DAG ratio \\
+\midrule
+Sequential 35 & 18 & 10 & 7 & 0.67 [-0.07, 1.43] & 14 & 16 & 5 & 0.49 [0.01, 1.14] & 1.000 \\
+Uchoa-derived 25 & 24 & 0 & 1 & 8.65 [5.51, 11.44] & 23 & 0 & 2 & 8.47 [5.13, 11.45] & 1.002 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.96\linewidth}\footnotesize Counts compare five-seed instance medians; lower makespan is better. The 20k condition gives each configuration 20,000 top-level iterations. DAG ratio is the median final-to-unidirectional decoder-evaluation ratio across paired runs. Means and intervals use the five independent source-data blocks rather than treating nested size variants as independent. This diagnostic table is retained for provenance and is not used in the manuscript.\end{minipage}
+\end{table}

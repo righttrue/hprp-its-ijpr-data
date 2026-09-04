@@ -1,0 +1,388 @@
+{
+  "solver": "Gate2D-Specialised-Handover-BiT-LNS",
+  "solver_version": "hprp-its-gate2d-specialised-handover-bit-lns-1.0.0",
+  "solver_file_sha256": "8655304a4a5d6af34b46887d401e40e707c078af05df30954fd2f8a1a60da1ac",
+  "bit_lns_file_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+  "instance_id": "gate2d_c30_seed402__specialised_m4_s4_tr050_sh075",
+  "handover_duration": 0.0,
+  "search_seed": 1,
+  "time_limit_seconds": 300.0,
+  "objective": 622.5663502557139,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 98711,
+  "elapsed_seconds": 300.00146430009045,
+  "solution": {
+    "objective": 622.5663502557139,
+    "main_routes": {
+      "m0": [
+        "d1",
+        "d11",
+        "d10"
+      ],
+      "m1": [
+        "d7",
+        "d6"
+      ],
+      "m2": [
+        "d3",
+        "d5"
+      ],
+      "m3": [
+        "d14",
+        "d4",
+        "d8"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d3",
+        "d1",
+        "c15",
+        "c27",
+        "c5",
+        "c23",
+        "c22",
+        "c0",
+        "d8",
+        "c10",
+        "c12",
+        "c7"
+      ],
+      "s1": [
+        "d7",
+        "c3",
+        "c6",
+        "c17",
+        "d11",
+        "c20",
+        "d10",
+        "c2",
+        "c25",
+        "c21"
+      ],
+      "s2": [
+        "d14",
+        "c29",
+        "c28",
+        "c11",
+        "c26",
+        "d5",
+        "c16",
+        "c9",
+        "c18",
+        "c13",
+        "c8"
+      ],
+      "s3": [
+        "d4",
+        "c4",
+        "d6",
+        "c19",
+        "c1",
+        "c14",
+        "c24"
+      ]
+    },
+    "assigned_d": {
+      "c26": "d14",
+      "c7": "d8",
+      "c11": "d14",
+      "c0": "d3",
+      "c4": "d4",
+      "c18": "d5",
+      "c6": "d7",
+      "c29": "d14",
+      "c17": "d7",
+      "c9": "d5",
+      "c8": "d5",
+      "c22": "d3",
+      "c5": "d1",
+      "c27": "d1",
+      "c14": "d6",
+      "c3": "d7",
+      "c24": "d6",
+      "c21": "d7",
+      "c12": "d8",
+      "c10": "d8",
+      "c1": "d6",
+      "c2": "d10",
+      "c13": "d5",
+      "c19": "d6",
+      "c15": "d1",
+      "c25": "d10",
+      "c28": "d14",
+      "c23": "d1",
+      "c16": "d5",
+      "c20": "d11"
+    },
+    "unused_d": [
+      "d0",
+      "d12",
+      "d13",
+      "d2",
+      "d9"
+    ],
+    "main_production": {
+      "m0": [
+        "c15",
+        "c27",
+        "c5",
+        "c23",
+        "c20",
+        "c2",
+        "c25"
+      ],
+      "m1": [
+        "c3",
+        "c6",
+        "c17",
+        "c21",
+        "c19",
+        "c1",
+        "c14",
+        "c24"
+      ],
+      "m2": [
+        "c22",
+        "c0",
+        "c16",
+        "c9",
+        "c18",
+        "c13",
+        "c8"
+      ],
+      "m3": [
+        "c29",
+        "c28",
+        "c11",
+        "c26",
+        "c4",
+        "c10",
+        "c12",
+        "c7"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c15",
+        "c27",
+        "c5",
+        "c23",
+        "c22",
+        "c0",
+        "c10",
+        "c12",
+        "c7"
+      ],
+      "s1": [
+        "c3",
+        "c6",
+        "c17",
+        "c20",
+        "c2",
+        "c25",
+        "c21"
+      ],
+      "s2": [
+        "c29",
+        "c28",
+        "c11",
+        "c26",
+        "c16",
+        "c9",
+        "c18",
+        "c13",
+        "c8"
+      ],
+      "s3": [
+        "c4",
+        "c19",
+        "c1",
+        "c14",
+        "c24"
+      ]
+    }
+  },
+  "config": {
+    "iterations": 1000000000,
+    "time_limit": 300.0,
+    "seed": 1,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true,
+    "deactivation_probability": 0.15
+  },
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 98711,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 693778,
+        "evaluated": 0,
+        "seconds": 0.38074669265188277
+      },
+      "assignment_regret2_repair": {
+        "calls": 98711,
+        "changed": 97080,
+        "accepted": 11015,
+        "new_best": 34,
+        "generated": 693778,
+        "evaluated": 0,
+        "seconds": 117.2363226012094
+      },
+      "assignment_projection": {
+        "calls": 98711,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 31.286429781699553
+      },
+      "activate_d": {
+        "calls": 14791,
+        "changed": 14791,
+        "accepted": 856,
+        "new_best": 1,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.46213200234342366
+      },
+      "relocate_d_ownership": {
+        "calls": 9829,
+        "changed": 9829,
+        "accepted": 394,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 1.7506935028359294
+      },
+      "route_order_relocate": {
+        "calls": 35,
+        "changed": 16,
+        "accepted": 16,
+        "new_best": 0,
+        "generated": 6807,
+        "evaluated": 6807,
+        "seconds": 9.092784699751064
+      },
+      "deactivate_d": {
+        "calls": 14935,
+        "changed": 14935,
+        "accepted": 856,
+        "new_best": 3,
+        "generated": 52833,
+        "evaluated": 0,
+        "seconds": 0.307239698828198
+      }
+    },
+    "dag_evaluations": 105522,
+    "accepted": 11015,
+    "improving_accepted": 4698,
+    "rejected": 87696,
+    "acceptance_rate": 0.1115883741426994,
+    "assignment_values_changed": 480749,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d10",
+      "d12",
+      "d13",
+      "d14",
+      "d2",
+      "d3",
+      "d7",
+      "d8"
+    ],
+    "best_active_d": [
+      "d1",
+      "d10",
+      "d11",
+      "d14",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8"
+    ],
+    "final_current_active_d": [
+      "d1",
+      "d10",
+      "d11",
+      "d14",
+      "d2",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8"
+    ],
+    "minimum_accepted_active_d_count": 3,
+    "maximum_accepted_active_d_count": 14,
+    "initial_construction_attempts": 4,
+    "initial_construction_seed": 3000010,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 300.0,
+      "seed": 1,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 1048.2459896323353,
+    "initial_ls_objective": 1047.942389942886,
+    "role_boundary_assertions": true
+  },
+  "experiment_id": "bit_lns_paper_gate2d_specialised_v1",
+  "protocol_hash": "b855989b16d1aa9286307223d757e319dd0f241038f3150d46f9fe39e69d3f73",
+  "source_record": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\gate2d_architecture\\specialised_records\\gate2d_c30_seed402__specialised_m4_s4_tr050_sh075__h000__secondary_same_stage_capacity__s01.json",
+  "source_record_sha256": "736aca681a8a592c29569ad65b3c4b8c53fb2f80286d1a80837874c95ad69933",
+  "source_protocol_id": "hprp-its-gate2d-architecture-tested-grid-v1",
+  "source_protocol_hash": "10ce8b00ab2daeae384cf6379f58ade873cf6637ab10283b8559bae72ca337f5",
+  "scenario_id": "gate2d_c30_seed402__specialised_m4_s4_tr050_sh075__h000__secondary_same_stage_capacity",
+  "scenario_hash": "0916c8fcd1b2737f290e60ab77366f6c3698e797bc333c9cc4529ea4d2c22e1e",
+  "scenario_type": "specialised",
+  "comparison_mode": "secondary_same_stage_capacity",
+  "customers": 30,
+  "data_seed": 402,
+  "base_hash": "58ab840d6da938af6c1559e4033dd332776f7d34fef9d43ba0c3cca0d7c0bfa9",
+  "transfer_ratio": 0.5,
+  "main_share": 0.75,
+  "main_vehicles": 4,
+  "sub_vehicles": 4,
+  "performance_eligible": true,
+  "experiment_status": "COMPLETED",
+  "runtime_environment": {
+    "python": "3.11.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "pid": 17448
+  },
+  "completed_at_utc": "2026-08-31T18:59:16.235852+00:00",
+  "error": ""
+}

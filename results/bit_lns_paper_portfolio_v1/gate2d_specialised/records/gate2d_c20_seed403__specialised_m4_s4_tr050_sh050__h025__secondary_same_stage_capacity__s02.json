@@ -1,0 +1,330 @@
+{
+  "solver": "Gate2D-Specialised-Handover-BiT-LNS",
+  "solver_version": "hprp-its-gate2d-specialised-handover-bit-lns-1.0.0",
+  "solver_file_sha256": "8655304a4a5d6af34b46887d401e40e707c078af05df30954fd2f8a1a60da1ac",
+  "bit_lns_file_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+  "instance_id": "gate2d_c20_seed403__specialised_m4_s4_tr050_sh050",
+  "handover_duration": 25.0,
+  "search_seed": 2,
+  "time_limit_seconds": 300.0,
+  "objective": 378.7211497831637,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 188613,
+  "elapsed_seconds": 300.0009745999705,
+  "solution": {
+    "objective": 378.7211497831637,
+    "main_routes": {
+      "m0": [
+        "d4"
+      ],
+      "m1": [
+        "d0",
+        "d7"
+      ],
+      "m2": [
+        "d8"
+      ],
+      "m3": [
+        "d5",
+        "d2"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d8",
+        "c3",
+        "c14",
+        "c17",
+        "c18",
+        "c2"
+      ],
+      "s1": [
+        "d4",
+        "c16",
+        "c5",
+        "c13",
+        "c8",
+        "c19"
+      ],
+      "s2": [
+        "d5",
+        "c12",
+        "c6",
+        "d2",
+        "c15",
+        "c10",
+        "c7"
+      ],
+      "s3": [
+        "d0",
+        "c4",
+        "d7",
+        "c11",
+        "c9",
+        "c1",
+        "c0"
+      ]
+    },
+    "assigned_d": {
+      "c15": "d5",
+      "c0": "d7",
+      "c1": "d7",
+      "c3": "d8",
+      "c17": "d8",
+      "c9": "d7",
+      "c13": "d4",
+      "c4": "d0",
+      "c5": "d4",
+      "c6": "d5",
+      "c14": "d8",
+      "c16": "d4",
+      "c19": "d4",
+      "c12": "d5",
+      "c8": "d4",
+      "c10": "d2",
+      "c2": "d8",
+      "c7": "d2",
+      "c11": "d0",
+      "c18": "d8"
+    },
+    "unused_d": [
+      "d1",
+      "d3",
+      "d6",
+      "d9"
+    ],
+    "main_production": {
+      "m0": [
+        "c16",
+        "c5",
+        "c13",
+        "c8",
+        "c19"
+      ],
+      "m1": [
+        "c4",
+        "c11",
+        "c9",
+        "c1",
+        "c0"
+      ],
+      "m2": [
+        "c3",
+        "c14",
+        "c17",
+        "c18",
+        "c2"
+      ],
+      "m3": [
+        "c12",
+        "c6",
+        "c15",
+        "c10",
+        "c7"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c3",
+        "c14",
+        "c17",
+        "c18",
+        "c2"
+      ],
+      "s1": [
+        "c16",
+        "c5",
+        "c13",
+        "c8",
+        "c19"
+      ],
+      "s2": [
+        "c12",
+        "c6",
+        "c15",
+        "c10",
+        "c7"
+      ],
+      "s3": [
+        "c4",
+        "c11",
+        "c9",
+        "c1",
+        "c0"
+      ]
+    }
+  },
+  "config": {
+    "iterations": 1000000000,
+    "time_limit": 300.0,
+    "seed": 2,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true,
+    "deactivation_probability": 0.15
+  },
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 188613,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 867905,
+        "evaluated": 0,
+        "seconds": 0.6238904107594863
+      },
+      "assignment_regret2_repair": {
+        "calls": 188613,
+        "changed": 146126,
+        "accepted": 43654,
+        "new_best": 26,
+        "generated": 867905,
+        "evaluated": 0,
+        "seconds": 72.1214139239164
+      },
+      "assignment_projection": {
+        "calls": 188613,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 32.36843280936591
+      },
+      "activate_d": {
+        "calls": 28086,
+        "changed": 28086,
+        "accepted": 1219,
+        "new_best": 1,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.7274609020678326
+      },
+      "relocate_d_ownership": {
+        "calls": 18810,
+        "changed": 18810,
+        "accepted": 426,
+        "new_best": 2,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 2.0335800006287172
+      },
+      "route_order_relocate": {
+        "calls": 27,
+        "changed": 6,
+        "accepted": 6,
+        "new_best": 0,
+        "generated": 2255,
+        "evaluated": 2255,
+        "seconds": 2.0440108996117488
+      },
+      "deactivate_d": {
+        "calls": 28235,
+        "changed": 28235,
+        "accepted": 1222,
+        "new_best": 1,
+        "generated": 110408,
+        "evaluated": 0,
+        "seconds": 0.5116710887523368
+      }
+    },
+    "dag_evaluations": 190869,
+    "accepted": 43654,
+    "improving_accepted": 7996,
+    "rejected": 144959,
+    "acceptance_rate": 0.2314474612036286,
+    "assignment_values_changed": 424880,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d7",
+      "d8",
+      "d9"
+    ],
+    "best_active_d": [
+      "d0",
+      "d2",
+      "d4",
+      "d5",
+      "d7",
+      "d8"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d2",
+      "d4",
+      "d5",
+      "d7",
+      "d8"
+    ],
+    "minimum_accepted_active_d_count": 2,
+    "maximum_accepted_active_d_count": 10,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 2,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 300.0,
+      "seed": 2,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 660.9878647434291,
+    "initial_ls_objective": 649.2946596769057,
+    "role_boundary_assertions": true
+  },
+  "experiment_id": "bit_lns_paper_gate2d_specialised_v1",
+  "protocol_hash": "b855989b16d1aa9286307223d757e319dd0f241038f3150d46f9fe39e69d3f73",
+  "source_record": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\gate2d_architecture\\specialised_records\\gate2d_c20_seed403__specialised_m4_s4_tr050_sh050__h025__secondary_same_stage_capacity__s02.json",
+  "source_record_sha256": "c68fb99fe418657fee23ccc29b9a0c3fa24937db2c6d8e5a8c12af6b742a18e4",
+  "source_protocol_id": "hprp-its-gate2d-architecture-tested-grid-v1",
+  "source_protocol_hash": "10ce8b00ab2daeae384cf6379f58ade873cf6637ab10283b8559bae72ca337f5",
+  "scenario_id": "gate2d_c20_seed403__specialised_m4_s4_tr050_sh050__h025__secondary_same_stage_capacity",
+  "scenario_hash": "3b693d8d5db765d5a50a4c3ef463925629ea7a1cb869b4365b36ead2f33bb22b",
+  "scenario_type": "specialised",
+  "comparison_mode": "secondary_same_stage_capacity",
+  "customers": 20,
+  "data_seed": 403,
+  "base_hash": "38298246de22d1c2cdc0ef3e2ba889cf8f6c5dba9741b1b8fb8980bb436c71ef",
+  "transfer_ratio": 0.5,
+  "main_share": 0.5,
+  "main_vehicles": 4,
+  "sub_vehicles": 4,
+  "performance_eligible": true,
+  "experiment_status": "COMPLETED",
+  "runtime_environment": {
+    "python": "3.11.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "pid": 9068
+  },
+  "completed_at_utc": "2026-08-31T17:49:05.101921+00:00",
+  "error": ""
+}

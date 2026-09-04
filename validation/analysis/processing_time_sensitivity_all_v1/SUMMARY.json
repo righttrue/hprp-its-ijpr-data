@@ -1,0 +1,35 @@
+{
+  "experiment_id": "processing_time_sensitivity_all_v1",
+  "status": "PASS",
+  "generated_at_utc": "2026-08-31T00:51:47.154893+00:00",
+  "scope": "Merged access layer for the validated mean-5, 10, 25, 50, and 100 processing-time experiments; source analyses remain canonical.",
+  "checks": {
+    "source_audits_pass": true,
+    "five_target_levels": true,
+    "35_instances_per_target": true,
+    "175_unique_instance_rows": true,
+    "five_valid_lns_runs_per_instance": true,
+    "baseline_matches_every_source_instance": true
+  },
+  "counts": {
+    "target_levels": 5,
+    "instance_rows": 175,
+    "milp_runs": 175,
+    "lns_runs": 875
+  },
+  "source_files": {
+    "analysis/sequential_35_processing_time_sensitivity_low_v1/combined_results.csv": "907620026763d66cfe4428d48ab0d1ce60ee39f0da89b3b7b0df7efeb525100e",
+    "analysis/sequential_35_processing_time_sensitivity_v1/all_levels_instance_results.csv": "b247c2b05361be990ccafed36647c92765cd60e6aed3048307132a088441ee41",
+    "analysis/sequential_35_processing_time_sensitivity_low_v1/SUMMARY.json": "2b068675a9e6c158f94de458046c89ef064e74140cc77e43a894eb946796d720",
+    "analysis/sequential_35_processing_time_sensitivity_v1/INTEGRITY_AUDIT.json": "79c1288b71dd67f9b1a261e743897ac1f0de9ba520c55950b7c9bf85a26fe5b1"
+  },
+  "outputs": {
+    "master_instance_results.csv": "32c09ca1e3d8dfabd4b3caf741a91fa14462f26257271cbffd8ba2a398f29901",
+    "master_target_summary.csv": "19e988414cf01b81344de82dde099c4d598f9ec99793818749d9802a3b668b83"
+  },
+  "interpretation_limits": [
+    "LNS values summarize five stochastic runs per instance and do not establish optimality.",
+    "MILP and LNS use different time budgets; incumbent comparisons are not equal-budget algorithm rankings.",
+    "Processing-travel overlap is scheduled concurrency, not a counterfactual makespan saving."
+  ]
+}

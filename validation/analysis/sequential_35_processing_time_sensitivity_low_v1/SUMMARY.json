@@ -1,0 +1,110 @@
+{
+  "experiment_id": "sequential_35_processing_time_sensitivity_low_v1",
+  "status": "PASS",
+  "checks": {
+    "transformation_audit_pass": true,
+    "70_milp_records": true,
+    "350_lns_records": true,
+    "175_mean25_baseline_records": true,
+    "70_instance_summaries": true,
+    "two_target_levels": true,
+    "five_valid_lns_runs_per_instance": true,
+    "decoder_matches_recorded_objective": true,
+    "overlap_within_processing_and_travel_bounds": true
+  },
+  "record_counts": {
+    "milp": 70,
+    "lns": 350,
+    "handover_customer_rows": 8100
+  },
+  "fingerprints": {
+    "manifest_sha256": "5810cd4ac520f8cf1b3f36254f971dd3475d441f0326244365d8eb19d038e921",
+    "milp_record_bundle_sha256": "da12b3e6bb8d07dc6efd1a7159869b63b6ac4f942624de2915a6014511cf4dfc",
+    "lns_record_bundle_sha256": "0969a1a7a2fa2f6808a5c8a20a4e34610b7900dc5934374d1d8fcb12e7f1e771"
+  },
+  "target_summaries": [
+    {
+      "target_processing_mean": 5,
+      "instances": 35,
+      "milp_optimal": 15,
+      "milp_time_limit_feasible": 6,
+      "milp_time_limit_no_solution": 14,
+      "median_lns_makespan": 291.30194632220406,
+      "median_paired_makespan_change_from_mean25_pct": -17.391482095431645,
+      "median_paired_main_overlap_change_from_mean25_pp": 44.55358367428881,
+      "median_paired_sub_overlap_change_from_mean25_pp": 46.332771630710255,
+      "median_paired_total_overlap_change_from_mean25_pp": 43.462046364668694,
+      "median_main_overlap_minutes": 96.4,
+      "median_sub_overlap_minutes": 96.59999999999998,
+      "median_total_overlap_minutes": 196.20000000000002,
+      "median_main_processing_overlap_pct": 100.0,
+      "median_sub_processing_overlap_pct": 99.99999999999991,
+      "median_total_processing_overlap_pct": 99.99999999999997,
+      "median_travel_concurrent_with_production_pct": 13.24416622058416,
+      "median_main_utilisation": 0.11297577718576868,
+      "median_sub_utilisation": 0.05538898704278864,
+      "median_lns_cv_pct": 0.2955054594775869
+    },
+    {
+      "target_processing_mean": 10,
+      "instances": 35,
+      "milp_optimal": 15,
+      "milp_time_limit_feasible": 7,
+      "milp_time_limit_no_solution": 13,
+      "median_lns_makespan": 290.4699326735282,
+      "median_paired_makespan_change_from_mean25_pct": -17.391482095431645,
+      "median_paired_main_overlap_change_from_mean25_pp": 34.49897732254063,
+      "median_paired_sub_overlap_change_from_mean25_pp": 34.525968961374765,
+      "median_paired_total_overlap_change_from_mean25_pp": 34.37849726749148,
+      "median_main_overlap_minutes": 147.8416305603426,
+      "median_sub_overlap_minutes": 182.11269837220811,
+      "median_total_overlap_minutes": 306.4832611206852,
+      "median_main_processing_overlap_pct": 96.23103590514171,
+      "median_sub_processing_overlap_pct": 93.03954372687618,
+      "median_total_processing_overlap_pct": 95.45941258721231,
+      "median_travel_concurrent_with_production_pct": 24.52865726152092,
+      "median_main_utilisation": 0.22595155437153736,
+      "median_sub_utilisation": 0.11150960023195405,
+      "median_lns_cv_pct": 0.19220883579606782
+    }
+  ],
+  "overlap_target_summaries_including_mean25": [
+    {
+      "target_processing_mean": 5,
+      "instances": 35,
+      "median_makespan": 291.30194632220406,
+      "median_main_overlap_minutes": 96.4,
+      "median_sub_overlap_minutes": 96.59999999999998,
+      "median_total_overlap_minutes": 196.20000000000002,
+      "median_main_processing_overlap_ratio": 1.0,
+      "median_sub_processing_overlap_ratio": 0.9999999999999991,
+      "median_total_processing_overlap_ratio": 0.9999999999999997,
+      "median_travel_concurrent_with_production_ratio": 0.1324416622058416
+    },
+    {
+      "target_processing_mean": 10,
+      "instances": 35,
+      "median_makespan": 290.4699326735282,
+      "median_main_overlap_minutes": 147.8416305603426,
+      "median_sub_overlap_minutes": 182.11269837220811,
+      "median_total_overlap_minutes": 306.4832611206852,
+      "median_main_processing_overlap_ratio": 0.962310359051417,
+      "median_sub_processing_overlap_ratio": 0.9303954372687617,
+      "median_total_processing_overlap_ratio": 0.9545941258721231,
+      "median_travel_concurrent_with_production_ratio": 0.2452865726152092
+    },
+    {
+      "target_processing_mean": 25,
+      "instances": 35,
+      "median_makespan": 343.83929087518794,
+      "median_main_overlap_minutes": 249.15473983592597,
+      "median_sub_overlap_minutes": 234.62599570387363,
+      "median_total_overlap_minutes": 495.60928822577006,
+      "median_main_processing_overlap_ratio": 0.5544641632571117,
+      "median_sub_processing_overlap_ratio": 0.5148821639829734,
+      "median_total_processing_overlap_ratio": 0.5401280194765838,
+      "median_travel_concurrent_with_production_ratio": 0.37089152594837765
+    }
+  ],
+  "interpretation": "Overlap is scheduled production concurrent with travel of the same vehicle; it is not a counterfactual makespan saving. Arrival-to-handover slack is a schedule descriptor, not necessarily unavoidable waiting."
+}

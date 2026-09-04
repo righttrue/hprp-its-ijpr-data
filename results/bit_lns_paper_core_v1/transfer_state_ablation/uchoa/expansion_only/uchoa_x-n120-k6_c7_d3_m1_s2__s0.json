@@ -1,0 +1,263 @@
+{
+  "experiment_id": "bit_lns_transfer_state_ablation_v1",
+  "protocol_hash": "2ff64e51261db3e83bf536f80860dff25f4008bdedac0f463831c75f6abd2b08",
+  "suite": "uchoa",
+  "configuration": "expansion_only",
+  "configuration_values": {
+    "activation_probability": 0.15,
+    "deactivation_probability": 0.0
+  },
+  "solver_version": "hprp-its-bit-lns-1.0.0",
+  "solver_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+  "instance_id": "uchoa_x-n120-k6_c7_d3_m1_s2",
+  "instance_hash": "4795c701f802aa259bd950928e5f1e477d8724180fef2e86ac02fd836ef2df34",
+  "instance_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\uchoa_xset_coordinate_derived_v1\\uchoa_x-n120-k6_c7_d3_m1_s2.json",
+  "customers": 7,
+  "run_seed": 0,
+  "time_limit": 60.0,
+  "objective": 254.00015345948748,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 112415,
+  "elapsed": 60.00005599996075,
+  "history": [
+    [
+      0,
+      308.7997242577748,
+      308.7997242577748
+    ],
+    [
+      9,
+      293.88879025411,
+      293.88879025411
+    ],
+    [
+      161,
+      281.0001534594875,
+      281.0001534594875
+    ],
+    [
+      195,
+      258.0001534594875,
+      258.0001534594875
+    ],
+    [
+      5273,
+      254.66797009082075,
+      254.66797009082075
+    ],
+    [
+      5546,
+      254.00015345948748,
+      254.00015345948748
+    ]
+  ],
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 112415,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 225106,
+        "evaluated": 0,
+        "seconds": 0.2961712182732299
+      },
+      "assignment_regret2_repair": {
+        "calls": 112415,
+        "changed": 56406,
+        "accepted": 64721,
+        "new_best": 5,
+        "generated": 225106,
+        "evaluated": 0,
+        "seconds": 6.233061200706288
+      },
+      "assignment_projection": {
+        "calls": 112415,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 6.661191606312059
+      },
+      "activate_d": {
+        "calls": 0,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.0
+      },
+      "relocate_d_ownership": {
+        "calls": 11262,
+        "changed": 5606,
+        "accepted": 181,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.4893004026962444
+      },
+      "route_order_relocate": {
+        "calls": 6,
+        "changed": 4,
+        "accepted": 4,
+        "new_best": 0,
+        "generated": 96,
+        "evaluated": 96,
+        "seconds": 0.03324300004169345
+      },
+      "deactivate_d": {
+        "calls": 0,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.0
+      }
+    },
+    "dag_evaluations": 112512,
+    "accepted": 64721,
+    "improving_accepted": 653,
+    "rejected": 47694,
+    "acceptance_rate": 0.5757327758751056,
+    "assignment_values_changed": 67407,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d2"
+    ],
+    "best_active_d": [
+      "d0",
+      "d1",
+      "d2"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d1",
+      "d2"
+    ],
+    "minimum_accepted_active_d_count": 3,
+    "maximum_accepted_active_d_count": 3,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 0,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 60.0,
+      "seed": 0,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.0
+    },
+    "construction_objective": 309.4852527443115,
+    "initial_ls_objective": 308.7997242577748,
+    "role_boundary_assertions": true
+  },
+  "solution_metrics": {
+    "active_d_count": 3,
+    "customers_per_d": {
+      "d0": 1,
+      "d1": 4,
+      "d2": 2
+    },
+    "customer_d_count_spread": 3,
+    "main_processing_load": {
+      "m0": 172.0
+    },
+    "sub_processing_load": {
+      "s0": 102.0,
+      "s1": 80.0
+    },
+    "main_load_spread": 0.0,
+    "sub_load_spread": 22.0,
+    "main_route_distance": {
+      "m0": 178.52479405682053
+    },
+    "sub_route_distance": {
+      "s0": 201.09789103037258,
+      "s1": 134.01335406511137
+    }
+  },
+  "best_solution": {
+    "objective": 254.00015345948748,
+    "main_routes": {
+      "m0": [
+        "d0",
+        "d1",
+        "d2"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d1",
+        "c4",
+        "c1",
+        "c5",
+        "c3"
+      ],
+      "s1": [
+        "d0",
+        "d2",
+        "c6",
+        "c2",
+        "c0"
+      ]
+    },
+    "assigned_d": {
+      "c1": "d1",
+      "c2": "d2",
+      "c4": "d1",
+      "c0": "d2",
+      "c3": "d1",
+      "c5": "d1",
+      "c6": "d0"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c6",
+        "c4",
+        "c1",
+        "c5",
+        "c3",
+        "c2",
+        "c0"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c4",
+        "c1",
+        "c5",
+        "c3"
+      ],
+      "s1": [
+        "c6",
+        "c2",
+        "c0"
+      ]
+    }
+  },
+  "runtime_environment": {
+    "python": "3.11.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "pid": 13552
+  },
+  "completed_at_utc": "2026-08-31T07:46:12.757599+00:00",
+  "error": "",
+  "block_order": 2
+}

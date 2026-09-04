@@ -1,0 +1,227 @@
+\definecolor{figblue}{HTML}{4C78A8}
+\definecolor{figamber}{HTML}{C58C3A}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\scriptsize,
+    panel/.style={draw=black!55,rounded corners=2pt},
+    depot/.style={draw,rounded corners=1.2pt,fill=black!7,
+                  minimum width=6mm,minimum height=5mm,inner sep=1pt},
+    transfer/.style={diamond,aspect=1.45,draw=figamber!80!black,
+                    fill=figamber!18,minimum width=7mm,minimum height=5.5mm,
+                    inner sep=0.7pt},
+    mainnode/.style={diamond,aspect=1.45,draw=figblue!85!black,
+                    fill=figblue!18,minimum width=6mm,minimum height=4.8mm,
+                    inner sep=0.5pt},
+    subnode/.style={diamond,aspect=1.45,draw=black!70,dashed,
+                   fill=white,minimum width=6mm,minimum height=4.8mm,
+                   inner sep=0.5pt},
+    customer/.style={circle,draw=black!65,fill=white,
+                    minimum size=5.5mm,inner sep=0pt},
+    inactive/.style={diamond,aspect=1.45,draw=black!45,dashed,
+                    fill=black!5,minimum width=7mm,minimum height=5.5mm,
+                    inner sep=0.7pt,text=black!60},
+    fixedarc/.style={-{Stealth[length=1.25mm,width=1.1mm]},thick,draw=black!45},
+    changedarc/.style={-{Triangle[length=1.55mm,width=1.6mm]},very thick,dashed,
+                      draw=black!80},
+    assign/.style={-{Latex[length=1.4mm]},densely dotted,
+                  draw=figamber!85!black,thick},
+    removed/.style={draw=black,text=black,very thick},
+    transition/.style={font=\small\bfseries,text=black!70,align=center},
+    statehead/.style={draw=black!45,rounded corners=1pt,fill=black!5,
+                     font=\scriptsize\bfseries,inner xsep=3pt,inner ysep=1.5pt},
+    stateafter/.style={statehead,draw=black!65,fill=black!10},
+    note/.style={font=\tiny,align=center,text=black!70}
+]
+
+% --------------------------------------------------------------------------
+% Panel (a): structural move.
+% --------------------------------------------------------------------------
+\draw[panel] (0,4.20) rectangle (8.80,8.30);
+\node[anchor=west,font=\small\bfseries] at (0.18,8.02)
+    {(a) Bidirectional transfer-state move};
+\node[statehead,anchor=west] at (0.35,7.76) {BEFORE};
+\node[anchor=west] at (0.35,7.20) {inactive};
+\node[inactive] (aold) at (1.75,7.20) {$d_4$};
+\node[transition] at (2.72,7.20) {$\Longleftrightarrow$};
+\node[note,font=\tiny] at (2.72,6.82) {EXPAND / CONTRACT};
+\node[stateafter,anchor=west] at (3.30,7.76) {AFTER};
+\node[anchor=west,font=\bfseries] at (3.30,7.20) {active};
+
+\node[depot] (ao) at (0.75,5.75) {$o$};
+\node[transfer] (ad1) at (2.15,5.75) {$d_1$};
+\node[transfer,double,draw=black!80] (ad4) at (3.55,5.75) {$d_4$};
+\node[transfer] (ad3) at (4.95,5.75) {$d_3$};
+\node[depot] (aop) at (6.35,5.75) {$o'$};
+\draw[fixedarc] (ao)--(ad1);
+\draw[changedarc] (ad1)--(ad4);
+\draw[changedarc] (ad4)--(ad3);
+\draw[fixedarc] (ad3)--(aop);
+\node[font=\bfseries] at (3.55,6.40) {$+$};
+\node[note] at (4.40,4.65)
+    {expansion inserts $d_4$; contraction removes it and jointly repairs $C_{d_4}$};
+
+% --------------------------------------------------------------------------
+% Panel (b): assignment destroy--repair.
+% --------------------------------------------------------------------------
+\draw[panel] (9.05,4.20) rectangle (18.00,8.30);
+\node[anchor=west,font=\small\bfseries] at (9.23,8.02)
+    {(b) Assignment destroy--repair};
+\node[statehead] at (11.05,7.28) {BEFORE};
+\node[stateafter] at (15.35,7.28) {AFTER REPAIR};
+
+\node[transfer] (bd1) at (10.05,6.55) {$d_1$};
+\node[transfer] (bd3) at (10.05,5.20) {$d_3$};
+\node[customer] (bc1) at (12.10,6.55) {$c_1$};
+\node[customer] (bc3) at (12.10,5.20) {$c_3$};
+\draw[assign] (bd1)--(bc1);
+\draw[assign] (bd3)--(bc3);
+\draw[removed] (10.95,6.35)--(11.25,6.75);
+\draw[removed] (10.95,6.75)--(11.25,6.35);
+\draw[removed] (10.95,5.00)--(11.25,5.40);
+\draw[removed] (10.95,5.40)--(11.25,5.00);
+
+\node[transition] at (13.15,5.88) {$\Longrightarrow$};
+\node[note,font=\tiny] at (13.15,6.25) {REPAIR};
+
+\node[transfer] (bd1n) at (14.30,6.55) {$d_1$};
+\node[transfer] (bd3n) at (14.30,5.20) {$d_3$};
+\node[customer] (bc1n) at (16.35,6.55) {$c_1$};
+\node[customer] (bc3n) at (16.35,5.20) {$c_3$};
+\draw[assign,very thick] (bd3n)--(bc1n);
+\draw[assign,very thick] (bd1n)--(bc3n);
+\node[note] at (13.55,4.65)
+    {route order and transfer-node vehicle assignments remain fixed};
+
+% --------------------------------------------------------------------------
+% Panel (c): deterministic route reconstruction.
+% --------------------------------------------------------------------------
+\draw[panel] (0,0) rectangle (8.80,3.95);
+\node[anchor=west,font=\small\bfseries] at (0.18,3.67)
+    {(c) Deterministic route reconstruction};
+\node[statehead,anchor=west] at (0.35,3.03) {BEFORE RECONSTRUCTION};
+
+\node[customer] (cc3) at (1.10,1.95) {$c_3$};
+\draw[removed] (0.90,1.72)--(1.30,2.18);
+\draw[removed] (0.90,2.18)--(1.30,1.72);
+\node[note] at (1.10,1.30) {removed};
+\node[transfer] (cd1) at (2.70,1.95) {$d_1$};
+\node[customer] (cc1) at (4.00,1.95) {$c_1$};
+\draw[fixedarc] (cd1)--(cc1);
+
+\node[transition] at (5.15,1.95) {$\Longrightarrow$};
+\node[note,font=\tiny] at (5.15,2.32) {RECONSTRUCT};
+\node[stateafter] at (7.20,3.03) {AFTER: FEASIBLE};
+\node[transfer] (cd1n) at (6.25,1.95) {$d_1$};
+\node[customer,double,draw=black!80] (cc3n) at (7.30,1.95) {$c_3$};
+\node[customer] (cc1n) at (8.30,1.95) {$c_1$};
+\draw[changedarc] (cd1n)--(cc3n);
+\draw[fixedarc] (cc3n)--(cc1n);
+\node[note] at (4.40,0.55)
+    {customer is reinserted after its assigned transfer node};
+
+% --------------------------------------------------------------------------
+% Panel (d): customer relocation within a sub route.
+% --------------------------------------------------------------------------
+\draw[panel] (9.05,0) rectangle (18.00,3.95);
+\node[anchor=west,font=\small\bfseries] at (9.23,3.67)
+    {(d) Customer relocation in a sub route};
+\node[statehead,anchor=west] at (9.35,3.03) {BEFORE};
+
+\node[transfer] (dd1) at (9.75,1.95) {$d_1$};
+\node[customer] (dc1) at (10.85,1.95) {$c_1$};
+\node[transfer] (dd3) at (11.95,1.95) {$d_3$};
+\node[customer] (dc3) at (13.05,1.95) {$c_3$};
+\draw[fixedarc] (dd1)--(dc1);
+\draw[fixedarc] (dc1)--(dd3);
+\draw[fixedarc] (dd3)--(dc3);
+
+\node[transition] at (13.85,1.95) {$\Longrightarrow$};
+\node[note,font=\tiny] at (13.85,2.32) {REORDER};
+\node[stateafter,anchor=west] at (14.15,3.03) {AFTER MOVE};
+\node[transfer] (dd1n) at (14.55,1.95) {$d_1$};
+\node[transfer] (dd3n) at (15.65,1.95) {$d_3$};
+\node[customer] (dc3n) at (16.75,1.95) {$c_3$};
+\node[customer,double,draw=black!80] (dc1n) at (17.65,1.95) {$c_1$};
+\draw[fixedarc] (dd1n)--(dd3n);
+\draw[fixedarc] (dd3n)--(dc3n);
+\draw[changedarc] (dc3n)--(dc1n);
+\node[note] at (13.55,0.55)
+    {$c_1$ remains after $q(c_1)=d_1$; the main route is unchanged};
+
+% --------------------------------------------------------------------------
+% Panel (e): fleet-specific transfer-node relocations.
+% --------------------------------------------------------------------------
+\draw[panel] (0,-4.55) rectangle (18.00,-0.25);
+\node[anchor=west,font=\small\bfseries] at (0.18,-0.55)
+    {(e) Fleet-specific effects of transfer-node relocation};
+\draw[black!25] (9.00,-0.78)--(9.00,-4.05);
+
+% (e1) Node relocation in the main route; sub order unchanged.
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (0.35,-1.08)
+    {Node relocated in $R^M_m$};
+\node[statehead] at (2.35,-1.48) {BEFORE};
+\node[stateafter] at (6.55,-1.48) {AFTER MOVE};
+
+\node[anchor=east] at (1.05,-2.15) {$R^M_m$};
+\node[mainnode] (em1d1) at (1.55,-2.15) {$d_1$};
+\node[mainnode] (em1d3) at (2.55,-2.15) {$d_3$};
+\draw[fixedarc] (em1d1)--(em1d3);
+\node[transition] at (4.45,-2.15) {$\Longrightarrow$};
+\node[mainnode,double,draw=figblue!85!black] (em1d3n) at (5.70,-2.15) {$d_3$};
+\node[mainnode] (em1d1n) at (6.70,-2.15) {$d_1$};
+\draw[changedarc,draw=figblue!85!black] (em1d3n)--(em1d1n);
+
+\node[anchor=east] at (1.05,-3.10) {$R^S_s$};
+\node[subnode] (es1d1) at (1.55,-3.10) {$d_1$};
+\node[customer] (es1c1) at (2.50,-3.10) {$c_1$};
+\node[subnode] (es1d3) at (3.45,-3.10) {$d_3$};
+\node[customer] (es1c3) at (4.40,-3.10) {$c_3$};
+\draw[fixedarc] (es1d1)--(es1c1);
+\draw[fixedarc] (es1c1)--(es1d3);
+\draw[fixedarc] (es1d3)--(es1c3);
+\node[subnode] (es1d1n) at (5.35,-3.10) {$d_1$};
+\node[customer] (es1c1n) at (6.30,-3.10) {$c_1$};
+\node[subnode] (es1d3n) at (7.25,-3.10) {$d_3$};
+\node[customer] (es1c3n) at (8.20,-3.10) {$c_3$};
+\draw[fixedarc] (es1d1n)--(es1c1n);
+\draw[fixedarc] (es1c1n)--(es1d3n);
+\draw[fixedarc] (es1d3n)--(es1c3n);
+\node[note] at (4.55,-3.88)
+    {direct effect: main order changes; sub order remains fixed};
+
+% (e2) Node relocation in the sub route; main order unchanged.
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (9.35,-1.08)
+    {Node relocated in $R^S_s$};
+\node[statehead] at (11.35,-1.48) {BEFORE};
+\node[stateafter] at (15.55,-1.48) {AFTER MOVE};
+
+\node[anchor=east] at (10.05,-2.15) {$R^M_m$};
+\node[mainnode] (em2d1) at (10.55,-2.15) {$d_1$};
+\node[mainnode] (em2d3) at (11.55,-2.15) {$d_3$};
+\draw[fixedarc] (em2d1)--(em2d3);
+\node[transition] at (13.45,-2.15) {$\Longrightarrow$};
+\node[mainnode] (em2d1n) at (14.70,-2.15) {$d_1$};
+\node[mainnode] (em2d3n) at (15.70,-2.15) {$d_3$};
+\draw[fixedarc] (em2d1n)--(em2d3n);
+
+\node[anchor=east] at (10.05,-3.10) {$R^S_s$};
+\node[subnode] (es2d1) at (10.55,-3.10) {$d_1$};
+\node[customer] (es2c1) at (11.50,-3.10) {$c_1$};
+\node[subnode] (es2d3) at (12.45,-3.10) {$d_3$};
+\node[customer] (es2c3) at (13.40,-3.10) {$c_3$};
+\draw[fixedarc] (es2d1)--(es2c1);
+\draw[fixedarc] (es2c1)--(es2d3);
+\draw[fixedarc] (es2d3)--(es2c3);
+\node[subnode,double,draw=black!80] (es2d3n) at (14.35,-3.10) {$d_3$};
+\node[subnode] (es2d1n) at (15.30,-3.10) {$d_1$};
+\node[customer] (es2c1n) at (16.25,-3.10) {$c_1$};
+\node[customer] (es2c3n) at (17.20,-3.10) {$c_3$};
+\draw[changedarc] (es2d3n)--(es2d1n);
+\draw[fixedarc] (es2d1n)--(es2c1n);
+\draw[changedarc] (es2c1n)--(es2c3n);
+\node[note] at (13.50,-3.88)
+    {direct effect: sub order changes; main order remains fixed};
+
+\node[note,font=\tiny,text=black!75] at (9.00,-4.30)
+    {In both cases, decoding recomputes arrivals, handover, and downstream times for the paired vehicles.};
+
+\end{tikzpicture}

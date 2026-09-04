@@ -49,14 +49,15 @@ near-best set에도 C03만 포함됐다. 따라서 추가 tie-breaker 없이 C03
 
 ## Baseline 직접 비교와 해석 제한
 
-C03은 baseline과 비교한 150개 paired run에서 70승, 35무, 45패였고 평균 개선율은
+C03은 baseline과 비교한 150개 paired run 중 makespan이 더 작은 경우가 70회,
+동일한 경우가 35회, 더 큰 경우가 45회였고 평균 개선율은
 1.391%, median은 0.000%였다. 크기별 평균 개선율은 다음과 같이 이질적이었다.
 
-| Customers | Win/Tie/Loss | Median improvement (%) | Mean improvement (%) |
-|---:|---:|---:|---:|
-| 10 | 1/24/25 | -0.003 | -0.592 |
-| 20 | 26/10/14 | 0.175 | 0.243 |
-| 30 | 43/1/6 | 4.029 | 4.522 |
+| Customers | C03 lower | Equal | Baseline lower | Median improvement (%) | Mean improvement (%) |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 1 | 24 | 25 | -0.003 | -0.592 |
+| 20 | 26 | 10 | 14 | 0.175 | 0.243 |
+| 30 | 43 | 1 | 6 | 4.029 | 4.522 |
 
 따라서 낮은 repair noise의 이점은 주로 큰 calibration 인스턴스에서 나타났다. 그러나
 결과를 확인한 뒤 크기별 설정을 만드는 것은 사전 규칙 위반이므로 Gate 2에서는 C03

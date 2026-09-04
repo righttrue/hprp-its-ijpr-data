@@ -3,6 +3,35 @@
 This map links the manuscript's computational claims to public evidence. Paths
 are relative to the repository root.
 
+## Revision update: 4 September 2026
+
+The manuscript's experimental section is being revised. The legacy map below
+is retained for provenance; it is not a claim that every archived experiment
+is still included in the current main text.
+
+- The current valid-inequality comparison uses
+  `paper_artifacts/tables/valid_inequalities_comparison.tex` and
+  `validation/analysis/vi_section51_audit.json`.
+- The selected fixed-facility comparison uses
+  `paper_artifacts/tables/architecture_optimal_pairs.tex` and
+  `validation/analysis/architecture_section52_audit.json`.
+- The new public-data heuristic comparison contains all 120 derived
+  five-/seven-customer instances and 600 independently validated 60-second
+  runs under `results/empirical_microcase_heuristic_60s_v1/`. Existing HPRP
+  MILP records are under `results/empirical_exact_tpdr_comparison/`; inputs
+  are under `data/empirical_case/exact_microcases/`. The complete paired
+  report is `validation/analysis/section54_comparison_v1/public120_results.md`.
+  The best-of-five heuristic result is better in 0 cases, tied in 72, and
+  worse in 48 (0.005-minute comparison tolerance). This experiment is
+  released for review and has not yet been inserted into Section 5.4.
+- `validation/analysis/section54_comparison_v1/random35.json` documents
+  a provenance distinction: the preserved 35-instance paper table uses
+  archived solver-default-thread MILP results, not the newer one-thread
+  refresh. Its diagnostic comparisons must not be treated as a reconciled
+  publication table.
+
+## Legacy evidence map
+
 | Manuscript evidence | Primary aggregate | Raw records | Inputs and protocol | Paper artifact |
 |---|---|---|---|---|
 | Valid inequalities: 25 paired MILP comparisons | `results/vi_r1_1_0_confirm_f0ac2b1f32cb/paired_summary.csv` and `summary.json` | same directory, `records/` | `experiments/vi_r1_1_0_confirm_f0ac2b1f32cb/PROTOCOL.json`; `data/instances/vi_confirmation_r1_1_0_fac7e8362336/` | `paper_artifacts/tables/milp_bound_ablation_35_results.tex` |

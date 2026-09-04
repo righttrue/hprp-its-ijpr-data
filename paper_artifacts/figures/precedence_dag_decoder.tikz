@@ -1,0 +1,72 @@
+\definecolor{figblue}{HTML}{4C78A8}
+\definecolor{figamber}{HTML}{C58C3A}
+\begin{tikzpicture}[
+    x=1cm,y=1cm,font=\scriptsize,
+    panel/.style={draw=black!55,rounded corners=2pt},
+    event/.style={draw=black!55,rounded corners=1.2pt,fill=black!3,
+                  minimum width=12mm,minimum height=6mm,inner sep=1pt},
+    mainproduction/.style={event,draw=figblue!80!black,fill=figblue!18},
+    subproduction/.style={event,draw=black,dashed,fill=white},
+    transfer/.style={diamond,aspect=1.55,draw=figamber!80!black,
+                    fill=figamber!18,minimum width=11mm,minimum height=7mm,
+                    inner sep=0.7pt},
+    travel/.style={-{Latex[length=1.6mm]},thick,draw=black!65},
+    subtravel/.style={-{Latex[length=1.6mm]},thick,dashed,draw=black},
+    mainprocessing/.style={-{Latex[length=1.6mm]},thick,draw=figblue!85!black},
+    subprocessing/.style={-{Latex[length=1.6mm]},thick,dashed,draw=black},
+    precedence/.style={-{Latex[length=1.5mm]},thin,draw=black!65},
+    note/.style={font=\tiny,align=center,text=black!70}
+]
+
+% Panel (a): route and onboard-resource continuity.
+\draw[panel] (0,0) rectangle (8.45,5.70);
+\node[anchor=west,font=\small\bfseries] at (0.18,5.42)
+    {(a) Route and production continuity};
+
+\node[anchor=west] at (0.35,4.55) {vehicle route};
+\node[event] (dep_i) at (2.05,4.10) {$\ell_i^k$};
+\node[event] (arr_j) at (4.25,4.10) {$a_j^k$};
+\node[event] (dep_j) at (6.45,4.10) {$\ell_j^k$};
+\draw[travel] (dep_i)--node[above] {$\tau_{ij}$} (arr_j);
+\draw[precedence] (arr_j)--(dep_j);
+\node[note] at (4.25,3.48) {consecutive locations on vehicle $k$'s route};
+
+\node[anchor=west] at (0.35,2.65) {main onboard unit};
+\node[mainproduction] (done_prev) at (2.35,2.05) {$u_{c'}^{m}$};
+\node[mainproduction] (done_cur) at (5.75,2.05) {$u_c^{m}$};
+\draw[mainprocessing] (done_prev)--node[above] {$p_c^M$} (done_cur);
+\node[note] at (4.05,1.40)
+    {successive main-stage operations on vehicle $m$};
+
+% Panel (b): customer-specific transfer and downstream delivery.
+\draw[panel] (8.70,0) rectangle (18.00,5.70);
+\node[anchor=west,font=\small\bfseries] at (8.88,5.42)
+    {(b) Transfer and delivery for customer $c$};
+\node[anchor=west,note] at (8.98,4.82) {$d=q(c)$};
+
+\node[event] (main_arr) at (9.75,4.08) {$a_d^m$};
+\node[mainproduction] (main_done) at (9.75,2.83) {$u_c^m$};
+\node[event] (sub_arr) at (9.75,1.58) {$a_d^s$};
+\node[transfer] (transfer_event) at (12.10,2.83) {$t_c$};
+
+\draw[precedence] (main_arr)--(transfer_event);
+\draw[precedence] (main_done)--(transfer_event);
+\draw[precedence] (sub_arr)--(transfer_event);
+
+\node[event] (main_dep) at (14.05,4.25) {$\ell_d^m$};
+\node[event] (sub_dep_d) at (14.05,3.20) {$\ell_d^s$};
+\node[subproduction] (sub_start) at (14.05,1.28) {$v_c^s$};
+\draw[precedence] (transfer_event)--(main_dep);
+\draw[precedence] (transfer_event)--(sub_dep_d);
+\draw[precedence] (transfer_event)--(sub_start);
+
+\node[event] (sub_arr_c) at (16.00,3.20) {$a_c^s$};
+\node[event] (sub_dep_c) at (17.40,3.20) {$\ell_c^s$};
+\draw[subtravel] (sub_dep_d)--node[above] {$\tau_{dc}$} (sub_arr_c);
+\draw[precedence] (sub_arr_c)--(sub_dep_c);
+
+\node[subproduction] (sub_done) at (16.00,1.28) {$u_c^s$};
+\draw[subprocessing] (sub_start)--node[above] {$p_c^S$} (sub_done);
+\draw[precedence] (sub_done)--(sub_dep_c);
+
+\end{tikzpicture}

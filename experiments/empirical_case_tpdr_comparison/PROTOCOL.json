@@ -1,0 +1,249 @@
+{
+  "protocol_name": "Exact HPRP-ITS versus production-then-delivery comparison on literature-calibrated microcases",
+  "protocol_version": "0.2.0",
+  "created_date": "2026-08-27",
+  "status": "실험 진행 중",
+  "phase": "exact-comparison design complete; instance construction and execution not started",
+  "design_revision": "The heuristic-to-heuristic architecture comparison in version 0.1.0 is withdrawn. Architecture conclusions are based only on joint optimality or mathematical bound dominance.",
+  "purpose": "Isolate the time effect of the operating architecture by comparing exact or bound-certified HPRP-ITS and production-then-delivery results under identical literature-calibrated order, processing, travel, and nominal-capacity inputs.",
+  "claim_type": "paired exact and bound-certified literature-calibrated architecture comparison",
+  "research_questions": [
+    "How does the optimal HPRP-ITS makespan differ from the optimal production-then-delivery makespan?",
+    "How does this difference vary with dispatch-wave size and the four literature-derived post-processing configurations?",
+    "How are architecture differences associated with stage-load balance and travel intensity?",
+    "At an optimal makespan, does HPRP-ITS also change first, median, and tail customer-completion times?",
+    "In which cases does production-travel overlap offset transfer travel and synchronization waiting?"
+  ],
+  "relationship_to_full_scale_empirical_experiment": {
+    "full_scale_cells": "The completed 25-, 50-, and 99-customer HPRP-ITS experiment remains the evidence for operating mechanisms, workload response, waiting, overlap, and heuristic scalability.",
+    "exact_microcases": "The present experiment is the evidence for architecture comparison.",
+    "separation_rule": "No architecture-superiority statement may be derived from the full-scale HPRP-only results or from a heuristic-to-heuristic comparison."
+  },
+  "source_data": {
+    "empirical_protocol": "experiments/empirical_case/PROTOCOL.json",
+    "full_instance_manifest": "data/empirical_case/instances/manifest.json",
+    "source_customer_sizes": [25, 50, 99],
+    "source_blocks_per_size": 5,
+    "post_processing_configurations": ["F1", "F2", "F3", "F4"],
+    "preserved_inputs": [
+      "selected STL part identity and G-code hash",
+      "slicer-derived main-stage time",
+      "literature-derived sub-stage scenario time",
+      "part-to-customer assignment",
+      "published explicit travel-time matrix",
+      "depot and customer identities",
+      "source block identity"
+    ]
+  },
+  "exact_microcase_construction": {
+    "dispatch_wave_sizes": [5, 7],
+    "rationale": "The existing exact experiments show that HPRP-ITS is routinely certifiable at five and seven customers, whereas larger cases frequently remain unresolved within one hour. Five and seven customers are interpreted as short-horizon dispatch waves within the larger service regions, not as full-system demand.",
+    "source_cells_used": "All 15 source spatial/assignment blocks are used. F1-F4 share the same selected customers within a source block and wave size.",
+    "nested_rule": "The five-customer set must be a subset of the corresponding seven-customer set.",
+    "selection_objective": {
+      "description": "Select a deterministic nested subset that represents the parent block using input information only.",
+      "features": [
+        "median depot-customer round-trip time",
+        "median pairwise customer travel time",
+        "median main-stage processing time",
+        "90th-percentile main-stage processing time",
+        "mean main-stage processing time"
+      ],
+      "scaling": "Each feature is robustly scaled within the parent block before calculating absolute deviations between the subset and parent feature vectors.",
+      "algorithm": "For seven customers, use deterministic exchange search from a SHA-256 ordered start, accept the largest reduction in total absolute feature deviation, use customer identifier to break ties, and stop at a local optimum. Select the nested five-customer set by exhaustive comparison of all five-customer subsets of the selected seven customers under the same score and tie-break rule.",
+      "performance_blindness": "HPRP, TPDR, route, objective, bound, and solver information cannot enter subset selection.",
+      "audit": "Store the parent and subset feature vectors, selection score, customer identifiers, and selection hash."
+    },
+    "microcase_count": 120,
+    "calculation": "2 wave sizes x 3 source sizes x 5 source blocks x 4 post-processing configurations",
+    "transfer_count_rule": "ceil(dispatch_wave_size/5)",
+    "transfer_selection": "Deterministic PAM k-medoids on the selected customers using the explicit travel-time matrix, without random restart and with customer identifiers as tie-breaks.",
+    "fleet_sizing": {
+      "reference_day_minutes": 600,
+      "main_fleet": "For each nested subset, max(1, ceil(sum(p_main)/600)).",
+      "sub_fleet": "For each nested subset, max over F1-F4 of max(1, ceil(sum(p_sub)/600)).",
+      "configuration_control": "Main and sub fleet counts remain fixed across F1-F4 for the same source block and wave size.",
+      "interpretation": "This is a transparent workload-capacity rule, not an economically optimized fleet."
+    }
+  },
+  "architectures": {
+    "HPRP_ITS": {
+      "model": "The manuscript HPRP-ITS MILP with all validated valid inequalities enabled.",
+      "operation": "Main-stage production on main vehicles, transfer at a candidate node, sub-stage production on sub vehicles, and delivery; sub-stage production may overlap travel as defined by the model."
+    },
+    "TPDR": {
+      "model": "The audited two-stage parallel-machine production and delivery-routing MILP.",
+      "operation": "Both non-preemptive stages are performed at the depot. A delivery vehicle departs when every order assigned to its route has completed stage 2; production of other orders may continue.",
+      "stage_1_machines": "Equal to the paired HPRP-ITS main-vehicle count.",
+      "stage_2_machines": "Equal to the paired HPRP-ITS sub-vehicle count.",
+      "delivery_vehicles": "Equal to the paired HPRP-ITS total vehicle count, |M|+|S|.",
+      "transfer_nodes": "Excluded from the TPDR node and arc sets.",
+      "resource_interpretation": "TPDR receives stationary production machines plus a dedicated delivery fleet. This is a deliberately strong makespan comparator and is not an equal-capital or equal-cost comparison."
+    }
+  },
+  "fairness_controls": {
+    "held_identical": [
+      "orders and processing times",
+      "explicit travel-time matrix",
+      "depot and customers",
+      "stage-specific nominal production capacity",
+      "total delivery-vehicle count assigned to TPDR",
+      "makespan definition",
+      "zero customer-service time",
+      "non-binding capacities",
+      "one CPU thread per solve",
+      "solver time limit and optimality tolerance"
+    ],
+    "intentionally_different": [
+      "production location",
+      "transfer and synchronization requirements",
+      "production-travel overlap",
+      "coupling of equipment and delivery vehicles"
+    ],
+    "excluded_strawman": "A global-batch TPDR policy that waits for every order to finish before any delivery departs is excluded."
+  },
+  "technical_prerequisites": {
+    "explicit_travel_matrix": "mandatory",
+    "current_tpdr_issue": "The current TPDR loader calculates Euclidean distance from MDS visualization coordinates and therefore cannot be used on the empirical instances.",
+    "required_tpdr_revision": "Extend the audited TPDR model, horizon calculation, solution canonicalizer, and independent validator to use schema-v4 travel_time values when present. Retain Euclidean distance only for hash-approved synthetic instances.",
+    "required_hprp_check": "Confirm that the exact HPRP MILP and its independent validator use the same explicit matrix and the same microcase hash.",
+    "silent_fallback": false
+  },
+  "exact_solver_design": {
+    "solver": "Gurobi",
+    "threads_per_solve": 1,
+    "solver_seed": 500,
+    "mip_gap_target": 0.0,
+    "time_limit_seconds": 3600,
+    "warm_start": false,
+    "parallel_worker_limit": 20,
+    "cross_stage_parallelism": false,
+    "oversubscription": false,
+    "run_count": 240,
+    "calculation": "120 microcases x 2 architectures",
+    "rerun_policy": "No result-dependent extension or selective warm start. A longer confirmatory limit may be introduced only through a new protocol applied to every unresolved pair.",
+    "resource_policy": "experiments/RESOURCE_POLICY.json"
+  },
+  "status_and_comparison_rules": {
+    "jointly_optimal": {
+      "condition": "Both solvers return independently validated Gurobi OPTIMAL solutions.",
+      "reported_result": "Exact architecture difference and exact improvement percentage."
+    },
+    "certified_HPRP_better": {
+      "condition": "HPRP upper bound is below the TPDR lower bound beyond the fixed numerical tolerance.",
+      "reported_result": "Direction of HPRP advantage only; no exact improvement percentage."
+    },
+    "certified_TPDR_better": {
+      "condition": "TPDR upper bound is below the HPRP lower bound beyond the fixed numerical tolerance.",
+      "reported_result": "Direction of TPDR advantage only; no exact improvement percentage."
+    },
+    "unresolved": {
+      "condition": "The objective-bound intervals overlap or either architecture has no validated incumbent.",
+      "reported_result": "No directional architecture conclusion."
+    },
+    "exact_improvement_percent": "I = 100 * (z_TPDR_opt - z_HPRP_opt) / z_TPDR_opt; report only for jointly optimal pairs.",
+    "difference_interval": "For non-optimal records with both incumbents, report [LB_TPDR - UB_HPRP, UB_TPDR - LB_HPRP]. A strictly positive interval certifies HPRP; a strictly negative interval certifies TPDR; an interval containing zero is unresolved.",
+    "tolerance": "Use the same absolute-relative tolerance already audited in the synthetic TPDR comparison."
+  },
+  "post_optimal_managerial_analysis": {
+    "eligibility": "Performed only for jointly optimal architecture pairs.",
+    "reason": "Makespan-optimal solutions may not be unique; arbitrary solver-selected waiting, travel, and customer-completion values are not comparable.",
+    "lexicographic_sequence": [
+      "Minimize makespan and prove T_star.",
+      "Constrain makespan to T_star within the fixed numerical tolerance and minimize the sum of customer completion times.",
+      "Fix the first two objective values within tolerance and minimize total travel time."
+    ],
+    "common_outcomes": [
+      "first customer completion time",
+      "median customer completion time",
+      "90th-percentile customer completion time",
+      "last customer completion time",
+      "total travel time",
+      "stage-specific utilisation"
+    ],
+    "hprp_outcomes": [
+      "main and sub handover waiting per order",
+      "overlap minutes and overlap ratio",
+      "active transfer count"
+    ],
+    "tpdr_outcomes": [
+      "last stage-1 and stage-2 completion times",
+      "order-ready-to-route-departure dwell per order",
+      "delivery-fleet utilisation"
+    ]
+  },
+  "managerial_regime_variables": {
+    "main_load": "L1 = sum(p_main) / (|M| * 600)",
+    "sub_load": "L2 = sum(p_sub) / (|S| * 600)",
+    "bottleneck_balance": "rho = L2 / L1",
+    "travel_intensity": "theta = median depot-customer round-trip time / mean(p_main + p_sub)",
+    "dispatch_wave_size": "5 or 7 selected orders",
+    "interpretation": "rho and theta remain continuous input-side descriptors. No thresholds are chosen after seeing architecture results."
+  },
+  "analysis_plan": {
+    "complete_status_map": "Report all 120 paired cases as jointly optimal, certified HPRP, certified TPDR, or unresolved. Unresolved cases cannot be dropped from the denominator.",
+    "primary_summary": "For jointly optimal pairs, summarize exact I by wave size and F configuration using paired medians, ranges, raw counts, and all raw values.",
+    "certified_summary": "Report directional counts including bound-certified cases separately from exact percentage effects.",
+    "source_block_control": "Retain source customer-size family and block identity in every table. They describe case provenance and are not treated as independent population samples.",
+    "managerial_associations": [
+      "exact I versus bottleneck balance rho",
+      "exact I versus travel intensity theta",
+      "exact I from five- to seven-order nested waves",
+      "exact I across F1-F4 within the same nested subset",
+      "customer-response differences under the lexicographically standardized optimal schedules",
+      "HPRP overlap and waiting alongside the exact architecture difference"
+    ],
+    "inference": "Descriptive exact values, paired differences, ranges, and directional certification only. No population p-values, causal regression, or universal threshold claim."
+  },
+  "visualisation": {
+    "status_matrix": "A complete 120-pair matrix showing exact, certified, and unresolved status; no case is hidden.",
+    "exact_advantage_panel": "For jointly optimal pairs, show exact I across nested wave size and F configuration with source blocks visible.",
+    "regime_plot": "Plot exact I against rho and theta; mark certified but non-exact cases by direction without assigning an exact magnitude.",
+    "paired_timeline": "Show lexicographically standardized HPRP and TPDR schedules for a code-selected jointly optimal seven-customer medoid case.",
+    "representative_selection": "Select the jointly optimal seven-customer case closest to the component-wise median of exact I, rho, theta, and total customer-completion difference; break ties lexicographically.",
+    "editable_output": "SVG, PDF, PNG, source CSV/JSON, and draw.io composition; data-bearing geometry cannot be manually changed."
+  },
+  "planned_outputs": {
+    "main_table": "Wave-size by F summary of joint-optimal coverage, exact I, certified-direction counts, and unresolved counts.",
+    "managerial_table": "Lexicographically standardized customer-response, travel, waiting/dwell, utilisation, and overlap outcomes for jointly optimal pairs.",
+    "supplement": "All 120 pair records, objective bounds, difference intervals, solver diagnostics, subset-selection audits, and post-optimal records.",
+    "figures": [
+      "complete exact/certified/unresolved status matrix",
+      "exact architecture-advantage and regime panels",
+      "matched post-optimal representative timelines"
+    ]
+  },
+  "execution_gates": {
+    "gate_0_unit_tests": "Explicit-matrix TPDR and HPRP loaders, models, canonicalizers, and validators pass hand-checkable microinstances.",
+    "gate_1_projection_audit": "Every HPRP-TPDR pair has identical selected orders, processing times, matrix entries, resource mapping, and objective definition; only architecture-specific nodes and constraints differ.",
+    "gate_2_technical_pilot": "One F1 and one F4 pair at each wave size are solved for both architectures. Objective values cannot change the design.",
+    "gate_3_full_execution": "Execute all 240 exact-model runs under the common resource policy.",
+    "gate_4_post_optimal": "Run the lexicographic secondary solves for every jointly optimal pair.",
+    "gate_5_final_audit": "Reconstruct all feasible solutions, verify bounds/statuses, regenerate tables and figures, and hash all artifacts."
+  },
+  "stopping_and_exclusion_rules": {
+    "invalid_incumbent": "Retain the diagnostic and do not classify the pair as exact or certified.",
+    "software_defect": "Version the correction and rerun every affected architecture record.",
+    "unfavourable_result": "A valid unfavourable result cannot be removed or reclassified.",
+    "timeout": "Retain bounds and status; do not substitute a heuristic value.",
+    "completion": "The main experiment is complete only when all 240 registered exact-model runs and all required independent validations are present."
+  },
+  "admissible_conclusions": [
+    "exact makespan differences for jointly optimal literature-calibrated microcases",
+    "mathematically certified direction when objective bounds do not overlap",
+    "descriptive variation with wave size, F configuration, load balance, and travel intensity",
+    "customer-response and operating-mechanism differences among standardized makespan-optimal schedules"
+  ],
+  "prohibited_claims": [
+    "architecture conclusions from heuristic-to-heuristic values",
+    "full-scale 25-, 50-, or 99-customer optimality",
+    "observed field performance",
+    "economic or investment superiority",
+    "equal-capital resource comparison",
+    "physical validation of processing while moving",
+    "part-specific measured post-processing time",
+    "population-level generalisation",
+    "universal HPRP-ITS superiority",
+    "architecture direction for unresolved pairs"
+  ]
+}

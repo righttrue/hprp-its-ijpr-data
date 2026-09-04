@@ -15,15 +15,15 @@ Gate 2-A는 **PASS**다. MILP 30회와 LNS 300회가 모두 완료됐고 LNS 해
 
 ## 크기별 결과
 
-| Customers | MILP optimal | LNS exact hits | Optimal instances hit | Best-LNS W/T/L vs MILP incumbent | Median LNS CV | Median certified gap |
-|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 10/10 | 32/100 (32.0%) | 7/10 | 0/7/3 | 0.344% | 0.000% |
-| 7 | 4/10 | 28/40 (70.0%) | 3/4 | 0/5/5 | 0.000% | 1.408% |
-| 10 | 0/10 | -- | -- | 8/0/2 | 0.209% | 39.139% |
+| Customers | MILP optimal | LNS exact hits | Optimal instances hit | LNS lower than incumbent | Equal | MILP incumbent lower | Median LNS CV | Median certified gap |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 10/10 | 32/100 (32.0%) | 7/10 | 0 | 7 | 3 | 0.344% | 0.000% |
+| 7 | 4/10 | 28/40 (70.0%) | 3/4 | 0 | 5 | 5 | 0.000% | 1.408% |
+| 10 | 0/10 | -- | -- | 8 | 0 | 2 | 0.209% | 39.139% |
 
-W/T/L은 각 인스턴스의 best-of-10 LNS와 MILP incumbent 비교다. MILP가 optimal인
-경우 tie는 exact hit다. n=7의 W/T/L에는 optimal이 증명되지 않은 6개도 포함되므로
-exact-hit 지표와 분리해서 해석한다.
+세 비교 열은 각 인스턴스의 best-of-10 LNS와 MILP incumbent를 비교하며, 작은
+makespan이 우수하다. MILP가 optimal인 경우 동일값은 exact hit다. n=7 비교에는
+optimal이 증명되지 않은 6개도 포함되므로 exact-hit 지표와 분리해서 해석한다.
 
 ## 해석
 

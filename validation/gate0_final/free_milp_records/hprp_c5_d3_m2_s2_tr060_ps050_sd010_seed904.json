@@ -1,0 +1,187 @@
+{
+  "solver": "MILP-Gurobi",
+  "release_version": "1.0.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "ed9147eeef0c7d9a26e5c229e345deffb83a32028775aaef7049aeaee57ea875",
+  "instance_id": "hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed904",
+  "instance_hash": "5b9b5340c62b1a737d673c04e87ebe88bf8c7d67eb688fb960e4108fbdd69283",
+  "customers": 5,
+  "dcs": 3,
+  "main_vehicles": 2,
+  "sub_vehicles": 2,
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 296.28052048414975,
+  "best_bound": 296.28052048414975,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 37.98399996757507,
+  "wall_elapsed_seconds": 37.989667600020766,
+  "time_limit_seconds": 120.0,
+  "threads": 1,
+  "node_count": 46841.0,
+  "solution_count": 10,
+  "variables": 378,
+  "binary_variables": 272,
+  "continuous_variables": 106,
+  "constraints": 956,
+  "seed": 904,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "big_m": 2894.0,
+  "required_big_m": 2894.0,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\gate0\\hprp_c5_d3_m2_s2_tr060_ps050_sd010_seed904.json",
+  "model_version": "hprp-its-milp-1.0.0",
+  "error": "",
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "d0",
+          "op"
+        ],
+        [
+          "d1",
+          "d0"
+        ]
+      ],
+      "m1": [
+        [
+          "o",
+          "d2"
+        ],
+        [
+          "d2",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "c0",
+          "op"
+        ],
+        [
+          "c1",
+          "c0"
+        ],
+        [
+          "c3",
+          "c1"
+        ],
+        [
+          "d1",
+          "d2"
+        ],
+        [
+          "d2",
+          "c3"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c2",
+          "c4"
+        ],
+        [
+          "c4",
+          "op"
+        ],
+        [
+          "d0",
+          "c2"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d1",
+        "d0"
+      ],
+      "m1": [
+        "d2"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d1",
+        "d2",
+        "c3",
+        "c1",
+        "c0"
+      ],
+      "s1": [
+        "d0",
+        "c2",
+        "c4"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "main": "m1",
+        "sub": "s0",
+        "d": "d2"
+      },
+      "c1": {
+        "main": "m1",
+        "sub": "s0",
+        "d": "d2"
+      },
+      "c2": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c3": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d0"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c3",
+        "c2",
+        "c4"
+      ],
+      "m1": [
+        "c0",
+        "c1"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c3",
+        "c1",
+        "c0"
+      ],
+      "s1": [
+        "c2",
+        "c4"
+      ]
+    }
+  },
+  "lns_objective": 302.9343486101358,
+  "not_worse_than_lns": true,
+  "passed": true
+}

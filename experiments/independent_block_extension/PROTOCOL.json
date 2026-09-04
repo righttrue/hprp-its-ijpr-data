@@ -1,0 +1,47 @@
+{
+  "protocol_id": "hprp-its-independent-block-extension-v1",
+  "frozen_date": "2026-09-01",
+  "purpose": "minimum independent-data-block extension for the principal factor contrasts and the basic-versus-bidirectional LNS ablation",
+  "frozen_components": {
+    "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+    "base_lns_sha256": "aec12b52c5d633a32d9a0e3abce594796ea8aa844d662412f0a393bdac75a79a",
+    "bit_lns_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+    "selected_config_sha256": "3db83652018f1f5e09f5761a0c3eac5df451ee16e93153f24804188e9d62dc03"
+  },
+  "design": {
+    "customers": 50,
+    "data_seeds": [500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519],
+    "independent_blocks": 20,
+    "fleet_configurations": {
+      "balanced": [0.30, 0.30],
+      "main_constrained": [0.10, 0.50],
+      "sub_constrained": [0.50, 0.10]
+    },
+    "transfer_ratios": [0.10, 0.50],
+    "production_scales": [0.10, 1.00],
+    "processing_std": 10.0,
+    "factor_instances": 240,
+    "ablation_instances": 20,
+    "pairing": "coordinates and unscaled processing draws are shared within each data-seed block"
+  },
+  "execution": {
+    "seconds_per_run": 60.0,
+    "search_seeds": [0, 1, 2],
+    "workers": 20,
+    "threads_per_run": 1,
+    "factor_records": 720,
+    "ablation_records": 120,
+    "factor_method": "bidirectional transfer-state LNS",
+    "ablation_methods": ["basic_fixed_transfer_set", "bidirectional"]
+  },
+  "analysis": {
+    "response": "log of the three-search-seed median makespan within each instance",
+    "cluster": "data_seed",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260901,
+    "factor_contrasts": ["main_constraint", "sub_constraint", "fleet_balance", "transfer_high", "production_high", "transfer_x_production"],
+    "ablation_estimand": "percent makespan reduction of bidirectional relative to basic, computed after three-seed medians",
+    "multiplicity": "effect-size-led robustness extension; all intervals reported and no familywise confirmatory claim"
+  },
+  "claim_boundary": "single 50-order synthetic regime and 60-second budget; expands independent blocks but does not replace the full size-factorial experiment"
+}

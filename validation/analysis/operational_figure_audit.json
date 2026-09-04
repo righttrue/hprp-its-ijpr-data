@@ -1,0 +1,260 @@
+{
+  "selection": "Minimum customer size; both sub vehicles active; lowest data seed; search seed 0. Illustration only, not a representative-performance selection.",
+  "instance": "data\\instances\\sequential_c5_50_dceil5_subgtmain_v2\\hprp_c5_d2_m1_s2_tr040_ps025_sd010_seed501.json",
+  "record": "results\\bit_lns_paper_core_v1\\core_wallclock\\seq35\\bit_lns\\hprp_c5_d2_m1_s2_tr040_ps025_sd010_seed501__s0.json",
+  "instance_sha256": "2551a1761e3552229f179ab9a85af24819907950602802f41c98807a49d56ac6",
+  "record_sha256": "03dcb9ca2c581cff7a6964833f057f55ba1574dfcf3cf6d016e551c4f9a3841c",
+  "display_mapping": {
+    "c0": "c<sub>1</sub>",
+    "c1": "c<sub>2</sub>",
+    "c2": "c<sub>3</sub>",
+    "c3": "c<sub>4</sub>",
+    "c4": "c<sub>5</sub>",
+    "d0": "d<sub>1</sub>",
+    "d1": "d<sub>2</sub>",
+    "m0": "M<sub>1</sub>",
+    "s0": "S<sub>1</sub>",
+    "s1": "S<sub>2</sub>"
+  },
+  "stored_objective": 246.85600255954844,
+  "decoded_objective": 246.85600255954844,
+  "validation": "PASS: travel durations, production/transfer precedence, simultaneous vehicle presence, deliveries and objective checked",
+  "movements": {
+    "m0": [
+      {
+        "kind": "travel",
+        "start": 0.0,
+        "end": 25.079872407968907,
+        "origin": "o",
+        "destination": "d1"
+      },
+      {
+        "kind": "wait",
+        "start": 25.079872407968907,
+        "end": 48.0,
+        "location": "d1"
+      },
+      {
+        "kind": "travel",
+        "start": 48.0,
+        "end": 71.3452350598575,
+        "origin": "d1",
+        "destination": "d0"
+      },
+      {
+        "kind": "wait",
+        "start": 71.3452350598575,
+        "end": 129.0,
+        "location": "d0"
+      },
+      {
+        "kind": "travel",
+        "start": 129.0,
+        "end": 175.3896540189728,
+        "origin": "d0",
+        "destination": "op"
+      }
+    ],
+    "s0": [
+      {
+        "kind": "travel",
+        "start": 0.0,
+        "end": 46.389654018972806,
+        "origin": "o",
+        "destination": "d0"
+      },
+      {
+        "kind": "wait",
+        "start": 46.389654018972806,
+        "end": 129.0,
+        "location": "d0"
+      },
+      {
+        "kind": "travel",
+        "start": 129.0,
+        "end": 134.0990195135928,
+        "origin": "d0",
+        "destination": "c4"
+      },
+      {
+        "kind": "travel",
+        "start": 134.0990195135928,
+        "end": 156.77058761110206,
+        "origin": "c4",
+        "destination": "c2"
+      },
+      {
+        "kind": "travel",
+        "start": 156.77058761110206,
+        "end": 203.58938725398056,
+        "origin": "c2",
+        "destination": "c3"
+      },
+      {
+        "kind": "travel",
+        "start": 203.58938725398056,
+        "end": 246.85600255954844,
+        "origin": "c3",
+        "destination": "op"
+      }
+    ],
+    "s1": [
+      {
+        "kind": "travel",
+        "start": 0.0,
+        "end": 25.079872407968907,
+        "origin": "o",
+        "destination": "d1"
+      },
+      {
+        "kind": "wait",
+        "start": 25.079872407968907,
+        "end": 48.0,
+        "location": "d1"
+      },
+      {
+        "kind": "travel",
+        "start": 48.0,
+        "end": 104.0,
+        "origin": "d1",
+        "destination": "c1"
+      },
+      {
+        "kind": "travel",
+        "start": 104.0,
+        "end": 130.0,
+        "origin": "c1",
+        "destination": "c0"
+      },
+      {
+        "kind": "travel",
+        "start": 130.0,
+        "end": 224.8314293892062,
+        "origin": "c0",
+        "destination": "op"
+      }
+    ]
+  },
+  "productions": {
+    "m0": [
+      {
+        "customer": "c1",
+        "start": 0.0,
+        "end": 22.0
+      },
+      {
+        "customer": "c0",
+        "start": 22.0,
+        "end": 48.0
+      },
+      {
+        "customer": "c4",
+        "start": 48.0,
+        "end": 74.0
+      },
+      {
+        "customer": "c2",
+        "start": 74.0,
+        "end": 103.0
+      },
+      {
+        "customer": "c3",
+        "start": 103.0,
+        "end": 129.0
+      }
+    ],
+    "s0": [
+      {
+        "customer": "c4",
+        "start": 74.0,
+        "end": 101.0
+      },
+      {
+        "customer": "c2",
+        "start": 103.0,
+        "end": 125.0
+      },
+      {
+        "customer": "c3",
+        "start": 129.0,
+        "end": 154.0
+      }
+    ],
+    "s1": [
+      {
+        "customer": "c1",
+        "start": 25.079872407968907,
+        "end": 53.07987240796891
+      },
+      {
+        "customer": "c0",
+        "start": 53.07987240796891,
+        "end": 82.0798724079689
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "customer": "c0",
+      "node": "d1",
+      "main": "m0",
+      "sub": "s1",
+      "time": 48.0
+    },
+    {
+      "customer": "c1",
+      "node": "d1",
+      "main": "m0",
+      "sub": "s1",
+      "time": 25.079872407968907
+    },
+    {
+      "customer": "c2",
+      "node": "d0",
+      "main": "m0",
+      "sub": "s0",
+      "time": 103.0
+    },
+    {
+      "customer": "c3",
+      "node": "d0",
+      "main": "m0",
+      "sub": "s0",
+      "time": 129.0
+    },
+    {
+      "customer": "c4",
+      "node": "d0",
+      "main": "m0",
+      "sub": "s0",
+      "time": 74.0
+    }
+  ],
+  "deliveries": [
+    {
+      "customer": "c4",
+      "vehicle": "s0",
+      "time": 134.0990195135928
+    },
+    {
+      "customer": "c2",
+      "vehicle": "s0",
+      "time": 156.77058761110206
+    },
+    {
+      "customer": "c3",
+      "vehicle": "s0",
+      "time": 203.58938725398056
+    },
+    {
+      "customer": "c1",
+      "vehicle": "s1",
+      "time": 104.0
+    },
+    {
+      "customer": "c0",
+      "vehicle": "s1",
+      "time": 130.0
+    }
+  ]
+}

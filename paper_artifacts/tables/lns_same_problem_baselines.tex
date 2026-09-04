@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering\small
+\caption{Transfer-state operator comparisons.}
+\label{tab:lns_same_problem_baselines}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+& & & \multicolumn{4}{c}{Final LNS relative to comparator} & \\
+\cmidrule(lr){4-7}
+Suite & Comparator & $n$ & Lower & Equal & Higher & Mean reduction (\%) & 95\% CI \\
+\midrule
+Sequential & Basic LNS & 35 & 26 & 8 & 1 & 5.70 & [3.73, 7.58] \\
+Sequential & Expansion only & 35 & 14 & 11 & 10 & 0.63 & [0.17, 1.04] \\
+Uchoa-derived & Basic LNS & 25 & 24 & 0 & 1 & 8.54 & [5.92, 11.00] \\
+Uchoa-derived & Expansion only & 25 & 23 & 0 & 2 & 8.12 & [5.30, 10.94] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{0.96\linewidth}\footnotesize Notes: Counts compare three-seed
+instance medians. Positive reductions favour the final LNS; intervals resample
+five independent source blocks.\end{minipage}
+\end{table}

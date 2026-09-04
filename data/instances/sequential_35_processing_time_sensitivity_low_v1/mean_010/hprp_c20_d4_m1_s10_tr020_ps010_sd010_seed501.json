@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "generator_version": "hprp-its-generator-1.0.0",
+  "problem": {
+    "name": "Hierarchical Production-Routing Problem with Inter-Vehicle Transfers and Synchronisation",
+    "acronym": "HPRP-ITS"
+  },
+  "instance_id": "hprp_c20_d4_m1_s10_tr020_ps010_sd010_seed501",
+  "family": "sequential_35_processing_time_sensitivity_low_v1_mean010",
+  "seed": 501,
+  "data_seed": 501,
+  "sets": {
+    "customers": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19"
+    ],
+    "dcs": [
+      "d0",
+      "d1",
+      "d2",
+      "d3"
+    ],
+    "main": [
+      "m0"
+    ],
+    "sub": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+    ]
+  },
+  "coordinates": {
+    "o": [
+      0,
+      0
+    ],
+    "op": [
+      0,
+      0
+    ],
+    "c0": [
+      51,
+      6
+    ],
+    "c1": [
+      74,
+      4
+    ],
+    "c2": [
+      2,
+      14
+    ],
+    "c3": [
+      39,
+      14
+    ],
+    "c4": [
+      66,
+      49
+    ],
+    "c5": [
+      52,
+      14
+    ],
+    "c6": [
+      80,
+      71
+    ],
+    "c7": [
+      23,
+      49
+    ],
+    "c8": [
+      3,
+      94
+    ],
+    "c9": [
+      74,
+      58
+    ],
+    "c10": [
+      60,
+      48
+    ],
+    "c11": [
+      1,
+      96
+    ],
+    "c12": [
+      26,
+      82
+    ],
+    "c13": [
+      48,
+      100
+    ],
+    "c14": [
+      11,
+      93
+    ],
+    "c15": [
+      68,
+      36
+    ],
+    "c16": [
+      87,
+      64
+    ],
+    "c17": [
+      39,
+      35
+    ],
+    "c18": [
+      76,
+      86
+    ],
+    "c19": [
+      23,
+      26
+    ],
+    "d0": [
+      98,
+      78
+    ],
+    "d1": [
+      35,
+      92
+    ],
+    "d2": [
+      94,
+      46
+    ],
+    "d3": [
+      29,
+      36
+    ]
+  },
+  "processing_time_main": {
+    "c0": 10.8,
+    "c1": 9.600000000000001,
+    "c2": 10.8,
+    "c3": 10.0,
+    "c4": 8.8,
+    "c5": 10.8,
+    "c6": 10.0,
+    "c7": 11.200000000000001,
+    "c8": 8.8,
+    "c9": 9.200000000000001,
+    "c10": 10.8,
+    "c11": 10.0,
+    "c12": 9.600000000000001,
+    "c13": 9.600000000000001,
+    "c14": 10.0,
+    "c15": 10.4,
+    "c16": 10.4,
+    "c17": 10.4,
+    "c18": 9.200000000000001,
+    "c19": 11.200000000000001
+  },
+  "processing_time_sub": {
+    "c0": 9.200000000000001,
+    "c1": 9.200000000000001,
+    "c2": 8.8,
+    "c3": 10.0,
+    "c4": 9.200000000000001,
+    "c5": 10.4,
+    "c6": 8.4,
+    "c7": 9.200000000000001,
+    "c8": 10.0,
+    "c9": 10.0,
+    "c10": 10.8,
+    "c11": 9.600000000000001,
+    "c12": 8.8,
+    "c13": 10.8,
+    "c14": 10.0,
+    "c15": 9.200000000000001,
+    "c16": 10.4,
+    "c17": 10.0,
+    "c18": 9.600000000000001,
+    "c19": 9.600000000000001
+  },
+  "big_m": 6909.0,
+  "distance_rule": "euclidean",
+  "objective": "minimize_makespan",
+  "capacity_constraints": false,
+  "generation": {
+    "coordinate_bounds": [
+      0,
+      100
+    ],
+    "base_processing_distribution": "Normal(mean=100, std=10.0)",
+    "base_processing_mean": 100.0,
+    "base_processing_variance": 100.0,
+    "base_processing_std": 10.0,
+    "production_scale": 0.1,
+    "expected_scaled_mean": 10.0,
+    "requested_main_vehicle_ratio": 0.05,
+    "requested_sub_vehicle_ratio": 0.5,
+    "requested_total_vehicle_ratio": 0.55,
+    "requested_transfer_ratio": 0.2,
+    "actual_main_vehicle_ratio": 0.05,
+    "actual_sub_vehicle_ratio": 0.5,
+    "total_vehicle_count": 11,
+    "actual_total_vehicle_ratio": 0.55,
+    "vehicle_imbalance_count": 9,
+    "vehicle_imbalance_ratio": 0.45,
+    "main_share_of_total_fleet": 0.09090909090909091,
+    "actual_transfer_ratio": 0.2,
+    "paired_design_id": "c20_seed501",
+    "paired_random_streams": true,
+    "processing_draw_rule": "max(1, round_half_up(N(mean=100, std) * scale))",
+    "transfer_ratio_0_comma_1_interpretation": 0.1,
+    "design_mode": "sequential_35_fixed_d_sub_gt_main",
+    "design_cell": "sub_capacity_max",
+    "profile_index": 1,
+    "transfer_node_rule": "C=5 uses D in {1,2}; otherwise D=ceil(customers / 5)",
+    "fleet_constraints": "1 <= main_vehicles <= transfer_nodes; main_vehicles < sub_vehicles <= floor(customers / 2)",
+    "target_processing_mean": 10.0,
+    "target_processing_std": 1.0,
+    "sensitivity_design": "paired exact scaling of the mean-25 integer times",
+    "processing_time_multiplier": 0.4,
+    "source_instance_id": "hprp_c20_d4_m1_s10_tr020_ps025_sd010_seed501",
+    "source_instance_hash": "518109e8fc01e54534d1bac68a20c800c08dba059b0ce40b94332dad59c297b5"
+  },
+  "instance_hash": "a165658bcb48a6544693bfe6f5947d587c1b1ded52145af57927136586601857"
+}

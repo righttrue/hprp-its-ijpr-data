@@ -41,14 +41,14 @@ replication, not as a confirmed screening effect.
 
 ## MILP and LNS evidence by size
 
-| Customers | Instances | MILP selected | MILP optimal | MILP incumbent | Best-LNS W/T/L | Mean difference | Median certified gap | Median LNS CV |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 60 | 60 | 14 | 60 | 14/7/39 | 1.060% | 16.038% | 0.000% |
-| 20 | 60 | 60 | 0 | 44 | 41/0/3 | -9.801% | 32.301% | 0.108% |
-| 30 | 60 | 12 | 0 | 3 | 3/0/0 | -27.591% | 54.046% | 0.443% |
+| Customers | Instances | MILP selected | MILP optimal | MILP incumbent | LNS lower | Equal | MILP lower | Mean difference | Median certified gap | Median LNS CV |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 60 | 60 | 14 | 60 | 14 | 7 | 39 | 1.060% | 16.038% | 0.000% |
+| 20 | 60 | 60 | 0 | 44 | 41 | 0 | 3 | -9.801% | 32.301% | 0.108% |
+| 30 | 60 | 12 | 0 | 3 | 3 | 0 | 0 | -27.591% | 54.046% | 0.443% |
 
-W/T/L and mean differences use only cells with a MILP incumbent; negative
-differences favour the best of three LNS runs. The large certified gaps at
+The lower/equal comparison counts and mean differences use only cells with a
+MILP incumbent; negative differences favour the best of three LNS runs. The large certified gaps at
 20 and 30 customers preclude near-optimality claims.
 
 ## Canonical artifact hashes

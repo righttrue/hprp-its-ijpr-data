@@ -1,0 +1,229 @@
+{
+  "solver": "MILP-Gurobi",
+  "release_version": "1.1.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "49543af74d8c6f748f54bbc4ae5d2f4bb13cf2eb3b6ae68c8650fb8db4fabcf7",
+  "instance_id": "uchoa_x-n101-k25_c7_d3_m1_s2",
+  "instance_hash": "53272e470d06860539d5391764b31e8d69de085bddcc137e19bbeb1cc8f168e7",
+  "customers": 7,
+  "dcs": 3,
+  "main_vehicles": 1,
+  "sub_vehicles": 2,
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 261.6227295829699,
+  "best_bound": 261.6014218341623,
+  "mip_gap_pct": 0.00814445627165722,
+  "runtime_seconds": 2086.0309998989105,
+  "wall_elapsed_seconds": 2086.0317507000873,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "node_count": 1430749.0,
+  "solution_count": 10,
+  "variables": 436,
+  "binary_variables": 337,
+  "continuous_variables": 99,
+  "constraints": 828,
+  "seed": 1014108158,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "big_m": 2977.0,
+  "required_big_m": 2977.0,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\uchoa_xset_coordinate_derived_v1\\uchoa_x-n101-k25_c7_d3_m1_s2.json",
+  "model_version": "hprp-its-milp-1.1.0",
+  "error": "",
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "d0",
+          "d1"
+        ],
+        [
+          "d1",
+          "d2"
+        ],
+        [
+          "d2",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "c0",
+          "c1"
+        ],
+        [
+          "c1",
+          "c4"
+        ],
+        [
+          "c3",
+          "c0"
+        ],
+        [
+          "c4",
+          "op"
+        ],
+        [
+          "d1",
+          "c3"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c2",
+          "d2"
+        ],
+        [
+          "c5",
+          "op"
+        ],
+        [
+          "c6",
+          "c5"
+        ],
+        [
+          "d0",
+          "c2"
+        ],
+        [
+          "d2",
+          "c6"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d0",
+        "d1",
+        "d2"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d1",
+        "c3",
+        "c0",
+        "c1",
+        "c4"
+      ],
+      "s1": [
+        "d0",
+        "c2",
+        "d2",
+        "c6",
+        "c5"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c1": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c2": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d0"
+      },
+      "c3": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d1"
+      },
+      "c5": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c6": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d2"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c2",
+        "c4",
+        "c0",
+        "c3",
+        "c1",
+        "c6",
+        "c5"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c3",
+        "c0",
+        "c1",
+        "c4"
+      ],
+      "s1": [
+        "c2",
+        "c6",
+        "c5"
+      ]
+    }
+  },
+  "uchoa_runner_version": "uchoa-xset-runner-1.0.0",
+  "uchoa_protocol_sha256": "f78b8ab3d73428bcc9bea9fcbdbfdddfce4c5715a54dfb895773bbc71d4c212e",
+  "uchoa_stage": "hprp_milp",
+  "instance_file_sha256": "28c473b9679ffd139db5a626def3329ce6399dd081da44f7bf6613fc21afc94e",
+  "source_instance": "X-n101-k25",
+  "source_file_sha256": "38ba943084fc5ef2e7e681bfad2c926ec93c5870dbe2d180cc02b08f748113cb",
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "parallel_workers": 20,
+  "execution_mode": "within_stage_parallel",
+  "warm_start_used": false,
+  "benchmark_role": "Uchoa X-set coordinate provenance only",
+  "cvrp_demands_capacities_optima_used": false,
+  "correction_id": "uchoa-disconnected-cycle-hotfix-0.2.1",
+  "correction_provenance": "validated_release_1.1.0_reuse",
+  "canonical_source_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\uchoa_xset_benchmark\\records\\hprp_milp\\uchoa_x-n101-k25_c7_d3_m1_s2__hprp.json",
+  "canonical_source_sha256": "c389cd63af713ed0cf596d230258e2bb5d6cdf5eb634d675ed5a181b96fd7189",
+  "connectivity_audit": {
+    "valid": true,
+    "checks": {
+      "all_selected_arcs_on_depot_paths": true,
+      "every_customer_reached_once": true,
+      "assignment_visits_reachable": true,
+      "no_path_errors": true
+    },
+    "missing_customers": [],
+    "duplicate_customers": [],
+    "disconnected_arcs": [],
+    "missing_assignment_visits": [],
+    "path_errors": []
+  },
+  "correction_protocol_hash": "60d444b3ea5ff473f1db30584617e887eba094de75f2e7798ceee0537ab74c3e"
+}

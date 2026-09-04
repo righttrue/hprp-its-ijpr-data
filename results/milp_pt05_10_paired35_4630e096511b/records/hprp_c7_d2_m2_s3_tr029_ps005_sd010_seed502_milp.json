@@ -1,0 +1,209 @@
+{
+  "solver": "MILP-Gurobi",
+  "release_version": "1.1.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "49543af74d8c6f748f54bbc4ae5d2f4bb13cf2eb3b6ae68c8650fb8db4fabcf7",
+  "instance_id": "hprp_c7_d2_m2_s3_tr029_ps005_sd010_seed502",
+  "instance_hash": "9c20526cf89d0190a8f80f94d94f6cc73dbcf8f9135468ba47af8a2db54bcb51",
+  "customers": 7,
+  "dcs": 2,
+  "main_vehicles": 2,
+  "sub_vehicles": 3,
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 213.03873982898926,
+  "best_bound": 213.03873982898926,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 9.627000093460083,
+  "wall_elapsed_seconds": 9.675821300013922,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "node_count": 1929.0,
+  "solution_count": 9,
+  "variables": 616,
+  "binary_variables": 471,
+  "continuous_variables": 145,
+  "constraints": 1355,
+  "seed": 502,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "big_m": 2463.0,
+  "required_big_m": 2463.0,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\sequential_35_processing_time_sensitivity_low_v1\\mean_005\\hprp_c7_d2_m2_s3_tr029_ps005_sd010_seed502.json",
+  "model_version": "hprp-its-milp-1.1.0",
+  "error": "",
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "d0",
+          "op"
+        ]
+      ],
+      "m1": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "d1",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c0",
+          "op"
+        ],
+        [
+          "c4",
+          "c0"
+        ],
+        [
+          "c6",
+          "c4"
+        ],
+        [
+          "d0",
+          "c6"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "c1",
+          "c2"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c3",
+          "op"
+        ],
+        [
+          "c5",
+          "c1"
+        ],
+        [
+          "d1",
+          "c5"
+        ]
+      ],
+      "s2": []
+    },
+    "main_routes": {
+      "m0": [
+        "d0"
+      ],
+      "m1": [
+        "d1"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c6",
+        "c4",
+        "c0"
+      ],
+      "s1": [
+        "d1",
+        "c5",
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "s2": []
+    },
+    "assignments": {
+      "c0": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c1": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      },
+      "c2": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      },
+      "c3": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c5": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      },
+      "c6": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c4",
+        "c6",
+        "c0"
+      ],
+      "m1": [
+        "c5",
+        "c3",
+        "c2",
+        "c1"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c4",
+        "c0",
+        "c6"
+      ],
+      "s1": [
+        "c3",
+        "c2",
+        "c5",
+        "c1"
+      ],
+      "s2": []
+    }
+  },
+  "experiment_id": "milp_pt05_10_paired35_4630e096511b",
+  "protocol_hash": "1bee1fe69481432f9025e969596e31ca360e53f0f558fe671677219441872db6",
+  "target_processing_mean": 5,
+  "source_instance_id": "hprp_c7_d2_m2_s3_tr029_ps025_sd010_seed502",
+  "execution_mode": "within_stage_parallel",
+  "parallel_workers": 20,
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "completed_at_utc": "2026-08-28T03:25:48.922354+00:00"
+}

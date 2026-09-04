@@ -1,0 +1,70 @@
+{
+  "protocol_id": "uchoa-xset-coordinate-derived-v1",
+  "status": "experiment_in_progress",
+  "frozen_date": "2026-08-31",
+  "purpose": "External spatial-structure check using coordinates from the Uchoa et al. X-set",
+  "interpretation_boundary": {
+    "benchmark_role": "coordinate provenance only",
+    "not_a_cvrp_replication": true,
+    "cvrp_demands_used": false,
+    "cvrp_capacities_used": false,
+    "cvrp_objective_values_used": false,
+    "published_cvrp_optima_used_for_inference": false
+  },
+  "sources": {
+    "paper_doi": "10.1016/j.ejor.2016.08.012",
+    "official_library": "https://galgos.inf.puc-rio.br/cvrplib/",
+    "selection_rule": "the five smallest X-set instances in official CVRPLIB ordering",
+    "instances": [
+      {"name": "X-n101-k25", "download_url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/download/instance/158"},
+      {"name": "X-n106-k14", "download_url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/download/instance/159"},
+      {"name": "X-n110-k13", "download_url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/download/instance/160"},
+      {"name": "X-n115-k10", "download_url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/download/instance/161"},
+      {"name": "X-n120-k6", "download_url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/download/instance/162"}
+    ]
+  },
+  "transformation": {
+    "customer_counts": [5, 7, 10, 20, 30],
+    "nested_within_source": true,
+    "coordinate_rule": "translate and isotropically scale source coordinates into [5,95]^2",
+    "source_cluster_count": 3,
+    "customer_selection_rule": "deterministic proportional draw from three full-source k-means clusters; within-cluster order by SHA-256(source name, source node id)",
+    "transfer_nodes": 3,
+    "transfer_placement_rule": "deterministic farthest-first initialised k-means centroids of selected customers",
+    "main_vehicles": 1,
+    "sub_vehicles": 2,
+    "processing_time_rule": "independent deterministic Normal(mean=25,std=2.5) draws by source name, source node id, and stage; rounded half up; minimum 1",
+    "processing_mean": 25.0,
+    "processing_std": 2.5
+  },
+  "comparisons": {
+    "milp_lns": {
+      "customer_counts": [5, 7, 10, 20, 30],
+      "hprp_milp_seconds": 3600,
+      "lns_seconds": 60,
+      "lns_seeds": [0, 1, 2, 3, 4],
+      "reporting": "MILP incumbent/lower bound and best/dispersion of five LNS runs; runtime descriptive"
+    },
+    "hprp_tpdr": {
+      "customer_counts": [5, 7],
+      "hprp_seconds": 3600,
+      "tpdr_seconds": 3600,
+      "claim_rule": "directional architecture comparison only if both models are proven optimal; otherwise report bounds and incumbents"
+    }
+  },
+  "execution": {
+    "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+    "parallel_workers": 20,
+    "threads_per_run": 1,
+    "stage_order": ["hprp_milp", "tpdr_milp", "lns"],
+    "cross_stage_overlap": false,
+    "warm_start_used": false,
+    "reuse_rule": "reuse only exact protocol/instance/solver/budget/thread/seed compatible valid completed records"
+  },
+  "expected": {
+    "derived_instances": 25,
+    "hprp_milp_records": 25,
+    "tpdr_milp_records": 10,
+    "lns_records": 125
+  }
+}

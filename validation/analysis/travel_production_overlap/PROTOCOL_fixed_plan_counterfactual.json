@@ -1,0 +1,35 @@
+{
+  "protocol_id": "empirical-overlap-fixed-plan-counterfactual-v1",
+  "frozen_date": "2026-09-01",
+  "source_experiment": "results/empirical_case_overlap_allowed",
+  "source_record_manifest": "results/empirical_case_overlap_allowed/record_manifest.csv",
+  "planned_records": 300,
+  "independent_source_blocks": 60,
+  "search_seeds_per_block": 5,
+  "intervention": {
+    "fixed": [
+      "main and sub routes",
+      "customer-to-transfer assignments",
+      "vehicle ownership",
+      "main and sub production orders"
+    ],
+    "reoptimised": [
+      "continuous event times",
+      "vehicle waiting",
+      "relative ordering of same-vehicle travel and production intervals"
+    ],
+    "constraint": "every travel interval and production interval on the same vehicle must be disjoint"
+  },
+  "primary_metric": "100 * (T_no_overlap_fixed_plan - T_overlap_allowed) / T_no_overlap_fixed_plan",
+  "claim_boundary": "paired fixed-plan scheduling counterfactual; not global no-overlap reoptimisation",
+  "solver": {
+    "engine": "Gurobi",
+    "threads_per_model": 1,
+    "parallel_workers": 20,
+    "time_limit_seconds": 120,
+    "target_status": "OPTIMAL",
+    "target_mip_gap": 0.0,
+    "post_pilot_adjudication_if_target_not_reached": "report paired certified lower and incumbent upper bounds on the overlap benefit; do not present the incumbent estimate as exact"
+  },
+  "reporting_rule": "The exact mean benefit is bracketed by the mean benefit computed from per-record solver lower bounds and the mean computed from feasible incumbents. Positivity is claimed only if every paired lower-bound benefit is positive."
+}

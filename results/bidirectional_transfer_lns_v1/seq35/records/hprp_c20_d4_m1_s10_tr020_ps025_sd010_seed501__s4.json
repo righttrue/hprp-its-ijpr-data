@@ -1,0 +1,335 @@
+{
+  "version": "hprp-its-lns-bidirectional-d-1.0.0",
+  "profile": "hprp-its-selected-lns-bidirectional-transfer",
+  "solver": "LNS",
+  "base_solver_version": "hprp-its-lns-1.0.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "variant_file_sha256": "53f1dee434459549ba8ca184da5d9e4773965f444bb2430adb1989bf5851a9c3",
+  "base_solver_file_sha256": "aec12b52c5d633a32d9a0e3abce594796ea8aa844d662412f0a393bdac75a79a",
+  "instance_id": "hprp_c20_d4_m1_s10_tr020_ps025_sd010_seed501",
+  "instance_hash": "518109e8fc01e54534d1bac68a20c800c08dba059b0ce40b94332dad59c297b5",
+  "instance_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\sequential_c5_50_dceil5_subgtmain_v2\\hprp_c20_d4_m1_s10_tr020_ps025_sd010_seed501.json",
+  "customers": 20,
+  "transfers": 4,
+  "run_seed": 4,
+  "time_limit": 60.0,
+  "runtime_environment": {
+    "python_version": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "objective": 570.7363442404334,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 37655,
+  "elapsed": 60.00122380000539,
+  "deadline_overrun_seconds": 0.0012238000053912401,
+  "best_iteration": 17428,
+  "best_iteration_fraction": 0.46283362103306336,
+  "initial_temperature": 44.86782781571927,
+  "final_temperature": 0.04486782781571927,
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 37655,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 177649,
+        "evaluated": 0,
+        "seconds": 0.13794819498434663
+      },
+      "assignment_regret2_repair": {
+        "calls": 37655,
+        "changed": 34912,
+        "accepted": 7685,
+        "new_best": 7,
+        "generated": 177649,
+        "evaluated": 0,
+        "seconds": 14.325215512420982
+      },
+      "assignment_projection": {
+        "calls": 37655,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 7.18451598554384
+      },
+      "activate_d": {
+        "calls": 766,
+        "changed": 766,
+        "accepted": 313,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.01871499919798225
+      },
+      "relocate_d_ownership": {
+        "calls": 3767,
+        "changed": 1892,
+        "accepted": 314,
+        "new_best": 1,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.4206862013088539
+      },
+      "route_order_relocate": {
+        "calls": 8,
+        "changed": 4,
+        "accepted": 4,
+        "new_best": 0,
+        "generated": 729,
+        "evaluated": 729,
+        "seconds": 0.6389777000294998
+      },
+      "deactivate_d": {
+        "calls": 5630,
+        "changed": 5630,
+        "accepted": 313,
+        "new_best": 0,
+        "generated": 29355,
+        "evaluated": 0,
+        "seconds": 0.09536980092525482
+      }
+    },
+    "dag_evaluations": 38385,
+    "accepted": 7685,
+    "improving_accepted": 1698,
+    "rejected": 29970,
+    "acceptance_rate": 0.2040897623157615,
+    "assignment_values_changed": 100195,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3"
+    ],
+    "best_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3"
+    ],
+    "minimum_accepted_active_d_count": 2,
+    "maximum_accepted_active_d_count": 4,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 4,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 60.0,
+      "seed": 4,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 650.0001669662979,
+    "initial_ls_objective": 622.0001669662979,
+    "role_boundary_assertions": true
+  },
+  "solution_metrics": {
+    "active_d_count": 4,
+    "customers_per_d": {
+      "d0": 7,
+      "d2": 7,
+      "d1": 3,
+      "d3": 3
+    },
+    "customer_d_count_spread": 4,
+    "main_processing_load": {
+      "m0": 504.0
+    },
+    "sub_processing_load": {
+      "s0": 175.0,
+      "s1": 0.0,
+      "s2": 0.0,
+      "s3": 167.0,
+      "s4": 0.0,
+      "s5": 0.0,
+      "s6": 71.0,
+      "s7": 0.0,
+      "s8": 70.0,
+      "s9": 0.0
+    },
+    "main_load_spread": 0.0,
+    "sub_load_spread": 175.0,
+    "main_route_distance": {
+      "m0": 334.8620866316957
+    },
+    "sub_route_distance": {
+      "s0": 444.5011006805426,
+      "s1": 0.0,
+      "s2": 0.0,
+      "s3": 290.86636144751316,
+      "s4": 0.0,
+      "s5": 0.0,
+      "s6": 112.96404156573819,
+      "s7": 0.0,
+      "s8": 230.2239088374974,
+      "s9": 0.0
+    }
+  },
+  "best_solution": {
+    "objective": 570.7363442404334,
+    "main_routes": {
+      "m0": [
+        "d0",
+        "d2",
+        "d1",
+        "d3"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c18",
+        "c16",
+        "c13",
+        "c11",
+        "c8",
+        "c15",
+        "c5"
+      ],
+      "s1": [],
+      "s2": [],
+      "s3": [
+        "d2",
+        "c6",
+        "c9",
+        "c4",
+        "c10",
+        "c1",
+        "c0",
+        "c3"
+      ],
+      "s4": [],
+      "s5": [],
+      "s6": [
+        "d3",
+        "c17",
+        "c19",
+        "c2"
+      ],
+      "s7": [],
+      "s8": [
+        "d1",
+        "c12",
+        "c14",
+        "c7"
+      ],
+      "s9": []
+    },
+    "assigned_d": {
+      "c3": "d2",
+      "c7": "d1",
+      "c13": "d0",
+      "c5": "d0",
+      "c8": "d0",
+      "c9": "d2",
+      "c19": "d3",
+      "c2": "d3",
+      "c1": "d2",
+      "c4": "d2",
+      "c10": "d2",
+      "c6": "d2",
+      "c12": "d1",
+      "c0": "d2",
+      "c16": "d0",
+      "c17": "d3",
+      "c15": "d0",
+      "c14": "d1",
+      "c11": "d0",
+      "c18": "d0"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c18",
+        "c16",
+        "c13",
+        "c11",
+        "c8",
+        "c15",
+        "c5",
+        "c6",
+        "c9",
+        "c4",
+        "c10",
+        "c1",
+        "c0",
+        "c3",
+        "c12",
+        "c14",
+        "c7",
+        "c17",
+        "c19",
+        "c2"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c18",
+        "c16",
+        "c13",
+        "c11",
+        "c8",
+        "c15",
+        "c5"
+      ],
+      "s1": [],
+      "s2": [],
+      "s3": [
+        "c6",
+        "c9",
+        "c4",
+        "c10",
+        "c1",
+        "c0",
+        "c3"
+      ],
+      "s4": [],
+      "s5": [],
+      "s6": [
+        "c17",
+        "c19",
+        "c2"
+      ],
+      "s7": [],
+      "s8": [
+        "c12",
+        "c14",
+        "c7"
+      ],
+      "s9": []
+    }
+  },
+  "error": "",
+  "experiment_id": "bidirectional_transfer_lns_v1",
+  "suite": "seq35",
+  "protocol_sha256": "f46bc81abb87a8fcd84702dc173b2f73ab1c33fac17f4f3a32482eb1eb8ac254",
+  "baseline_record": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\lns_r1_1_0_seq35_5seed_60s_6fd0f7f19136\\records\\hprp_c20_d4_m1_s10_tr020_ps025_sd010_seed501__s04.json",
+  "baseline_record_sha256": "67e3c357fed2a6026819680a323718a34a212fbb11d61c827525a551ae0ca272",
+  "baseline_objective": 576.0936410584562,
+  "paired_improvement_pct": 0.9299350723920341,
+  "parallel_workers": 20,
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1"
+}

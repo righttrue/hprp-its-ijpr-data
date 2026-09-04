@@ -1,0 +1,453 @@
+{
+  "experiment_id": "bit_lns_paper_fixed_work_v1",
+  "protocol_hash": "b3cb6e0cf8dc48cebaa7ef33fe3728e714e8db5ceea85df2cdae7cb0bd93495d",
+  "method": "bit_lns",
+  "algorithm": "BiT-LNS",
+  "solver_version": "hprp-its-bit-lns-1.0.0",
+  "solver_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+  "instance_id": "hprp_c30_d6_m1_s15_tr020_ps025_sd010_seed501",
+  "instance_hash": "c5dd1d62d3c0e5c86fb6f5ad0d9bc024f897b59b4eca435a6a38e1b2f82dd363",
+  "instance_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\sequential_c5_50_dceil5_subgtmain_v2\\hprp_c30_d6_m1_s15_tr020_ps025_sd010_seed501.json",
+  "customers": 30,
+  "run_seed": 3,
+  "work_limit_iterations": 20000,
+  "objective": 830.7262655329159,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 20000,
+  "elapsed": 65.1836473000003,
+  "worker_wall_seconds": 65.18503599998076,
+  "dag_evaluations": 22126,
+  "best_iteration": 14018,
+  "history": [
+    [
+      0,
+      858.5466543356506,
+      858.5466543356506
+    ],
+    [
+      1898,
+      843.5482710406742,
+      843.5482710406742
+    ],
+    [
+      1946,
+      840.3571412218649,
+      840.3571412218649
+    ],
+    [
+      3689,
+      837.6971984643221,
+      837.6971984643221
+    ],
+    [
+      6367,
+      836.5070424349443,
+      836.5070424349443
+    ],
+    [
+      7553,
+      835.9093142541442,
+      835.9093142541442
+    ],
+    [
+      7561,
+      835.1984262311222,
+      835.1984262311222
+    ],
+    [
+      7638,
+      834.389604873272,
+      834.389604873272
+    ],
+    [
+      7856,
+      831.134376957662,
+      831.134376957662
+    ],
+    [
+      14018,
+      830.7262655329159,
+      830.7262655329159
+    ]
+  ],
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 20000,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 143759,
+        "evaluated": 0,
+        "seconds": 0.09899619780480862
+      },
+      "assignment_regret2_repair": {
+        "calls": 20000,
+        "changed": 19851,
+        "accepted": 3861,
+        "new_best": 9,
+        "generated": 143759,
+        "evaluated": 0,
+        "seconds": 23.98606580880005
+      },
+      "assignment_projection": {
+        "calls": 20000,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 7.103156303521246
+      },
+      "activate_d": {
+        "calls": 1317,
+        "changed": 1317,
+        "accepted": 289,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.039134900318458676
+      },
+      "relocate_d_ownership": {
+        "calls": 2011,
+        "changed": 991,
+        "accepted": 165,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.3928178985370323
+      },
+      "route_order_relocate": {
+        "calls": 10,
+        "changed": 2,
+        "accepted": 2,
+        "new_best": 0,
+        "generated": 2125,
+        "evaluated": 2125,
+        "seconds": 2.932636399869807
+      },
+      "deactivate_d": {
+        "calls": 3044,
+        "changed": 3044,
+        "accepted": 288,
+        "new_best": 0,
+        "generated": 16928,
+        "evaluated": 0,
+        "seconds": 0.06417180004063994
+      }
+    },
+    "dag_evaluations": 22126,
+    "accepted": 3861,
+    "improving_accepted": 1318,
+    "rejected": 16139,
+    "acceptance_rate": 0.19305,
+    "assignment_values_changed": 93411,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4"
+    ],
+    "best_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5"
+    ],
+    "minimum_accepted_active_d_count": 2,
+    "maximum_accepted_active_d_count": 6,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 3,
+    "config": {
+      "iterations": 20000,
+      "time_limit": null,
+      "seed": 3,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 858.5661744959672,
+    "initial_ls_objective": 858.5466543356506,
+    "role_boundary_assertions": true
+  },
+  "solution_metrics": {
+    "active_d_count": 6,
+    "customers_per_d": {
+      "d4": 5,
+      "d1": 12,
+      "d5": 5,
+      "d3": 4,
+      "d2": 2,
+      "d0": 2
+    },
+    "customer_d_count_spread": 10,
+    "main_processing_load": {
+      "m0": 752.0
+    },
+    "sub_processing_load": {
+      "s0": 127.0,
+      "s1": 0.0,
+      "s2": 108.0,
+      "s3": 0.0,
+      "s4": 0.0,
+      "s5": 0.0,
+      "s6": 0.0,
+      "s7": 299.0,
+      "s8": 56.0,
+      "s9": 0.0,
+      "s10": 0.0,
+      "s11": 129.0,
+      "s12": 0.0,
+      "s13": 47.0,
+      "s14": 0.0
+    },
+    "main_load_spread": 0.0,
+    "sub_load_spread": 299.0,
+    "main_route_distance": {
+      "m0": 468.00332954636343
+    },
+    "sub_route_distance": {
+      "s0": 335.3058107550628,
+      "s1": 0.0,
+      "s2": 303.40646095001523,
+      "s3": 0.0,
+      "s4": 0.0,
+      "s5": 0.0,
+      "s6": 0.0,
+      "s7": 413.87098100858947,
+      "s8": 140.45785736577832,
+      "s9": 0.0,
+      "s10": 0.0,
+      "s11": 293.73739945803214,
+      "s12": 0.0,
+      "s13": 219.40579288904502,
+      "s14": 0.0
+    }
+  },
+  "best_solution": {
+    "objective": 830.7262655329159,
+    "main_routes": {
+      "m0": [
+        "d4",
+        "d1",
+        "d5",
+        "d3",
+        "d2",
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d4",
+        "c7",
+        "c10",
+        "c27",
+        "c5",
+        "c18"
+      ],
+      "s1": [],
+      "s2": [
+        "d3",
+        "c9",
+        "c11",
+        "c1",
+        "c21"
+      ],
+      "s3": [],
+      "s4": [],
+      "s5": [],
+      "s6": [],
+      "s7": [
+        "d1",
+        "c23",
+        "c8",
+        "c4",
+        "c12",
+        "c0",
+        "c29",
+        "c17",
+        "c25",
+        "c24",
+        "c13",
+        "c16",
+        "c28"
+      ],
+      "s8": [
+        "d0",
+        "c2",
+        "c6"
+      ],
+      "s9": [],
+      "s10": [],
+      "s11": [
+        "d5",
+        "c15",
+        "c14",
+        "c22",
+        "c20",
+        "c19"
+      ],
+      "s12": [],
+      "s13": [
+        "d2",
+        "c3",
+        "c26"
+      ],
+      "s14": []
+    },
+    "assigned_d": {
+      "c0": "d1",
+      "c13": "d1",
+      "c16": "d1",
+      "c20": "d5",
+      "c12": "d1",
+      "c26": "d2",
+      "c21": "d3",
+      "c1": "d3",
+      "c14": "d5",
+      "c7": "d4",
+      "c8": "d1",
+      "c2": "d0",
+      "c11": "d3",
+      "c4": "d1",
+      "c6": "d0",
+      "c5": "d4",
+      "c10": "d4",
+      "c28": "d1",
+      "c24": "d1",
+      "c3": "d2",
+      "c23": "d1",
+      "c25": "d1",
+      "c18": "d4",
+      "c17": "d1",
+      "c15": "d5",
+      "c27": "d4",
+      "c29": "d1",
+      "c19": "d5",
+      "c9": "d3",
+      "c22": "d5"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c7",
+        "c10",
+        "c27",
+        "c5",
+        "c18",
+        "c23",
+        "c8",
+        "c4",
+        "c12",
+        "c0",
+        "c29",
+        "c17",
+        "c25",
+        "c24",
+        "c13",
+        "c16",
+        "c28",
+        "c15",
+        "c14",
+        "c22",
+        "c20",
+        "c19",
+        "c9",
+        "c11",
+        "c1",
+        "c21",
+        "c3",
+        "c26",
+        "c2",
+        "c6"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c7",
+        "c10",
+        "c27",
+        "c5",
+        "c18"
+      ],
+      "s1": [],
+      "s2": [
+        "c9",
+        "c11",
+        "c1",
+        "c21"
+      ],
+      "s3": [],
+      "s4": [],
+      "s5": [],
+      "s6": [],
+      "s7": [
+        "c23",
+        "c8",
+        "c4",
+        "c12",
+        "c0",
+        "c29",
+        "c17",
+        "c25",
+        "c24",
+        "c13",
+        "c16",
+        "c28"
+      ],
+      "s8": [
+        "c2",
+        "c6"
+      ],
+      "s9": [],
+      "s10": [],
+      "s11": [
+        "c15",
+        "c14",
+        "c22",
+        "c20",
+        "c19"
+      ],
+      "s12": [],
+      "s13": [
+        "c3",
+        "c26"
+      ],
+      "s14": []
+    }
+  },
+  "runtime_environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pid": 35108
+  },
+  "completed_at_utc": "2026-08-31T05:50:55.240868+00:00",
+  "error": "",
+  "suite": "seq35",
+  "pair_order": 2,
+  "pair_order_label": "baseline_first"
+}

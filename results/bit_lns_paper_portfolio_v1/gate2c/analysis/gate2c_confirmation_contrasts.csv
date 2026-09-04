@@ -1,0 +1,8 @@
+contrast_id,screen_term,definition,expected_direction,paired_cell_differences,data_seed_clusters,geometric_percent_change,cluster_bootstrap_ci95_low,cluster_bootstrap_ci95_high,directionally_replicated
+main_constraint,actual_main_vehicle_ratio,main_constrained minus balanced,positive,60,5,22.014575749201747,21.32936283820628,22.864146140273913,True
+sub_constraint,actual_sub_vehicle_ratio,sub_constrained minus balanced,positive,60,5,28.831230929416414,28.1151028447045,29.551361972579944,True
+fleet_balance,actual_main_vehicle_ratio:actual_sub_vehicle_ratio,"balanced minus mean(main_constrained, sub_constrained)",negative,60,5,-20.240290275763467,-20.67895828663744,-19.858535694740674,True
+transfer_high,actual_transfer_ratio,transfer 0.50 minus transfer 0.10,negative,90,5,-26.970961864172832,-28.030729464444608,-25.824126364126283,True
+production_high,log_production_scale,production scale 1.00 minus 0.10,positive,90,5,230.51295060800902,220.8026863666818,239.78445997357102,True
+customer_x_main_constraint,log_customers:actual_main_vehicle_ratio,main-constraint contrast at n=30 minus the same contrast at n=10,positive,20,5,-0.7535928042416613,-1.4804992600610731,-0.021323014345813865,False
+transfer_x_production,actual_transfer_ratio:log_production_scale,transfer high-low contrast at scale 1.00 minus the same contrast at scale 0.10,negative,45,5,-10.005121728185635,-11.338112970496086,-8.412513041685834,True

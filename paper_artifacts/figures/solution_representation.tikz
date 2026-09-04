@@ -1,0 +1,68 @@
+\definecolor{figblue}{HTML}{4C78A8}
+\definecolor{figamber}{HTML}{C58C3A}
+\begin{tikzpicture}[
+    font=\small,
+    mainroute/.style={draw=figblue,-{Latex[length=1.7mm]},line width=0.85pt},
+    subroute/.style={draw=figamber,dashed,-{Latex[length=1.7mm]},line width=0.85pt},
+    depot/.style={draw=black!65,rectangle,minimum width=8mm,minimum height=6mm,
+                  fill=white,inner sep=1pt},
+    transfer/.style={draw=black!70,diamond,aspect=1.45,minimum width=8mm,
+                     minimum height=6mm,fill=white,inner sep=1pt},
+    customer/.style={draw=black!70,circle,minimum size=6mm,fill=white,inner sep=1pt},
+    inactive/.style={draw=black!45,dashed,diamond,aspect=1.45,minimum width=8mm,
+                     minimum height=6mm,fill=white,text=black!55,inner sep=1pt}
+]
+
+% Spatial locations
+\coordinate (o)  at (0.75,0.00);
+\coordinate (d1) at (3.15,0.80);
+\coordinate (c1) at (5.05,1.33);
+\coordinate (d3) at (7.10,0.90);
+\coordinate (c3) at (9.20,1.43);
+\coordinate (d2) at (3.15,-0.73);
+\coordinate (c2) at (5.15,-1.07);
+\coordinate (c4) at (9.10,-0.73);
+\coordinate (d4) at (11.15,-1.45);
+\coordinate (op) at (13.15,0.10);
+
+% Main-vehicle routes: R^M_{m_1} and R^M_{m_2}
+\draw[mainroute] (o) to[bend left=7]
+    node[pos=0.50,above,font=\scriptsize,text=figblue] {$m_1$} (d1);
+\draw[mainroute] (d1) -- (d3);
+\draw[mainroute] (d3) to[bend right=8] (op);
+\draw[mainroute] (o) to[bend right=7]
+    node[pos=0.50,below,font=\scriptsize,text=figblue] {$m_2$} (d2);
+\draw[mainroute] (d2) to[bend right=8] (op);
+
+% Sub-vehicle routes: R^S_{s_1} and R^S_{s_2}
+\draw[subroute] (o) to[bend right=7]
+    node[pos=0.50,below,font=\scriptsize,text=figamber] {$s_1$} (d1);
+\draw[subroute] (d1) -- (c1);
+\draw[subroute] (c1) -- (d3);
+\draw[subroute] (d3) -- (c3);
+\draw[subroute] (c3) -- (op);
+\draw[subroute] (o) to[bend left=7]
+    node[pos=0.50,above,font=\scriptsize,text=figamber] {$s_2$} (d2);
+\draw[subroute] (d2) -- (c2);
+\draw[subroute] (c2) -- (c4);
+\draw[subroute] (c4) -- (op);
+
+% Locations are drawn after the routes so that labels remain legible.
+\node[depot] at (o) {$o$};
+\node[transfer] at (d1) {$d_1$};
+\node[transfer] at (d2) {$d_2$};
+\node[transfer] at (d3) {$d_3$};
+\node[inactive] at (d4) {$d_4$};
+\node[customer] at (c1) {$c_1$};
+\node[customer] at (c2) {$c_2$};
+\node[customer] at (c3) {$c_3$};
+\node[customer] at (c4) {$c_4$};
+\node[depot] at (op) {$o'$};
+\node[anchor=west,font=\scriptsize,text=black!55] at (11.55,-1.45)
+    {inactive};
+
+\draw[mainroute] (0.35,-1.85) -- (1.20,-1.85);
+\node[anchor=west,font=\scriptsize] at (1.35,-1.85) {main vehicle};
+\draw[subroute] (3.70,-1.85) -- (4.55,-1.85);
+\node[anchor=west,font=\scriptsize] at (4.70,-1.85) {sub vehicle};
+\end{tikzpicture}

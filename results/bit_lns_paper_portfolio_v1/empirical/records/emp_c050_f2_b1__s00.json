@@ -1,0 +1,3578 @@
+{
+  "experiment_id": "bit_lns_paper_portfolio_v1",
+  "protocol_hash": "a9b3d7bf3aec35cc8778a082436df7f1b133bf38e3e8d3e801531e824a6fd48e",
+  "stage": "empirical",
+  "algorithm": "BiT-LNS",
+  "solver_version": "hprp-its-bit-lns-1.0.0",
+  "solver_sha256": "cb74f77b7759f77348b1c66e0896a36a8898b294e3454a8d587f43ff069155c0",
+  "base_solver_sha256": "aec12b52c5d633a32d9a0e3abce594796ea8aa844d662412f0a393bdac75a79a",
+  "source_record": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\empirical_case_overlap_allowed\\records\\emp_c050_f2_b1__s00.json",
+  "source_record_sha256": "b3cd74325d9047bbc5a7638bd438987edd85a29529eebab8ed8ff05a9de9c554",
+  "source_protocol_id": "hprp-its-gate1-calibration-v1",
+  "source_protocol_hash": "d10783e910acb3af61e1f1049b4e69b18098650b46a20e2f113f4bde6132349e",
+  "instance_id": "emp_c050_f2_b1",
+  "instance_hash": "148058281fa2a522152ea217160e3d1ae09b1264b9654b912ee3a59b4299fb1e",
+  "instance_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\empirical_case\\instances\\emp_c050_f2_b1.json",
+  "customers": 50,
+  "transfers": 10,
+  "run_seed": 0,
+  "time_limit": 300.0,
+  "applied_search_config": {
+    "iterations": 1000000000,
+    "time_limit": 300.0,
+    "seed": 0,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true,
+    "deactivation_probability": 0.15
+  },
+  "objective": 456.76666666666665,
+  "valid": true,
+  "validation_reason": "",
+  "iterations": 46953,
+  "elapsed": 300.0027854000218,
+  "deadline_overrun_seconds": 0.0027854000218212605,
+  "best_iteration": 37826,
+  "history": [
+    [
+      0,
+      578.7833333333333,
+      578.7833333333333
+    ],
+    [
+      7,
+      566.4166666666666,
+      566.4166666666666
+    ],
+    [
+      181,
+      544.8333333333334,
+      544.8333333333334
+    ],
+    [
+      850,
+      542.2166666666667,
+      542.2166666666667
+    ],
+    [
+      853,
+      530.4666666666667,
+      530.4666666666667
+    ],
+    [
+      1409,
+      518.9666666666667,
+      518.9666666666667
+    ],
+    [
+      2903,
+      510.70000000000005,
+      510.70000000000005
+    ],
+    [
+      5096,
+      509.0833333333333,
+      509.0833333333333
+    ],
+    [
+      5249,
+      471.81666666666666,
+      471.81666666666666
+    ],
+    [
+      37826,
+      456.76666666666665,
+      456.76666666666665
+    ]
+  ],
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 46953,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 541603,
+        "evaluated": 0,
+        "seconds": 0.235621283412911
+      },
+      "assignment_regret2_repair": {
+        "calls": 46953,
+        "changed": 46921,
+        "accepted": 2065,
+        "new_best": 9,
+        "generated": 541603,
+        "evaluated": 0,
+        "seconds": 180.45303642493673
+      },
+      "assignment_projection": {
+        "calls": 46953,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 21.186970513197593
+      },
+      "activate_d": {
+        "calls": 2011,
+        "changed": 2011,
+        "accepted": 144,
+        "new_best": 1,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.06212720030453056
+      },
+      "relocate_d_ownership": {
+        "calls": 4640,
+        "changed": 4640,
+        "accepted": 72,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 1.1487288963980973
+      },
+      "route_order_relocate": {
+        "calls": 10,
+        "changed": 8,
+        "accepted": 8,
+        "new_best": 0,
+        "generated": 1970,
+        "evaluated": 1970,
+        "seconds": 3.4323014998808503
+      },
+      "deactivate_d": {
+        "calls": 7215,
+        "changed": 7215,
+        "accepted": 143,
+        "new_best": 0,
+        "generated": 38651,
+        "evaluated": 0,
+        "seconds": 0.16831189987715334
+      }
+    },
+    "dag_evaluations": 48924,
+    "accepted": 2065,
+    "improving_accepted": 969,
+    "rejected": 44888,
+    "acceptance_rate": 0.043980150363129085,
+    "assignment_values_changed": 423486,
+    "initial_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8"
+    ],
+    "best_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8",
+      "d9"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6",
+      "d7",
+      "d8",
+      "d9"
+    ],
+    "minimum_accepted_active_d_count": 4,
+    "maximum_accepted_active_d_count": 10,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 0,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 300.0,
+      "seed": 0,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 642.65,
+    "initial_ls_objective": 578.7833333333333,
+    "role_boundary_assertions": true
+  },
+  "solution_metrics": {
+    "active_d_count": 10,
+    "customers_per_d": {
+      "d9": 6,
+      "d7": 9,
+      "d8": 9,
+      "d3": 7,
+      "d2": 5,
+      "d0": 5,
+      "d4": 0,
+      "d5": 6,
+      "d1": 2,
+      "d6": 1
+    },
+    "customer_d_count_spread": 9,
+    "main_processing_load": {
+      "m0": 381.4833333333333,
+      "m1": 393.19999999999993,
+      "m2": 409.3333333333333,
+      "m3": 395.1333333333333,
+      "m4": 397.93333333333334,
+      "m5": 403.48333333333335
+    },
+    "sub_processing_load": {
+      "s0": 352.5,
+      "s1": 388.5,
+      "s2": 249.5,
+      "s3": 393.5,
+      "s4": 180.5,
+      "s5": 248.0,
+      "s6": 389.0
+    },
+    "main_load_spread": 27.850000000000023,
+    "sub_load_spread": 213.0,
+    "main_route_distance": {
+      "m0": 28.15,
+      "m1": 23.0,
+      "m2": 12.3,
+      "m3": 25.750000000000004,
+      "m4": 26.7,
+      "m5": 29.700000000000003
+    },
+    "sub_route_distance": {
+      "s0": 61.24999999999999,
+      "s1": 65.80000000000001,
+      "s2": 53.25,
+      "s3": 35.25,
+      "s4": 50.0,
+      "s5": 48.0,
+      "s6": 64.3
+    }
+  },
+  "best_solution": {
+    "objective": 456.76666666666665,
+    "main_routes": {
+      "m0": [
+        "d9",
+        "d7"
+      ],
+      "m1": [
+        "d8"
+      ],
+      "m2": [
+        "d3",
+        "d2"
+      ],
+      "m3": [
+        "d0",
+        "d4"
+      ],
+      "m4": [
+        "d5"
+      ],
+      "m5": [
+        "d1",
+        "d6"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d7",
+        "c38",
+        "c20",
+        "c16",
+        "c39",
+        "c36",
+        "c44",
+        "c0",
+        "c37",
+        "c48"
+      ],
+      "s1": [
+        "d9",
+        "c3",
+        "c32",
+        "c1",
+        "c29",
+        "c9",
+        "d2",
+        "c19",
+        "c24",
+        "c35",
+        "c5",
+        "c21",
+        "c43"
+      ],
+      "s2": [
+        "d0",
+        "c27",
+        "c26",
+        "c34",
+        "c17",
+        "c8"
+      ],
+      "s3": [
+        "d3",
+        "c18",
+        "c42",
+        "c49",
+        "c46",
+        "c28",
+        "c15",
+        "c14"
+      ],
+      "s4": [
+        "d1",
+        "c2",
+        "d6",
+        "c30",
+        "c33"
+      ],
+      "s5": [
+        "d5",
+        "c6",
+        "c7",
+        "c25",
+        "c47",
+        "c41",
+        "c4"
+      ],
+      "s6": [
+        "d8",
+        "c23",
+        "c11",
+        "c45",
+        "c10",
+        "c31",
+        "c22",
+        "c12",
+        "c40",
+        "d4",
+        "c13"
+      ]
+    },
+    "assigned_d": {
+      "c14": "d3",
+      "c37": "d7",
+      "c22": "d8",
+      "c28": "d3",
+      "c40": "d8",
+      "c49": "d3",
+      "c6": "d5",
+      "c2": "d1",
+      "c44": "d7",
+      "c45": "d8",
+      "c30": "d1",
+      "c33": "d6",
+      "c31": "d8",
+      "c9": "d9",
+      "c1": "d9",
+      "c4": "d5",
+      "c20": "d7",
+      "c8": "d0",
+      "c10": "d8",
+      "c36": "d7",
+      "c25": "d5",
+      "c41": "d5",
+      "c32": "d9",
+      "c15": "d3",
+      "c34": "d0",
+      "c23": "d8",
+      "c48": "d7",
+      "c3": "d9",
+      "c11": "d8",
+      "c46": "d3",
+      "c35": "d2",
+      "c38": "d7",
+      "c24": "d2",
+      "c43": "d2",
+      "c17": "d0",
+      "c13": "d8",
+      "c47": "d5",
+      "c21": "d2",
+      "c12": "d8",
+      "c0": "d7",
+      "c7": "d5",
+      "c26": "d0",
+      "c19": "d9",
+      "c39": "d7",
+      "c29": "d9",
+      "c16": "d7",
+      "c5": "d2",
+      "c18": "d3",
+      "c42": "d3",
+      "c27": "d0"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c3",
+        "c32",
+        "c1",
+        "c29",
+        "c9",
+        "c19",
+        "c38",
+        "c20",
+        "c16",
+        "c39",
+        "c36",
+        "c44",
+        "c0",
+        "c37",
+        "c48"
+      ],
+      "m1": [
+        "c23",
+        "c11",
+        "c45",
+        "c10",
+        "c31",
+        "c22",
+        "c12",
+        "c40",
+        "c13"
+      ],
+      "m2": [
+        "c18",
+        "c42",
+        "c49",
+        "c46",
+        "c28",
+        "c15",
+        "c14",
+        "c24",
+        "c35",
+        "c5",
+        "c21",
+        "c43"
+      ],
+      "m3": [
+        "c27",
+        "c26",
+        "c34",
+        "c17",
+        "c8"
+      ],
+      "m4": [
+        "c6",
+        "c7",
+        "c25",
+        "c47",
+        "c41",
+        "c4"
+      ],
+      "m5": [
+        "c2",
+        "c30",
+        "c33"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c38",
+        "c20",
+        "c16",
+        "c39",
+        "c36",
+        "c44",
+        "c0",
+        "c37",
+        "c48"
+      ],
+      "s1": [
+        "c3",
+        "c32",
+        "c1",
+        "c29",
+        "c9",
+        "c19",
+        "c24",
+        "c35",
+        "c5",
+        "c21",
+        "c43"
+      ],
+      "s2": [
+        "c27",
+        "c26",
+        "c34",
+        "c17",
+        "c8"
+      ],
+      "s3": [
+        "c18",
+        "c42",
+        "c49",
+        "c46",
+        "c28",
+        "c15",
+        "c14"
+      ],
+      "s4": [
+        "c2",
+        "c30",
+        "c33"
+      ],
+      "s5": [
+        "c6",
+        "c7",
+        "c25",
+        "c47",
+        "c41",
+        "c4"
+      ],
+      "s6": [
+        "c23",
+        "c11",
+        "c45",
+        "c10",
+        "c31",
+        "c22",
+        "c12",
+        "c40",
+        "c13"
+      ]
+    }
+  },
+  "runtime_environment": {
+    "python": "3.11.11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "pid": 23752
+  },
+  "completed_at_utc": "2026-08-31T13:26:07.455490+00:00",
+  "error": "",
+  "pipeline_version": "empirical-overlap-allowed-1.1.0",
+  "empirical_protocol_sha256": "01757ce2258b650f1f6668f23b396735cf6fa59da9fad5a0b10618dd7be96a60",
+  "scenario_id": "emp_c050_f2_b1",
+  "customer_size": 50,
+  "configuration": "F2",
+  "block_index": 1,
+  "block_type": "deterministic_part_assignment_replicate",
+  "overlap_allowed": true,
+  "warm_start_used": false,
+  "resource_policy_id": "hprp-its-compute-resource-policy-v1",
+  "parallel_workers": 20,
+  "execution_mode": "within_stage_parallel",
+  "solver_compatibility": {
+    "mode": "audited_semantic_compatibility",
+    "audit_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\experiments\\gate1\\SOLVER_COMPATIBILITY.json",
+    "audit_file_sha256": "a9b4afc805e8b3b7059dbaf24f9990bb1d7b7d1dfe1b1b7c1e668082a1b1ddcf",
+    "scope": "input_loader_extension_with_optional_travel_time",
+    "input_mode": "explicit_travel_time"
+  },
+  "empirical_metrics": {
+    "makespan": 456.76666666666665,
+    "total_travel_time": 523.45,
+    "main_travel_time": 145.60000000000002,
+    "sub_travel_time": 377.85,
+    "main_utilisation": 0.8686297404461308,
+    "sub_utilisation": 0.6885353572210464,
+    "main_handover_waiting": 148.38333333333338,
+    "sub_handover_waiting": 6745.166666666667,
+    "overlap_minutes": 232.94999999999982,
+    "overlap_ratio": 0.10581421757892338,
+    "vehicle_completion_times": {
+      "m0": 397.03333333333336,
+      "m1": 404.7,
+      "m2": 413.03333333333336,
+      "m3": 410.73333333333335,
+      "m4": 411.28333333333336,
+      "m5": 409.8833333333333,
+      "s0": 454.18333333333334,
+      "s1": 454.83333333333337,
+      "s2": 442.3833333333333,
+      "s3": 423.4666666666667,
+      "s4": 453.68333333333334,
+      "s5": 456.76666666666665,
+      "s6": 447.08333333333337
+    },
+    "decoded_schedule_feasible": true
+  },
+  "decoded_schedule": {
+    "objective": 456.76666666666665,
+    "times": [
+      {
+        "event": [
+          "main_depart",
+          "m0",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_depart",
+          "m1",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_depart",
+          "m2",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_depart",
+          "m3",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_depart",
+          "m4",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_depart",
+          "m5",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "source"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "o"
+        ],
+        "time": 0.0
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m3",
+          "c27"
+        ],
+        "time": 3.8666666666666667
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m2",
+          "d3"
+        ],
+        "time": 5.3
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "d3"
+        ],
+        "time": 5.3
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c3"
+        ],
+        "time": 6.516666666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c3"
+        ],
+        "time": 7.8
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m0",
+          "d9"
+        ],
+        "time": 7.8
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "d9"
+        ],
+        "time": 7.8
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c3"
+        ],
+        "time": 7.8
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c23"
+        ],
+        "time": 8.866666666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c27"
+        ],
+        "time": 10.15
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m3",
+          "d0"
+        ],
+        "time": 10.15
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "d0"
+        ],
+        "time": 10.15
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s2",
+          "c27"
+        ],
+        "time": 10.15
+      },
+      {
+        "event": [
+          "handoff",
+          "c23"
+        ],
+        "time": 11.5
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m1",
+          "d8"
+        ],
+        "time": 11.5
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "d8"
+        ],
+        "time": 11.5
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c23"
+        ],
+        "time": 11.5
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m5",
+          "d1"
+        ],
+        "time": 12.25
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "d1"
+        ],
+        "time": 12.25
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m4",
+          "d5"
+        ],
+        "time": 13.35
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "d5"
+        ],
+        "time": 13.35
+      },
+      {
+        "event": [
+          "handoff",
+          "c32"
+        ],
+        "time": 13.383333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c32"
+        ],
+        "time": 13.383333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "d7"
+        ],
+        "time": 15.55
+      },
+      {
+        "event": [
+          "handoff",
+          "c26"
+        ],
+        "time": 18.566666666666666
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m3",
+          "c26"
+        ],
+        "time": 18.566666666666666
+      },
+      {
+        "event": [
+          "handoff",
+          "c18"
+        ],
+        "time": 22.466666666666665
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c18"
+        ],
+        "time": 22.466666666666665
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c18"
+        ],
+        "time": 22.466666666666665
+      },
+      {
+        "event": [
+          "handoff",
+          "c2"
+        ],
+        "time": 22.95
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m5",
+          "c2"
+        ],
+        "time": 22.95
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s4",
+          "c2"
+        ],
+        "time": 22.95
+      },
+      {
+        "event": [
+          "handoff",
+          "c1"
+        ],
+        "time": 24.083333333333332
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c1"
+        ],
+        "time": 24.083333333333332
+      },
+      {
+        "event": [
+          "handoff",
+          "c29"
+        ],
+        "time": 24.599999999999998
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c29"
+        ],
+        "time": 24.599999999999998
+      },
+      {
+        "event": [
+          "handoff",
+          "c42"
+        ],
+        "time": 26.25
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c42"
+        ],
+        "time": 26.25
+      },
+      {
+        "event": [
+          "handoff",
+          "c49"
+        ],
+        "time": 26.766666666666666
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c49"
+        ],
+        "time": 26.766666666666666
+      },
+      {
+        "event": [
+          "handoff",
+          "c34"
+        ],
+        "time": 34.88333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m3",
+          "c34"
+        ],
+        "time": 34.88333333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c46"
+        ],
+        "time": 34.9
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c46"
+        ],
+        "time": 34.9
+      },
+      {
+        "event": [
+          "handoff",
+          "c17"
+        ],
+        "time": 41.63333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m3",
+          "c17"
+        ],
+        "time": 41.63333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c3"
+        ],
+        "time": 41.8
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c32"
+        ],
+        "time": 41.8
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s2",
+          "c27"
+        ],
+        "time": 44.15
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s2",
+          "c26"
+        ],
+        "time": 44.15
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c23"
+        ],
+        "time": 45.5
+      },
+      {
+        "event": [
+          "handoff",
+          "c9"
+        ],
+        "time": 66.13333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c9"
+        ],
+        "time": 66.13333333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c30"
+        ],
+        "time": 66.25
+      },
+      {
+        "event": [
+          "main_depart",
+          "m5",
+          "d1"
+        ],
+        "time": 66.25
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m5",
+          "c30"
+        ],
+        "time": 66.25
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "d1"
+        ],
+        "time": 66.25
+      },
+      {
+        "event": [
+          "handoff",
+          "c19"
+        ],
+        "time": 72.66666666666666
+      },
+      {
+        "event": [
+          "main_depart",
+          "m0",
+          "d9"
+        ],
+        "time": 72.66666666666666
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c19"
+        ],
+        "time": 72.66666666666666
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "d9"
+        ],
+        "time": 72.66666666666666
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "c2"
+        ],
+        "time": 75.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c32"
+        ],
+        "time": 76.8
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c1"
+        ],
+        "time": 76.8
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m5",
+          "d6"
+        ],
+        "time": 77.3
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m0",
+          "d7"
+        ],
+        "time": 77.46666666666665
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c3"
+        ],
+        "time": 77.71666666666665
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c3"
+        ],
+        "time": 77.71666666666665
+      },
+      {
+        "event": [
+          "handoff",
+          "c11"
+        ],
+        "time": 79.61666666666667
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c11"
+        ],
+        "time": 79.61666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c11"
+        ],
+        "time": 79.61666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c32"
+        ],
+        "time": 81.41666666666666
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c32"
+        ],
+        "time": 81.41666666666666
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c1"
+        ],
+        "time": 82.96666666666665
+      },
+      {
+        "event": [
+          "handoff",
+          "c45"
+        ],
+        "time": 91.9
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c45"
+        ],
+        "time": 91.9
+      },
+      {
+        "event": [
+          "handoff",
+          "c28"
+        ],
+        "time": 94.1
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c28"
+        ],
+        "time": 94.1
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c18"
+        ],
+        "time": 94.46666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c42"
+        ],
+        "time": 94.46666666666667
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "c2"
+        ],
+        "time": 94.95
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s4",
+          "c2"
+        ],
+        "time": 94.95
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s4",
+          "c30"
+        ],
+        "time": 94.95
+      },
+      {
+        "event": [
+          "handoff",
+          "c10"
+        ],
+        "time": 95.03333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c10"
+        ],
+        "time": 95.03333333333335
+      },
+      {
+        "event": [
+          "handoff",
+          "c38"
+        ],
+        "time": 95.43333333333332
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c38"
+        ],
+        "time": 95.43333333333332
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c38"
+        ],
+        "time": 95.43333333333332
+      },
+      {
+        "event": [
+          "handoff",
+          "c15"
+        ],
+        "time": 97.63333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c15"
+        ],
+        "time": 97.63333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "d6"
+        ],
+        "time": 99.5
+      },
+      {
+        "event": [
+          "handoff",
+          "c14"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "main_depart",
+          "m2",
+          "d3"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c14"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c18"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c18"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "d3"
+        ],
+        "time": 105.28333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c42"
+        ],
+        "time": 105.68333333333334
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m2",
+          "d2"
+        ],
+        "time": 108.58333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c1"
+        ],
+        "time": 113.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c1"
+        ],
+        "time": 113.3
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c29"
+        ],
+        "time": 113.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c11"
+        ],
+        "time": 113.61666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c45"
+        ],
+        "time": 113.61666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s2",
+          "c26"
+        ],
+        "time": 116.15
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s2",
+          "c34"
+        ],
+        "time": 116.15
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c29"
+        ],
+        "time": 116.7
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c24"
+        ],
+        "time": 139.35
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c35"
+        ],
+        "time": 145.61666666666667
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c29"
+        ],
+        "time": 149.8
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c29"
+        ],
+        "time": 149.8
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c9"
+        ],
+        "time": 149.8
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c45"
+        ],
+        "time": 150.11666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c10"
+        ],
+        "time": 150.11666666666667
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c5"
+        ],
+        "time": 153.56666666666666
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c9"
+        ],
+        "time": 154.25
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c21"
+        ],
+        "time": 158.28333333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c20"
+        ],
+        "time": 160.1
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c20"
+        ],
+        "time": 160.1
+      },
+      {
+        "event": [
+          "handoff",
+          "c31"
+        ],
+        "time": 165.58333333333334
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c31"
+        ],
+        "time": 165.58333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c42"
+        ],
+        "time": 166.46666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c42"
+        ],
+        "time": 166.46666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c49"
+        ],
+        "time": 166.46666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s4",
+          "c30"
+        ],
+        "time": 166.95
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c38"
+        ],
+        "time": 167.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c20"
+        ],
+        "time": 167.43333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c49"
+        ],
+        "time": 169.31666666666666
+      },
+      {
+        "event": [
+          "handoff",
+          "c21"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "handoff",
+          "c24"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "handoff",
+          "c35"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "handoff",
+          "c5"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "d2"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c9"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c9"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c19"
+        ],
+        "time": 186.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s2",
+          "c34"
+        ],
+        "time": 188.15
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s2",
+          "c17"
+        ],
+        "time": 188.15
+      },
+      {
+        "event": [
+          "handoff",
+          "c16"
+        ],
+        "time": 188.66666666666666
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c16"
+        ],
+        "time": 188.66666666666666
+      },
+      {
+        "event": [
+          "handoff",
+          "c6"
+        ],
+        "time": 194.03333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c6"
+        ],
+        "time": 194.03333333333333
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c6"
+        ],
+        "time": 194.03333333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c39"
+        ],
+        "time": 195.73333333333332
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c39"
+        ],
+        "time": 195.73333333333332
+      },
+      {
+        "event": [
+          "handoff",
+          "c7"
+        ],
+        "time": 197.53333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c7"
+        ],
+        "time": 197.53333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c20"
+        ],
+        "time": 202.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c16"
+        ],
+        "time": 202.43333333333334
+      },
+      {
+        "event": [
+          "handoff",
+          "c22"
+        ],
+        "time": 202.88333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c22"
+        ],
+        "time": 202.88333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c49"
+        ],
+        "time": 202.96666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c49"
+        ],
+        "time": 202.96666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c46"
+        ],
+        "time": 202.96666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c46"
+        ],
+        "time": 207.96666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c19"
+        ],
+        "time": 220.3
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c24"
+        ],
+        "time": 220.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c10"
+        ],
+        "time": 222.11666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c31"
+        ],
+        "time": 222.11666666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c25"
+        ],
+        "time": 222.71666666666667
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c25"
+        ],
+        "time": 222.71666666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c36"
+        ],
+        "time": 222.88333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c36"
+        ],
+        "time": 222.88333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s2",
+          "c17"
+        ],
+        "time": 224.65
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c16"
+        ],
+        "time": 237.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c39"
+        ],
+        "time": 237.43333333333334
+      },
+      {
+        "event": [
+          "handoff",
+          "c47"
+        ],
+        "time": 245.6
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c47"
+        ],
+        "time": 245.6
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c24"
+        ],
+        "time": 255.3
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c35"
+        ],
+        "time": 255.3
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c31"
+        ],
+        "time": 256.1166666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c22"
+        ],
+        "time": 256.1166666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c44"
+        ],
+        "time": 258.48333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c44"
+        ],
+        "time": 258.48333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c6"
+        ],
+        "time": 266.0333333333333
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c7"
+        ],
+        "time": 266.0333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c39"
+        ],
+        "time": 271.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c36"
+        ],
+        "time": 271.43333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c46"
+        ],
+        "time": 274.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c46"
+        ],
+        "time": 274.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c28"
+        ],
+        "time": 274.9666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c28"
+        ],
+        "time": 278.6666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c35"
+        ],
+        "time": 289.3
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c5"
+        ],
+        "time": 289.3
+      },
+      {
+        "event": [
+          "handoff",
+          "c0"
+        ],
+        "time": 299.5
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c0"
+        ],
+        "time": 299.5
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c7"
+        ],
+        "time": 300.0333333333333
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c25"
+        ],
+        "time": 300.0333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c36"
+        ],
+        "time": 306.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c44"
+        ],
+        "time": 306.43333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c28"
+        ],
+        "time": 309.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c28"
+        ],
+        "time": 309.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c15"
+        ],
+        "time": 309.9666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c15"
+        ],
+        "time": 318.2166666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c37"
+        ],
+        "time": 322.8666666666667
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c37"
+        ],
+        "time": 322.8666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c5"
+        ],
+        "time": 325.8
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c21"
+        ],
+        "time": 325.8
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c22"
+        ],
+        "time": 328.1166666666667
+      },
+      {
+        "event": [
+          "handoff",
+          "c12"
+        ],
+        "time": 331.98333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c12"
+        ],
+        "time": 331.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c12"
+        ],
+        "time": 331.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c25"
+        ],
+        "time": 336.5333333333333
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c47"
+        ],
+        "time": 336.5333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c44"
+        ],
+        "time": 341.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c0"
+        ],
+        "time": 341.43333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c15"
+        ],
+        "time": 343.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c15"
+        ],
+        "time": 343.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s3",
+          "c14"
+        ],
+        "time": 343.9666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "c14"
+        ],
+        "time": 346.2166666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c21"
+        ],
+        "time": 362.3
+      },
+      {
+        "event": [
+          "handoff",
+          "c40"
+        ],
+        "time": 364.48333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c40"
+        ],
+        "time": 364.48333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c12"
+        ],
+        "time": 366.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c40"
+        ],
+        "time": 366.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c47"
+        ],
+        "time": 370.5333333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c41"
+        ],
+        "time": 376.06666666666666
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c41"
+        ],
+        "time": 376.06666666666666
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c41"
+        ],
+        "time": 376.06666666666666
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c0"
+        ],
+        "time": 376.43333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c37"
+        ],
+        "time": 376.43333333333334
+      },
+      {
+        "event": [
+          "handoff",
+          "c48"
+        ],
+        "time": 381.48333333333335
+      },
+      {
+        "event": [
+          "main_depart",
+          "m0",
+          "d7"
+        ],
+        "time": 381.48333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m0",
+          "c48"
+        ],
+        "time": 381.48333333333335
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "d7"
+        ],
+        "time": 381.48333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c38"
+        ],
+        "time": 388.08333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c38"
+        ],
+        "time": 388.08333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c20"
+        ],
+        "time": 393.08333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c20"
+        ],
+        "time": 393.08333333333337
+      },
+      {
+        "event": [
+          "handoff",
+          "c13"
+        ],
+        "time": 393.2
+      },
+      {
+        "event": [
+          "main_depart",
+          "m1",
+          "d8"
+        ],
+        "time": 393.2
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m1",
+          "c13"
+        ],
+        "time": 393.2
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "d8"
+        ],
+        "time": 393.2
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c23"
+        ],
+        "time": 395.09999999999997
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c23"
+        ],
+        "time": 395.09999999999997
+      },
+      {
+        "event": [
+          "handoff",
+          "c8"
+        ],
+        "time": 395.1333333333333
+      },
+      {
+        "event": [
+          "main_depart",
+          "m3",
+          "d0"
+        ],
+        "time": 395.1333333333333
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m3",
+          "c8"
+        ],
+        "time": 395.1333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "d0"
+        ],
+        "time": 395.1333333333333
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s2",
+          "c8"
+        ],
+        "time": 395.1333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "c27"
+        ],
+        "time": 396.5333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "c27"
+        ],
+        "time": 396.5333333333333
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m0",
+          "op"
+        ],
+        "time": 397.03333333333336
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c16"
+        ],
+        "time": 397.53333333333336
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c16"
+        ],
+        "time": 397.53333333333336
+      },
+      {
+        "event": [
+          "handoff",
+          "c4"
+        ],
+        "time": 397.93333333333334
+      },
+      {
+        "event": [
+          "main_depart",
+          "m4",
+          "d5"
+        ],
+        "time": 397.93333333333334
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m4",
+          "c4"
+        ],
+        "time": 397.93333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "d5"
+        ],
+        "time": 397.93333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c11"
+        ],
+        "time": 398.29999999999995
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c11"
+        ],
+        "time": 398.29999999999995
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c39"
+        ],
+        "time": 400.68333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c39"
+        ],
+        "time": 400.68333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c6"
+        ],
+        "time": 401.53333333333336
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c6"
+        ],
+        "time": 401.53333333333336
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c40"
+        ],
+        "time": 401.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s6",
+          "c13"
+        ],
+        "time": 401.98333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c45"
+        ],
+        "time": 402.4
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c45"
+        ],
+        "time": 402.4
+      },
+      {
+        "event": [
+          "handoff",
+          "c33"
+        ],
+        "time": 403.48333333333335
+      },
+      {
+        "event": [
+          "main_depart",
+          "m5",
+          "d6"
+        ],
+        "time": 403.48333333333335
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m5",
+          "c33"
+        ],
+        "time": 403.48333333333335
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "d6"
+        ],
+        "time": 403.48333333333335
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s4",
+          "c33"
+        ],
+        "time": 403.48333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c36"
+        ],
+        "time": 403.93333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c36"
+        ],
+        "time": 403.93333333333334
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m1",
+          "op"
+        ],
+        "time": 404.7
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "c26"
+        ],
+        "time": 405.2833333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "c26"
+        ],
+        "time": 405.2833333333333
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m3",
+          "d4"
+        ],
+        "time": 405.43333333333334
+      },
+      {
+        "event": [
+          "main_depart",
+          "m3",
+          "d4"
+        ],
+        "time": 405.43333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c7"
+        ],
+        "time": 405.83333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c7"
+        ],
+        "time": 405.83333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c10"
+        ],
+        "time": 408.09999999999997
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c10"
+        ],
+        "time": 408.09999999999997
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "c34"
+        ],
+        "time": 408.6833333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "c34"
+        ],
+        "time": 408.6833333333333
+      },
+      {
+        "event": [
+          "handoff",
+          "c43"
+        ],
+        "time": 409.33333333333337
+      },
+      {
+        "event": [
+          "main_depart",
+          "m2",
+          "d2"
+        ],
+        "time": 409.33333333333337
+      },
+      {
+        "event": [
+          "main_prod_done",
+          "m2",
+          "c43"
+        ],
+        "time": 409.33333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "d2"
+        ],
+        "time": 409.33333333333337
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s1",
+          "c43"
+        ],
+        "time": 409.33333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "c30"
+        ],
+        "time": 409.73333333333335
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "c30"
+        ],
+        "time": 409.73333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c44"
+        ],
+        "time": 409.8333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c44"
+        ],
+        "time": 409.8333333333333
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m5",
+          "op"
+        ],
+        "time": 409.8833333333333
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m3",
+          "op"
+        ],
+        "time": 410.73333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c19"
+        ],
+        "time": 410.83333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c19"
+        ],
+        "time": 410.83333333333337
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m4",
+          "op"
+        ],
+        "time": 411.28333333333336
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c31"
+        ],
+        "time": 411.29999999999995
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c31"
+        ],
+        "time": 411.29999999999995
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c0"
+        ],
+        "time": 412.2333333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c0"
+        ],
+        "time": 412.2333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c41"
+        ],
+        "time": 412.56666666666666
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s5",
+          "c4"
+        ],
+        "time": 412.56666666666666
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c37"
+        ],
+        "time": 412.93333333333334
+      },
+      {
+        "event": [
+          "sub_prod_start",
+          "s0",
+          "c48"
+        ],
+        "time": 412.93333333333334
+      },
+      {
+        "event": [
+          "main_arrive",
+          "m2",
+          "op"
+        ],
+        "time": 413.03333333333336
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c22"
+        ],
+        "time": 413.19999999999993
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c22"
+        ],
+        "time": 413.19999999999993
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "c33"
+        ],
+        "time": 413.93333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c25"
+        ],
+        "time": 415.3833333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c25"
+        ],
+        "time": 415.3833333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "c17"
+        ],
+        "time": 415.7833333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "c17"
+        ],
+        "time": 415.7833333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s3",
+          "c14"
+        ],
+        "time": 415.9666666666667
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s3",
+          "c14"
+        ],
+        "time": 415.9666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c47"
+        ],
+        "time": 417.1833333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c47"
+        ],
+        "time": 417.1833333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c37"
+        ],
+        "time": 417.63333333333327
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c37"
+        ],
+        "time": 417.63333333333327
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c24"
+        ],
+        "time": 417.83333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c24"
+        ],
+        "time": 417.83333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c12"
+        ],
+        "time": 417.8499999999999
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c12"
+        ],
+        "time": 417.8499999999999
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c41"
+        ],
+        "time": 418.1833333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c41"
+        ],
+        "time": 418.1833333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "c48"
+        ],
+        "time": 420.9333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c35"
+        ],
+        "time": 421.1333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c35"
+        ],
+        "time": 421.1333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "c4"
+        ],
+        "time": 423.3833333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s3",
+          "op"
+        ],
+        "time": 423.4666666666667
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "c8"
+        ],
+        "time": 425.9833333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c40"
+        ],
+        "time": 426.6499999999999
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c40"
+        ],
+        "time": 426.6499999999999
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c5"
+        ],
+        "time": 426.83333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c5"
+        ],
+        "time": 426.83333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s2",
+          "c8"
+        ],
+        "time": 430.1333333333333
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s2",
+          "c8"
+        ],
+        "time": 430.1333333333333
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "d4"
+        ],
+        "time": 431.69999999999993
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "d4"
+        ],
+        "time": 431.69999999999993
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c21"
+        ],
+        "time": 433.98333333333335
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c21"
+        ],
+        "time": 433.98333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "c13"
+        ],
+        "time": 437.3999999999999
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "c43"
+        ],
+        "time": 437.68333333333334
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s6",
+          "c13"
+        ],
+        "time": 438.48333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s6",
+          "c13"
+        ],
+        "time": 438.48333333333335
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s4",
+          "c33"
+        ],
+        "time": 439.98333333333335
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s4",
+          "c33"
+        ],
+        "time": 439.98333333333335
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s2",
+          "op"
+        ],
+        "time": 442.3833333333333
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s1",
+          "c43"
+        ],
+        "time": 443.33333333333337
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s1",
+          "c43"
+        ],
+        "time": 443.33333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s6",
+          "op"
+        ],
+        "time": 447.08333333333337
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s5",
+          "c4"
+        ],
+        "time": 447.56666666666666
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s5",
+          "c4"
+        ],
+        "time": 447.56666666666666
+      },
+      {
+        "event": [
+          "sub_depart",
+          "s0",
+          "c48"
+        ],
+        "time": 447.93333333333334
+      },
+      {
+        "event": [
+          "sub_prod_done",
+          "s0",
+          "c48"
+        ],
+        "time": 447.93333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s4",
+          "op"
+        ],
+        "time": 453.68333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s0",
+          "op"
+        ],
+        "time": 454.18333333333334
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s1",
+          "op"
+        ],
+        "time": 454.83333333333337
+      },
+      {
+        "event": [
+          "sub_arrive",
+          "s5",
+          "op"
+        ],
+        "time": 456.76666666666665
+      }
+    ],
+    "critical_path": [
+      [
+        "source"
+      ],
+      [
+        "main_prod_done",
+        "m4",
+        "c6"
+      ],
+      [
+        "main_prod_done",
+        "m4",
+        "c7"
+      ],
+      [
+        "main_prod_done",
+        "m4",
+        "c25"
+      ],
+      [
+        "main_prod_done",
+        "m4",
+        "c47"
+      ],
+      [
+        "main_prod_done",
+        "m4",
+        "c41"
+      ],
+      [
+        "handoff",
+        "c41"
+      ],
+      [
+        "sub_prod_start",
+        "s5",
+        "c41"
+      ],
+      [
+        "sub_prod_done",
+        "s5",
+        "c41"
+      ],
+      [
+        "sub_prod_start",
+        "s5",
+        "c4"
+      ],
+      [
+        "sub_prod_done",
+        "s5",
+        "c4"
+      ],
+      [
+        "sub_depart",
+        "s5",
+        "c4"
+      ],
+      [
+        "sub_arrive",
+        "s5",
+        "op"
+      ]
+    ]
+  }
+}

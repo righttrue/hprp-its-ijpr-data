@@ -1,0 +1,263 @@
+{
+  "solver": "MILP-Gurobi-route-connected",
+  "release_version": "1.1.1",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "b812d80b04fbe999e08070f90012d09f8054557d99a762680b3f8fb1996c16ac",
+  "model_dependency_sha256": "422e51c881863f49173aabc8eb71d2064c88e9a72000010d456bf3fcedd8eeca",
+  "model_version": "hprp-its-milp-route-connected-1.1.1",
+  "correction_id": "uchoa-disconnected-cycle-hotfix-0.2.1",
+  "instance_id": "uchoa_x-n110-k13_c5_d3_m1_s2",
+  "instance_hash": "3adfcd517a65e45960cad2fab4c2c92ce790a64b4ab21fba0ab9a4c08e085e4d",
+  "instance_file_sha256": "90f4998b6c96d955981f52880a025d5b362a248c09d31623073332c886d38629",
+  "customers": 5,
+  "dcs": 3,
+  "main_vehicles": 1,
+  "sub_vehicles": 2,
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 189.3803979878656,
+  "best_bound": 189.38039796882757,
+  "mip_gap_pct": 1.0052796629876709e-08,
+  "runtime_seconds": 13.605000019073486,
+  "wall_elapsed_seconds": 13.623344300081953,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 1994807432,
+  "node_count": 15943.0,
+  "solution_count": 10,
+  "variables": 312,
+  "binary_variables": 216,
+  "constraints": 686,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "route_connectivity_enforced": true,
+  "connectivity_formulation": {
+    "route_order_variables": 19,
+    "route_order_constraints": 118
+  },
+  "warm_start_used": false,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\uchoa_xset_coordinate_derived_v1\\uchoa_x-n110-k13_c5_d3_m1_s2.json",
+  "error": "",
+  "canonical_objective_adjustment": 1.903802626657125e-08,
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d2"
+        ],
+        [
+          "d0",
+          "op"
+        ],
+        [
+          "d2",
+          "d0"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c1",
+          "op"
+        ],
+        [
+          "c4",
+          "c1"
+        ],
+        [
+          "d0",
+          "c4"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d2"
+        ],
+        [
+          "c0",
+          "c2"
+        ],
+        [
+          "c2",
+          "op"
+        ],
+        [
+          "c3",
+          "c0"
+        ],
+        [
+          "d2",
+          "c3"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d2",
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c4",
+        "c1"
+      ],
+      "s1": [
+        "d2",
+        "c3",
+        "c0",
+        "c2"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c1": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c2": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c3": {
+        "main": "m0",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c0",
+        "c3",
+        "c2",
+        "c4",
+        "c1"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c4",
+        "c1"
+      ],
+      "s1": [
+        "c0",
+        "c3",
+        "c2"
+      ]
+    }
+  },
+  "solution_validation": {
+    "valid": true,
+    "reason": "",
+    "objective": 189.3803979878656,
+    "event_times": {
+      "source": 0.0,
+      "main_depart|m0|o": 0.0,
+      "main_arrive|m0|d2": 14.191775787405888,
+      "main_depart|m0|d2": 79.0,
+      "main_arrive|m0|d0": 110.36477403074986,
+      "main_depart|m0|d0": 127.0,
+      "main_arrive|m0|op": 157.61806084650038,
+      "sub_depart|s0|o": 0.0,
+      "sub_arrive|s0|d0": 30.61806084650039,
+      "sub_depart|s0|d0": 127.0,
+      "sub_arrive|s0|c4": 136.68598213915345,
+      "sub_depart|s0|c4": 136.68598213915345,
+      "sub_arrive|s0|c1": 156.05794641746039,
+      "sub_depart|s0|c1": 156.05794641746039,
+      "sub_arrive|s0|op": 178.39626551268327,
+      "sub_depart|s1|o": 0.0,
+      "sub_arrive|s1|d2": 14.191775787405888,
+      "sub_depart|s1|d2": 79.0,
+      "sub_arrive|s1|c3": 85.56506664094128,
+      "sub_depart|s1|c3": 85.56506664094128,
+      "sub_arrive|s1|c0": 98.69519992282383,
+      "sub_depart|s1|c0": 98.69519992282383,
+      "sub_arrive|s1|c2": 145.10213582684577,
+      "sub_depart|s1|c2": 145.10213582684577,
+      "sub_arrive|s1|op": 189.3803979878656,
+      "main_prod_start|m0|c0": 0.0,
+      "main_prod_done|m0|c0": 26.0,
+      "main_prod_start|m0|c3": 26.0,
+      "main_prod_done|m0|c3": 55.0,
+      "main_prod_start|m0|c2": 55.0,
+      "main_prod_done|m0|c2": 79.0,
+      "main_prod_start|m0|c4": 79.0,
+      "main_prod_done|m0|c4": 104.0,
+      "main_prod_start|m0|c1": 104.0,
+      "main_prod_done|m0|c1": 127.0,
+      "sub_prod_start|s0|c4": 110.36477403074986,
+      "sub_prod_done|s0|c4": 135.36477403074986,
+      "sub_prod_start|s0|c1": 135.36477403074986,
+      "sub_prod_done|s0|c1": 154.36477403074986,
+      "sub_prod_start|s1|c0": 26.0,
+      "sub_prod_done|s1|c0": 54.0,
+      "sub_prod_start|s1|c3": 55.0,
+      "sub_prod_done|s1|c3": 82.0,
+      "sub_prod_start|s1|c2": 82.0,
+      "sub_prod_done|s1|c2": 104.0,
+      "handoff|c0": 26.0,
+      "handoff|c1": 127.0,
+      "handoff|c2": 79.0,
+      "handoff|c3": 55.0,
+      "handoff|c4": 110.36477403074986
+    },
+    "customer_completion_times": {
+      "c0": 98.69519992282383,
+      "c1": 156.05794641746039,
+      "c2": 145.10213582684577,
+      "c3": 85.56506664094128,
+      "c4": 136.68598213915345
+    },
+    "first_customer_completion": 85.56506664094128,
+    "median_customer_completion": 136.68598213915345,
+    "p90_customer_completion": 151.67562218121455,
+    "last_customer_completion": 156.05794641746039,
+    "main_handover_waiting": 0.0,
+    "sub_handover_waiting": 293.55332497553144,
+    "overlap_minutes": 52.36477403074986,
+    "overlap_ratio": 0.4327667275268583,
+    "total_travel_time": 282.76111079911135
+  },
+  "independently_validated": true,
+  "correction_provenance": "route_connected_rerun",
+  "canonical_source_path": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\results\\uchoa_xset_benchmark_connected_v1\\rerun_records\\uchoa_x-n110-k13_c5_d3_m1_s2__hprp.json",
+  "canonical_source_sha256": "dfe8060d47356edadb5b1a3aa9a4f471ae2d05f1e79e4363bbc5e63dbbaf8521",
+  "connectivity_audit": {
+    "valid": true,
+    "checks": {
+      "all_selected_arcs_on_depot_paths": true,
+      "every_customer_reached_once": true,
+      "assignment_visits_reachable": true,
+      "no_path_errors": true
+    },
+    "missing_customers": [],
+    "duplicate_customers": [],
+    "disconnected_arcs": [],
+    "missing_assignment_visits": [],
+    "path_errors": []
+  },
+  "correction_protocol_hash": "60d444b3ea5ff473f1db30584617e887eba094de75f2e7798ceee0537ab74c3e"
+}

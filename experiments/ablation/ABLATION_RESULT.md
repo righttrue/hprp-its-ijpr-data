@@ -16,20 +16,19 @@ Status: **PASS** (`1050/1050` completed and structurally valid).
 
 Positive reductions favour the full selected configuration.
 
-| Ablation | Full W/T/L | Median reduction | Mean reduction | 95% bootstrap CI for mean | Holm sign-test p |
-|---|---:|---:|---:|---:|---:|
-| no activation | 60/48/42 | 0.000% | 2.470% | [1.507, 3.556]% | 0.459 |
-| no D relocate | 57/41/52 | 0.000% | 1.307% | [0.643, 2.032]% | 1.000 |
-| no structural moves | 56/41/53 | 0.000% | 2.156% | [1.188, 3.211]% | 1.000 |
-| no order local search | 44/57/49 | 0.000% | -0.016% | [-0.269, 0.227]% | 1.000 |
-| no repair noise | 119/20/11 | 1.828% | 2.232% | [1.843, 2.630]% | 2.818e-23 |
-| near-greedy acceptance | 44/51/55 | 0.000% | -0.232% | [-0.534, 0.059]% | 1.000 |
+| Ablation | Full lower | Equal | Ablated lower | Median reduction | Mean reduction | 95% bootstrap CI for mean | Holm sign-test p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| no activation | 60 | 48 | 42 | 0.000% | 2.470% | [1.507, 3.556]% | 0.459 |
+| no D relocate | 57 | 41 | 52 | 0.000% | 1.307% | [0.643, 2.032]% | 1.000 |
+| no structural moves | 56 | 41 | 53 | 0.000% | 2.156% | [1.188, 3.211]% | 1.000 |
+| no order local search | 44 | 57 | 49 | 0.000% | -0.016% | [-0.269, 0.227]% | 1.000 |
+| no repair noise | 119 | 20 | 11 | 1.828% | 2.232% | [1.843, 2.630]% | 2.818e-23 |
+| near-greedy acceptance | 44 | 51 | 55 | 0.000% | -0.232% | [-0.534, 0.059]% | 1.000 |
 
 The two-sided exact paired sign tests exclude ties and use Holm family-wise
 adjustment across the six contrasts. Confidence intervals are deterministic
-10,000-resample paired bootstrap intervals. The only robust directional result
-under the prespecified multiplicity control is the benefit of retaining repair
-noise 0.10 instead of setting it to zero.
+10,000-resample paired bootstrap intervals. Only the repair-noise contrast has
+directional support after the prespecified multiplicity adjustment.
 
 Activation and structural moves have positive mean reductions but many ties
 and no multiplicity-adjusted directional support. Activation was used only 61

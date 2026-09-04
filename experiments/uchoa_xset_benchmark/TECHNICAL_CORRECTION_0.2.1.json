@@ -1,0 +1,14 @@
+{
+  "correction_id": "uchoa-disconnected-cycle-hotfix-0.2.1",
+  "scope": "four HPRP MILP records rejected by the independent connectivity audit",
+  "affected_instances": [
+    "uchoa_x-n106-k14_c5_d3_m1_s2",
+    "uchoa_x-n110-k13_c5_d3_m1_s2",
+    "uchoa_x-n115-k10_c5_d3_m1_s2",
+    "uchoa_x-n115-k10_c7_d3_m1_s2"
+  ],
+  "model_correction": "Continuous per-vehicle route-order variables eliminate selected internal cycles, including cycles whose travel times fall below the feasibility tolerance. Active-transfer linking rows also remove unassigned degenerate visits.",
+  "preservation_statement": "Every depot-connected feasible route remains feasible under the correction.",
+  "reuse_rule": "The 21 old HPRP incumbents that pass independent route-connectivity validation are reusable. Their lower bounds remain valid because they were obtained from a relaxation containing the corrected feasible set. The four rejected records must be rerun for the registered 3600-second budget.",
+  "performance_exclusion_rule": "No instance is excluded based on objective value or correction outcome."
+}

@@ -1,0 +1,218 @@
+{
+  "architecture": "HPRP_ITS",
+  "solver": "Gurobi",
+  "model_version": "empirical-exact-matrix-models-0.2.0",
+  "model_module_sha256": "996bb8ff69b3575011638b0f1fe3b0131c6db38eaee3a56ad9fb85a5c8de2c22",
+  "instance_id": "ex_src025_w5_f4_b4",
+  "instance_hash": "bd17ed4c16536dd7ed8aa68ff5385fc8fd1946fe5d4b12b63e66d13d7c59537b",
+  "instance_file_sha256": "448338084e833ea91b91745ad38324369918e240546e9bc0dd60fda6f0ac96af",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "gurobi_objective": 515.9333332815443,
+  "objective": 515.9333333333333,
+  "best_bound": 515.9333332815443,
+  "mip_gap_pct": 1.0037927847759922e-08,
+  "runtime_seconds": 0.5269999504089355,
+  "wall_elapsed_seconds": 0.5440942000132054,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 500,
+  "node_count": 2028.0,
+  "solution_count": 6,
+  "variables": 111,
+  "binary_variables": 69,
+  "constraints": 185,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "explicit_travel_time_used": true,
+  "warm_start_used": false,
+  "error": "",
+  "model_builder_sha256": "96658843fcf23b845f11e3a9122c5ff6612497162a575087622087726684f5f3",
+  "model_dependency_sha256": "dabf97257dfb36e64a5c598cb143e966eced21f689737a94ed87a63a72aa6f5b",
+  "canonical_objective_adjustment": 5.178901574254269e-08,
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "d0",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c1",
+          "c12"
+        ],
+        [
+          "c12",
+          "op"
+        ],
+        [
+          "c15",
+          "c6"
+        ],
+        [
+          "c19",
+          "c1"
+        ],
+        [
+          "c6",
+          "c19"
+        ],
+        [
+          "d0",
+          "c15"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c15",
+        "c6",
+        "c19",
+        "c1",
+        "c12"
+      ]
+    },
+    "assignments": {
+      "c1": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c12": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c15": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c19": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c6": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c15",
+        "c19",
+        "c6",
+        "c1",
+        "c12"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c15",
+        "c6",
+        "c19",
+        "c1",
+        "c12"
+      ]
+    }
+  },
+  "solution_validation": {
+    "valid": true,
+    "reason": "",
+    "objective": 515.9333333333333,
+    "event_times": {
+      "source": 0.0,
+      "main_depart|m0|o": 0.0,
+      "main_arrive|m0|d0": 5.75,
+      "main_depart|m0|d0": 465.6166666666667,
+      "main_arrive|m0|op": 471.3666666666667,
+      "sub_depart|s0|o": 0.0,
+      "sub_arrive|s0|d0": 5.75,
+      "sub_depart|s0|d0": 465.6166666666667,
+      "sub_arrive|s0|c15": 465.6166666666667,
+      "sub_depart|s0|c15": 465.6166666666667,
+      "sub_arrive|s0|c6": 470.9666666666667,
+      "sub_depart|s0|c6": 470.9666666666667,
+      "sub_arrive|s0|c19": 475.4666666666667,
+      "sub_depart|s0|c19": 475.4666666666667,
+      "sub_arrive|s0|c1": 492.6166666666667,
+      "sub_depart|s0|c1": 492.6166666666667,
+      "sub_arrive|s0|c12": 501.4666666666667,
+      "sub_depart|s0|c12": 508.3333333333333,
+      "sub_arrive|s0|op": 515.9333333333333,
+      "main_prod_start|m0|c15": 0.0,
+      "main_prod_done|m0|c15": 10.7,
+      "main_prod_start|m0|c19": 10.7,
+      "main_prod_done|m0|c19": 43.383333333333326,
+      "main_prod_start|m0|c6": 43.383333333333326,
+      "main_prod_done|m0|c6": 66.33333333333333,
+      "main_prod_start|m0|c1": 66.33333333333333,
+      "main_prod_done|m0|c1": 419.8333333333333,
+      "main_prod_start|m0|c12": 419.8333333333333,
+      "main_prod_done|m0|c12": 465.6166666666667,
+      "sub_prod_start|s0|c15": 10.7,
+      "sub_prod_done|s0|c15": 173.2,
+      "sub_prod_start|s0|c6": 173.2,
+      "sub_prod_done|s0|c6": 223.7,
+      "sub_prod_start|s0|c19": 223.7,
+      "sub_prod_done|s0|c19": 386.2,
+      "sub_prod_start|s0|c1": 419.8333333333333,
+      "sub_prod_done|s0|c1": 467.8333333333333,
+      "sub_prod_start|s0|c12": 467.8333333333333,
+      "sub_prod_done|s0|c12": 508.3333333333333,
+      "handoff|c1": 419.8333333333333,
+      "handoff|c12": 465.6166666666667,
+      "handoff|c15": 10.7,
+      "handoff|c19": 43.383333333333326,
+      "handoff|c6": 66.33333333333333
+    },
+    "customer_completion_times": {
+      "c1": 492.6166666666667,
+      "c12": 508.3333333333333,
+      "c15": 465.6166666666667,
+      "c19": 475.4666666666667,
+      "c6": 470.9666666666667
+    },
+    "first_customer_completion": 465.6166666666667,
+    "median_customer_completion": 475.4666666666667,
+    "p90_customer_completion": 502.0466666666667,
+    "last_customer_completion": 508.3333333333333,
+    "main_handover_waiting": 0.0,
+    "sub_handover_waiting": 977.1166666666668,
+    "overlap_minutes": 35.85000000000002,
+    "overlap_ratio": 0.07726293103448281,
+    "total_travel_time": 60.7
+  },
+  "independently_validated": true,
+  "experiment_protocol_sha256": "413294d98b7188a03b2d323394b108201ee1a90d2984d45d7f278b6472be5fe1",
+  "microcase_manifest_sha256": "a7c9cb754e184568fe4a2dbec1c52d0d5b2aded520924edccae40d45dc8162e7",
+  "resource_policy_sha256": "e76050bfb1ab8bc50254996d56ddaf2a10ff0557baab324c4a6a4cde337c6ac3",
+  "runner_sha256": "272a141938cfac773b120ea85eabb76833984c91ae3a077bd27307c70b79abaa",
+  "source_customer_size": 25,
+  "dispatch_wave_size": 5,
+  "configuration": "F4",
+  "block_index": 4,
+  "completed_at_utc": "2026-08-26T23:59:01.920920+00:00"
+}

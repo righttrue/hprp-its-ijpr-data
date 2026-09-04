@@ -1,0 +1,171 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram id="system-comparison" name="Traditional and proposed systems">
+    <mxGraphModel dx="2431" dy="1453" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="left-panel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b3b3b3;arcSize=0;fontFamily=Times New Roman;fontSize=20;" value="" vertex="1">
+          <mxGeometry height="660" width="850" x="20" y="17.5" as="geometry" />
+        </mxCell>
+        <mxCell id="left-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontStyle=1;fontFamily=Times New Roman;" value="(a) Fixed-facility production followed by delivery" vertex="1">
+          <mxGeometry height="30" width="500" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="left-process-title" parent="1" style="text;html=1;align=left;fontSize=25;fontStyle=1;fontColor=#000000;fontFamily=Times New Roman;" value="Process logic" vertex="1">
+          <mxGeometry height="25" width="150" x="45" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fp1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="stage 1&lt;br&gt;at depot" vertex="1">
+          <mxGeometry height="72" width="150" x="50" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="fp2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="stage 2&lt;br&gt;at depot" vertex="1">
+          <mxGeometry height="72" width="150" x="250" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="fdispatch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="vehicle&lt;br&gt;departure" vertex="1">
+          <mxGeometry height="72" width="150" x="450" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="fdelivery" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="customer&lt;br&gt;delivery" vertex="1">
+          <mxGeometry height="72" width="150" x="650" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="fa1" edge="1" parent="1" source="fp1" style="html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fp2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fa2" edge="1" parent="1" source="fp2" style="html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fdispatch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fa3" edge="1" parent="1" source="fdispatch" style="html=1;strokeColor=#666666;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fdelivery" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="left-spatial-title" parent="1" style="text;html=1;align=left;fontSize=25;fontStyle=1;fontColor=#000000;fontFamily=Times New Roman;" value="Spatial flow" vertex="1">
+          <mxGeometry height="25" width="150" x="45" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="fo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#4d4d4d;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="Depot" vertex="1">
+          <mxGeometry height="60" width="90" x="60" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="fc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=23;fontFamily=Times New Roman;" value="customer 1" vertex="1">
+          <mxGeometry height="60" width="112" x="283" y="359" as="geometry" />
+        </mxCell>
+        <mxCell id="fc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=23;fontFamily=Times New Roman;" value="customer 2" vertex="1">
+          <mxGeometry height="60" width="112" x="498" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="fop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#4d4d4d;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="Depot" vertex="1">
+          <mxGeometry height="60" width="90" x="750" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="fr1" edge="1" parent="1" source="fo" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fc1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fr2" edge="1" parent="1" source="fc1" style="html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;fontFamily=Times New Roman;" target="fc2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fr3" edge="1" parent="1" source="fc2" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fop" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fixed-note" parent="1" style="text;html=1;align=center;fontSize=25;fontColor=#666666;fontFamily=Times New Roman;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;both stages&lt;br&gt;completed here&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="150" x="35" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="fixed-dep" edge="1" parent="1" source="fixed-note" style="html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=1 3;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="fo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="right-panel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b3b3b3;arcSize=0;fontFamily=Times New Roman;fontSize=20;" value="" vertex="1">
+          <mxGeometry height="660" width="880" x="900" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="right-title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontStyle=1;fontFamily=Times New Roman;" value="(b) Proposed two-stage mobile production" vertex="1">
+          <mxGeometry height="30" width="520" x="920" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="right-process-title" parent="1" style="text;html=1;align=left;fontSize=25;fontStyle=1;fontColor=#000000;fontFamily=Times New Roman;" value="Process logic for an order" vertex="1">
+          <mxGeometry height="25" width="250" x="925" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mp1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="stage 1&lt;br&gt;main vehicle" vertex="1">
+          <mxGeometry height="72" width="150" x="920" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="mh" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f4e4c1;strokeColor=#c58c3a;strokeWidth=2.5;fontSize=23;fontFamily=Times New Roman;" value="inter-vehicle&lt;div&gt;transfer&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="180" x="1105" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="mp2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;dashed=1;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="stage 2&lt;br&gt;sub vehicle" vertex="1">
+          <mxGeometry height="72" width="150" x="1330" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="mdelivery" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;dashed=1;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="delivery to customer" vertex="1">
+          <mxGeometry height="72" width="165" x="1530" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="ma1" edge="1" parent="1" source="mp1" style="html=1;strokeColor=#000000;strokeWidth=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mh" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ma2" edge="1" parent="1" source="mh" style="html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mp2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ma3" edge="1" parent="1" source="mp2" style="html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mdelivery" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="right-spatial-title" parent="1" style="text;html=1;align=left;fontSize=25;fontStyle=1;fontColor=#000000;fontFamily=Times New Roman;" value="Spatial flow" vertex="1">
+          <mxGeometry height="25" width="150" x="925" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="mo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#4d4d4d;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="Depot" vertex="1">
+          <mxGeometry height="60" width="90" x="920" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="md" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f4e4c1;strokeColor=#c58c3a;strokeWidth=2.5;fontSize=23;fontFamily=Times New Roman;" value="transfer node" vertex="1">
+          <mxGeometry height="90" width="150" x="1118" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="mc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=23;fontFamily=Times New Roman;" value="customer 1" vertex="1">
+          <mxGeometry height="60" width="112" x="1348" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="mc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=23;fontFamily=Times New Roman;" value="customer 2" vertex="1">
+          <mxGeometry height="60" width="112" x="1473" y="549" as="geometry" />
+        </mxCell>
+        <mxCell id="mop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#4d4d4d;fontSize=25;arcSize=0;fontFamily=Times New Roman;" value="Depot" vertex="1">
+          <mxGeometry height="60" width="90" x="1660" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="mr1" edge="1" parent="1" source="mo" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;fontFamily=Times New Roman;fontColor=#000000;" target="md" value="">
+          <mxGeometry relative="1" x="0.0819" y="16" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1050" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mr2" edge="1" parent="1" source="md" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=20;" target="mop" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sr1" edge="1" parent="1" source="mo" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=20;labelBackgroundColor=#ffffff;fontFamily=Times New Roman;" target="md" value="">
+          <mxGeometry relative="1" x="-1" y="-166" as="geometry">
+            <mxPoint x="-27" y="23" as="offset" />
+            <Array as="points">
+              <mxPoint x="1100" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sr2" edge="1" parent="1" source="md" style="html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mc1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sr3" edge="1" parent="1" source="mc1" style="html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mc2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sr4" edge="1" parent="1" source="mc2" style="curved=1;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontFamily=Times New Roman;fontSize=20;" target="mop" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sync-label" parent="1" style="text;html=1;align=center;fontSize=20;fontColor=#000000;fontFamily=Times New Roman;" value="" vertex="1">
+          <mxGeometry height="25" width="180" x="1100" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="Tc-Ia5zM7HLBK1vnVW5w-2" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;fontSize=20;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="935" y="617.1764705882351" as="sourcePoint" />
+            <mxPoint x="985" y="617.1764705882351" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Tc-Ia5zM7HLBK1vnVW5w-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;flipV=1;legacyAnchorPoints=0;fontSize=25;fontFamily=Times New Roman;" value="&lt;font face=&quot;Times New Roman&quot;&gt;main vehicle&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="135" x="1005" y="597" as="geometry" />
+        </mxCell>
+        <mxCell id="Tc-Ia5zM7HLBK1vnVW5w-5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;dashed=1;fontSize=20;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="935" y="647.1764705882351" as="sourcePoint" />
+            <mxPoint x="985" y="647.1764705882351" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Tc-Ia5zM7HLBK1vnVW5w-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;flipV=1;legacyAnchorPoints=0;fontSize=25;fontFamily=Times New Roman;" value="&lt;font face=&quot;Times New Roman&quot;&gt;sub vehicle&lt;/font&gt;" vertex="1">
+          <mxGeometry height="38" width="125" x="1005" y="627" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
