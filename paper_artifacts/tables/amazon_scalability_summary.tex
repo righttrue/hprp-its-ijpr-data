@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Original single-run MILP and LNS results on the Amazon-derived scenarios.}
+\label{tab:amazon_scalability}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}rYrrrrr@{}}
+\toprule
+$|C|$ & MILP termination & \shortstack{MILP\\solutions} & \shortstack{MILP\\bounds} &
+\shortstack{LNS\\solutions} &
+\shortstack{Mean incumbent\\reduction (\%)} &
+\shortstack{Median bound\\gap $g_U$ (\%)} \\
+\midrule
+5  & Optimal: 39 & 39 & 39 & 39 & $-0.081$ & 0.000 \\
+10 & Time limit with solution: 39 & 39 & 39 & 39 & 0.935 & 25.473 \\
+25 & Time limit with solution: 39 & 39 & 39 & 39 & 9.659 & 17.006 \\
+50 & Time limit with solution: 1; without solution: 38 & 1 & 39 & 39 & 45.798$^{a}$ & 23.639 \\
+99 & Memory limit without solution: 39 & 0 & 0 & 39 & -- & -- \\
+\bottomrule
+\end{tabularx}
+\vspace{0.4em}
+\parbox{0.98\linewidth}{\footnotesize Notes: MILP and LNS solutions are
+feasible makespans obtained before termination. Incumbent reduction is
+$100(\Cmax^{\mathrm{MILP}}-\Cmax^{\mathrm{LNS}})/
+\Cmax^{\mathrm{MILP}}$, so positive values favour LNS. The bound gap $g_U$ is
+$100(\Cmax^{\mathrm{LNS}}-LB^{\mathrm{MILP}})/\Cmax^{\mathrm{LNS}}$ and is an
+incumbent-normalised bound gap, not an optimum-normalised relative error. $^{a}$One comparable
+instance.}
+\end{table}

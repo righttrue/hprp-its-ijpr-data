@@ -2,7 +2,9 @@
 
 ## Synthetic instance JSON
 
-The current instance schema is version 4.
+The random and Augerat-coordinate-derived instance schema is version 4.
+Amazon/Ng instances use the distinct `amazon-ng-directed-1.0` schema described
+below; do not load their geographic coordinates as Euclidean travel costs.
 
 | Field | Meaning |
 |---|---|
@@ -26,6 +28,34 @@ The current instance schema is version 4.
 
 Each suite contains `manifest.json` and usually `manifest.csv`. The JSON
 manifest is the authority for schema, file hashes, and suite construction.
+
+## Amazon/Ng directed-travel instance JSON
+
+| Field | Meaning |
+|---|---|
+| `schema_version` | `amazon-ng-directed-1.0` |
+| `instance_id` | Route, customer-set size, and temperature condition |
+| `sets` | Selected customers, candidate transfer nodes, and vehicle fleets |
+| `time_unit` | Minutes |
+| `travel_model` | `directed_source_matrix`; original direction-specific travel times |
+| `travel_time[i][j]` | Optimisation travel time from node `i` to node `j` |
+| `geographic_coordinates` | Obfuscated source positions retained for display only |
+| `processing_time_main`, `processing_time_sub` | Ng-derived paired print and dissolution minutes assigned to synthetic orders |
+| `provenance` | Amazon source stops, assigned support-setting rows, and transfer-node selections |
+
+`data/amazon_ng_case/manifest.json` lists all 195 input hashes. The 390 result
+records are one MILP and one 60-second LNS run per input. Earlier valid runs
+carried into the final v5 workspace are not additional observations.
+
+## Augerat-coordinate-derived instance JSON
+
+The 250 files use schema 4. `generation.group` identifies the source's A or B
+set, `generation.source_instance` identifies the original CVRP file, and
+`generation.selected_source_nodes` records the nested customer subset. Source
+customer coordinates are centred and uniformly scaled; production times,
+transfer candidates, fleets, and depot are study-defined. The original `.vrp`
+files are not redistributed. The input manifest and
+`GENERATION_PROTOCOL.json` record source hashes and transformation rules.
 
 ## LNS result JSON
 
@@ -78,4 +108,3 @@ are not included.
 record slicer version/profile hashes, dimensions, estimated time, material
 quantities, and generated G-code hashes. `data/empirical_case/instances/`
 contains the final transformed planning inputs used by the 300 runs.
-

@@ -1,0 +1,285 @@
+{
+  "instance_id": "amzng_r09_c005_t50",
+  "method": "bit_lns",
+  "protocol_hash": "7287665e80dd74dbbcca80575bf7325784ca2de8efff13b938d4d8f779230016",
+  "source_instance_hash": "cc427a8413d6d8fea948bcc669aa01d926432cd1b217aead8bd5357a1ab4f6e2",
+  "time_limit_seconds": 60.0,
+  "threads": 1,
+  "seed": 0,
+  "parallel_workers": 4,
+  "warm_start_used": false,
+  "technical_test": false,
+  "started_utc": "2026-09-05T07:31:13.385904+00:00",
+  "status": "feasible",
+  "common_model_version": "hprp-its-common-milp-1.1.1",
+  "empty_transfer_visits_allowed": true,
+  "objective": 353.60333333333335,
+  "best_bound": null,
+  "runtime_seconds": 60.00008979999984,
+  "iterations": 356922,
+  "deadline_overrun_seconds": 8.97999998414889e-05,
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 356922,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 535022,
+        "evaluated": 0,
+        "seconds": 0.5036698055191664
+      },
+      "assignment_regret2_repair": {
+        "calls": 356922,
+        "changed": 0,
+        "accepted": 116809,
+        "new_best": 1,
+        "generated": 535022,
+        "evaluated": 0,
+        "seconds": 3.982616209279513
+      },
+      "assignment_projection": {
+        "calls": 356922,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 6.4865622034994885
+      },
+      "activate_d": {
+        "calls": 0,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.0
+      },
+      "relocate_d_ownership": {
+        "calls": 35795,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.11574560102599207
+      },
+      "route_order_relocate": {
+        "calls": 2,
+        "changed": 2,
+        "accepted": 2,
+        "new_best": 0,
+        "generated": 14,
+        "evaluated": 14,
+        "seconds": 0.0029030000150669366
+      },
+      "deactivate_d": {
+        "calls": 53659,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.11867620109114796
+      }
+    },
+    "dag_evaluations": 356937,
+    "accepted": 116809,
+    "improving_accepted": 58405,
+    "rejected": 240113,
+    "acceptance_rate": 0.32726758227287756,
+    "assignment_values_changed": 0,
+    "initial_active_d": [
+      "d0"
+    ],
+    "best_active_d": [
+      "d0"
+    ],
+    "final_current_active_d": [
+      "d0"
+    ],
+    "minimum_accepted_active_d_count": 1,
+    "maximum_accepted_active_d_count": 1,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 0,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 60.0,
+      "seed": 0,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 356.99,
+    "initial_ls_objective": 355.99,
+    "role_boundary_assertions": true
+  },
+  "history": [
+    [
+      0,
+      355.99,
+      355.99
+    ],
+    [
+      1,
+      353.60333333333335,
+      353.60333333333335
+    ]
+  ],
+  "solution": {
+    "objective": 353.60333333333335,
+    "main_routes": {
+      "m0": [
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c2",
+        "c4",
+        "c3",
+        "c1",
+        "c0"
+      ]
+    },
+    "assigned_d": {
+      "c3": "d0",
+      "c4": "d0",
+      "c1": "d0",
+      "c0": "d0",
+      "c2": "d0"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c2",
+        "c4",
+        "c3",
+        "c1",
+        "c0"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c2",
+        "c4",
+        "c3",
+        "c1",
+        "c0"
+      ]
+    }
+  },
+  "independent_validation": {
+    "valid": true,
+    "reason": "",
+    "objective": 353.60333333333335,
+    "event_times": {
+      "source": 0.0,
+      "main_depart|m0|o": 0.0,
+      "main_arrive|m0|d0": 32.11,
+      "main_depart|m0|d0": 190.0,
+      "main_arrive|m0|op": 221.89833333333334,
+      "sub_depart|s0|o": 0.0,
+      "sub_arrive|s0|d0": 32.11,
+      "sub_depart|s0|d0": 190.0,
+      "sub_arrive|s0|c2": 198.09333333333333,
+      "sub_depart|s0|c2": 198.09333333333333,
+      "sub_arrive|s0|c4": 206.17,
+      "sub_depart|s0|c4": 206.17,
+      "sub_arrive|s0|c3": 211.27166666666665,
+      "sub_depart|s0|c3": 241.0,
+      "sub_arrive|s0|c1": 242.085,
+      "sub_depart|s0|c1": 284.0,
+      "sub_arrive|s0|c0": 289.875,
+      "sub_depart|s0|c0": 324.0,
+      "sub_arrive|s0|op": 353.60333333333335,
+      "main_prod_start|m0|c2": 0.0,
+      "main_prod_done|m0|c2": 37.0,
+      "main_prod_start|m0|c4": 37.0,
+      "main_prod_done|m0|c4": 75.0,
+      "main_prod_start|m0|c3": 75.0,
+      "main_prod_done|m0|c3": 114.0,
+      "main_prod_start|m0|c1": 114.0,
+      "main_prod_done|m0|c1": 153.0,
+      "main_prod_start|m0|c0": 153.0,
+      "main_prod_done|m0|c0": 190.0,
+      "sub_prod_start|s0|c2": 37.0,
+      "sub_prod_done|s0|c2": 107.0,
+      "sub_prod_start|s0|c4": 107.0,
+      "sub_prod_done|s0|c4": 151.0,
+      "sub_prod_start|s0|c3": 151.0,
+      "sub_prod_done|s0|c3": 241.0,
+      "sub_prod_start|s0|c1": 241.0,
+      "sub_prod_done|s0|c1": 284.0,
+      "sub_prod_start|s0|c0": 284.0,
+      "sub_prod_done|s0|c0": 324.0,
+      "handoff|c0": 190.0,
+      "handoff|c1": 153.0,
+      "handoff|c2": 37.0,
+      "handoff|c3": 114.0,
+      "handoff|c4": 75.0
+    },
+    "customer_completion_times": {
+      "c0": 324.0,
+      "c1": 284.0,
+      "c2": 198.09333333333333,
+      "c3": 241.0,
+      "c4": 206.17
+    },
+    "first_customer_completion": 198.09333333333333,
+    "median_customer_completion": 241.0,
+    "p90_customer_completion": 308.0,
+    "last_customer_completion": 324.0,
+    "main_handover_waiting": 0.0,
+    "sub_handover_waiting": 408.44999999999993,
+    "overlap_minutes": 28.231666666666655,
+    "overlap_ratio": 0.09836817653890821,
+    "total_travel_time": 153.95333333333332
+  },
+  "solution_metrics": {
+    "active_d_count": 1,
+    "customers_per_d": {
+      "d0": 5
+    },
+    "customer_d_count_spread": 0,
+    "main_processing_load": {
+      "m0": 190.0
+    },
+    "sub_processing_load": {
+      "s0": 287.0
+    },
+    "main_load_spread": 0.0,
+    "sub_load_spread": 0.0,
+    "main_route_distance": {
+      "m0": 64.00833333333333
+    },
+    "sub_route_distance": {
+      "s0": 89.94500000000001
+    }
+  },
+  "completed_utc": "2026-09-05T07:32:13.388748+00:00",
+  "wall_elapsed_seconds": 60.00152599999274,
+  "input_file_sha256": "7c57b387dd4688516ae1d368441f64bf33b72bfaf84bf715cc2047d389963c7d",
+  "runtime_environment": {
+    "python": "3.11.11 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:34:19) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "origin_protocol_hash": "7287665e80dd74dbbcca80575bf7325784ca2de8efff13b938d4d8f779230016",
+  "carried_forward_from": "amazon_ng_common_milp3600_lns60_v4",
+  "immediate_source_protocol_hash": "7287665e80dd74dbbcca80575bf7325784ca2de8efff13b938d4d8f779230016",
+  "carry_forward_reason": "Model, per-run time limit, seed, one-thread solver setting, and method are unchanged; only the number of concurrently scheduled independent runs changed from 4 to 8."
+}

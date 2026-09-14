@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Construction of the Amazon-derived HPRP inputs from the two source datasets.}
+\label{tab:amazon_data_fusion}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.7cm}Y@{}}
+\toprule
+Source & Source field & HPRP input & Treatment in the generated instances \\
+\midrule
+Amazon route record & Station stop & Start and return depots & Used as the common departure and return location. \\
+Amazon route record & Selected drop-off stop and latitude--longitude & Customer $c$ and geographical coordinates & One selected stop represents one synthetic AM order; coordinates are retained for mapping only. \\
+Amazon travel-time matrix & Directed stop-to-stop time in seconds & Travel time $\tau_{ij}$ & Divided by 60 and used directly; the two directions are kept separate. \\
+Ng et al. Table~2 & FlashPrint estimate & First-stage time $p_c^M$ & Copied without resampling or scaling. \\
+Ng et al. Table~2 & Measured PVA dissolution time & Second-stage time $p_c^S$ & Matched by support setting for the $30$ and $50\,^{\circ}\mathrm{C}$ conditions. \\
+Generated from the selected stops & Medoid customer stop & Candidate transfer node $d$ & Colocated with the selected stop; original directed travel times remain in the optimisation models. \\
+\bottomrule
+\end{tabularx}
+\end{table}

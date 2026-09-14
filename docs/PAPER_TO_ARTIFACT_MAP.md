@@ -3,6 +3,10 @@
 This map links the manuscript's computational claims to public evidence. Paths
 are relative to the repository root.
 
+For the 14 September 2026 manuscript, use
+[`CURRENT_MANUSCRIPT_DATA_20260914.md`](CURRENT_MANUSCRIPT_DATA_20260914.md).
+The historical entries below remain for provenance only.
+
 ## Revision update: 4 September 2026
 
 The manuscript's experimental section is being revised. The legacy map below

@@ -1,0 +1,33 @@
+{
+  "dataset_version": "amazon-ng-directed-1.0",
+  "status": "input_design_frozen_experiments_not_started",
+  "claim": "Scenario experiment combining anonymised operational routing data with specimen-matched literature processing times; not field validation of mobile manufacturing.",
+  "amazon_subset": "All 13 routes in official training/model_apply_inputs example; NOT all 9184 routes and NOT a representative random metropolitan sample.",
+  "source_base_url": "https://amazon-last-mile-challenges.s3.amazonaws.com/almrrc2021/",
+  "customer_sizes": [5, 10, 25, 50, 99],
+  "water_temperatures_c": [30, 40, 50],
+  "selection_seed": 20260904,
+  "route_selection": "All published example routes with one station, at least 99 dropoffs and finite complete travel matrix; any failure aborts rather than silently excludes.",
+  "customer_selection": "Nested prefixes of SHA256(seed|customer|route_id|stop_id) order. A selected stop represents one synthetic indivisible AM order, not its observed package count.",
+  "time_unit": "minutes",
+  "travel_rule": "Preserve every directed off-diagonal source value divided by 60; add zero self-loops. No symmetrisation, no shortest-path closure, no geographic recomputation or scaling.",
+  "coordinates": "Source anonymised WGS84 lat/lng copied as named fields for display only, never as Euclidean time coordinates.",
+  "transfer_count": "ceil(customer_count/5)",
+  "transfer_selection": "Deterministic greedy medoid selection followed by strictly improving best swaps on mean(Tij,Tji); use symmetrised costs ONLY to locate medoids, not to replace routing arcs.",
+  "transfer_interpretation": "Planning nodes colocated with selected customer medoids. Feasible parking, vehicle access, and actual facilities are not established.",
+  "processing_assignment": "Balance support-setting types along nested customer order with a route-specific SHA256 offset. Reuse the same support settings at 30C and 50C. Copy each published print/dissolution pair without independent sampling or rescaling.",
+  "center_condition": "40C uses one prototype with print=38 and dissolution=60; preserve source runs [5,7,11,12] as provenance, not extra independent types.",
+  "temperature_comparison": "30C versus 50C is support-setting matched. 40C also changes support settings, so it is a separate homogeneous reference, not a pure temperature comparison.",
+  "fleet_reference_minutes": 600,
+  "fleet_rule": "Main=max(1,ceil(max_total_print_across_temperatures/600)); sub=max(1,ceil(max_total_dissolution_across_temperatures/600)). Fixed across temperatures for each route and size. Design assumption, not Amazon observed fleet; 600 is a sizing reference, not a hard horizon.",
+  "overlap_allowed": true,
+  "handover_minutes": 0,
+  "excluded_from_model": ["Amazon package capacities", "Amazon time windows", "Amazon package service times", "actual Amazon stop sequence", "loading", "rinsing", "drying", "inspection", "packing"],
+  "scope_notes": [
+    "The same published specimen types can occur at multiple synthetic order locations; these are not additional physical measurements.",
+    "Sub-stage processing while driving is an assumption, not experimentally validated by Ng et al.",
+    "No original Thingi10K or SR-30 times are used.",
+    "No objective-based instance selection; no optimisations launched during data generation.",
+    "Custom schema intentionally rejected by legacy schema-4 loaders. A matrix-aware solver integration must be verified before experiments."
+  ]
+}

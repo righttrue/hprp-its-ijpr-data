@@ -1,7 +1,35 @@
 # Third-party data and software
 
-Third-party licences are not replaced by this repository's MIT or CC BY 4.0
-licences.
+Third-party licences are not replaced by the CC BY 4.0 licence for the authors'
+original contributions. Source code is not distributed in this data release.
+
+## Amazon Last Mile Routing Research Challenge and Ng et al.
+
+- Amazon source: <https://registry.opendata.aws/amazon-last-mile-challenges/>;
+  original material is CC BY-NC 4.0. The official source URLs and SHA-256 hashes
+  are in `data/amazon_ng_case/source/manifest.json`.
+- Use here: 13 official example routes, transformed into 195 synthetic
+  production-routing scenarios. Original route and travel-time JSON files are
+  not bundled; derived inputs are in `data/amazon_ng_case/instances/`.
+- Processing times: Ng et al. (2022), DOI
+  <https://doi.org/10.1016/j.matpr.2021.11.046>, Table 2. The numerical
+  transcription and method notes are in
+  `data/amazon_ng_case/source/ng_2022_table2.json`. The article/PDF is not
+  redistributed.
+- The repository's CC BY 4.0 grant does not override Amazon's noncommercial
+  terms or any rights in the cited article.
+
+## Augerat CVRP benchmark
+
+- Source: the 27 Set A and 23 Set B instances published by the NEO CVRP
+  benchmark page at
+  <https://neo.lcc.uma.es/radi-aeb/WebVRP/Problem_Instances/CVRPinstances.html>.
+- Use here: customer coordinates only, transformed into 250 nested
+  production-routing instances. Source `.vrp` files are not bundled.
+- `data/instances/augerat_coordinate_derived_v1/manifest.json` records each
+  source instance and SHA-256. `GENERATION_PROTOCOL.json` records the
+  deterministic transformation. The original benchmark coordinates are not
+  relicensed by this repository; consult the source for its terms.
 
 ## Thingi10K
 
@@ -58,4 +86,3 @@ Exact MILP runs used Gurobi 12.0.1. `gurobipy` and the Gurobi optimizer are
 proprietary third-party software. This repository does not provide a Gurobi
 licence; users must obtain one separately. Archived result inspection and the
 repository verifier do not require Gurobi.
-

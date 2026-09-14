@@ -14,3 +14,7 @@ The GitHub URL is used for the initial public data release. Replace or
 supplement it with the exact version DOI after the release is archived in a
 recognised research-data repository.
 
+For the current manuscript evidence and source-rights boundaries, see
+`CURRENT_MANUSCRIPT_DATA_20260914.md` and `THIRD_PARTY_DATA.md`. The Amazon
+source material is CC BY-NC 4.0; the repository-wide original-contribution
+licence does not change that condition.
