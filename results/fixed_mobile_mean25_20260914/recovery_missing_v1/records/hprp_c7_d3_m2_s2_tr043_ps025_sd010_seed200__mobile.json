@@ -1,0 +1,317 @@
+{
+  "solver": "MILP-Gurobi",
+  "release_version": "1.1.0",
+  "problem_acronym": "HPRP-ITS",
+  "instance_schema_version": 4,
+  "solver_file_sha256": "49543af74d8c6f748f54bbc4ae5d2f4bb13cf2eb3b6ae68c8650fb8db4fabcf7",
+  "instance_id": "hprp_c7_d3_m2_s2_tr043_ps025_sd010_seed200",
+  "instance_hash": "985be6e9d6d2f0fb4f2ff4483ef345af032e721f95827cddc70531ac8ba00bab",
+  "customers": 7,
+  "dcs": 3,
+  "main_vehicles": 2,
+  "sub_vehicles": 2,
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 282.2159228996776,
+  "best_bound": 282.2082845382851,
+  "mip_gap_pct": 0.0027065664169472507,
+  "runtime_seconds": 255.3710000514984,
+  "wall_elapsed_seconds": 255.4131142999977,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "node_count": 106230.0,
+  "solution_count": 10,
+  "variables": 532,
+  "binary_variables": 412,
+  "continuous_variables": 120,
+  "constraints": 1242,
+  "seed": 200,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "big_m": 3236.0,
+  "required_big_m": 3236.0,
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\fixed_mobile_mean25_20260914\\hprp_c7_d3_m2_s2_tr043_ps025_sd010_seed200.json",
+  "model_version": "hprp-its-milp-1.1.0",
+  "error": "",
+  "solution": {
+    "selected_arcs": {
+      "m0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "d0",
+          "op"
+        ]
+      ],
+      "m1": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "d1",
+          "d2"
+        ],
+        [
+          "d2",
+          "op"
+        ]
+      ],
+      "s0": [
+        [
+          "o",
+          "d0"
+        ],
+        [
+          "c0",
+          "c4"
+        ],
+        [
+          "c1",
+          "op"
+        ],
+        [
+          "c4",
+          "c1"
+        ],
+        [
+          "d0",
+          "c0"
+        ]
+      ],
+      "s1": [
+        [
+          "o",
+          "d1"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c3",
+          "op"
+        ],
+        [
+          "c5",
+          "d2"
+        ],
+        [
+          "c6",
+          "c2"
+        ],
+        [
+          "d1",
+          "c5"
+        ],
+        [
+          "d2",
+          "c6"
+        ]
+      ]
+    },
+    "main_routes": {
+      "m0": [
+        "d0"
+      ],
+      "m1": [
+        "d1",
+        "d2"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c0",
+        "c4",
+        "c1"
+      ],
+      "s1": [
+        "d1",
+        "c5",
+        "d2",
+        "c6",
+        "c2",
+        "c3"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c1": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c2": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c3": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d2"
+      },
+      "c4": {
+        "main": "m0",
+        "sub": "s0",
+        "d": "d0"
+      },
+      "c5": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      },
+      "c6": {
+        "main": "m1",
+        "sub": "s1",
+        "d": "d1"
+      }
+    },
+    "main_production": {
+      "m0": [
+        "c1",
+        "c0",
+        "c4"
+      ],
+      "m1": [
+        "c5",
+        "c6",
+        "c2",
+        "c3"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c1",
+        "c0",
+        "c4"
+      ],
+      "s1": [
+        "c5",
+        "c6",
+        "c2",
+        "c3"
+      ]
+    }
+  },
+  "validation": {
+    "valid": true,
+    "reason": "",
+    "objective": 282.2159228996776,
+    "event_times": {
+      "source": 0.0,
+      "main_depart|m0|o": 0.0,
+      "main_arrive|m0|d0": 34.36568055487916,
+      "main_depart|m0|d0": 76.0,
+      "main_arrive|m0|op": 110.36568055487916,
+      "main_depart|m1|o": 0.0,
+      "main_arrive|m1|d1": 59.135437767890075,
+      "main_depart|m1|d1": 59.135437767890075,
+      "main_arrive|m1|d2": 126.25473454608942,
+      "main_depart|m1|d2": 130.99390965369983,
+      "main_arrive|m1|op": 248.58642642241261,
+      "sub_depart|s0|o": 0.0,
+      "sub_arrive|s0|d0": 34.36568055487916,
+      "sub_depart|s0|d0": 76.0,
+      "sub_arrive|s0|c0": 77.0,
+      "sub_depart|s0|c0": 81.36568055487916,
+      "sub_arrive|s0|c4": 163.36568055487916,
+      "sub_depart|s0|c4": 163.36568055487916,
+      "sub_arrive|s0|c1": 170.36568055487916,
+      "sub_depart|s0|c1": 170.36568055487916,
+      "sub_arrive|s0|op": 263.92314952449163,
+      "sub_depart|s1|o": 0.0,
+      "sub_arrive|s1|d1": 59.135437767890075,
+      "sub_depart|s1|d1": 59.135437767890075,
+      "sub_arrive|s1|c5": 102.97605820145603,
+      "sub_depart|s1|c5": 102.97605820145603,
+      "sub_arrive|s1|d2": 130.99390965369983,
+      "sub_depart|s1|d2": 130.99390965369983,
+      "sub_arrive|s1|c6": 146.80529795454171,
+      "sub_depart|s1|c6": 146.80529795454171,
+      "sub_arrive|s1|c2": 175.2482232611975,
+      "sub_depart|s1|c2": 175.2482232611975,
+      "sub_arrive|s1|c3": 189.56604432447384,
+      "sub_depart|s1|c3": 189.56604432447384,
+      "sub_arrive|s1|op": 282.2159228996776,
+      "main_prod_start|m0|c1": 0.0,
+      "main_prod_done|m0|c1": 26.0,
+      "main_prod_start|m0|c0": 26.0,
+      "main_prod_done|m0|c0": 50.0,
+      "main_prod_start|m0|c4": 50.0,
+      "main_prod_done|m0|c4": 76.0,
+      "main_prod_start|m1|c5": 0.0,
+      "main_prod_done|m1|c5": 22.0,
+      "main_prod_start|m1|c6": 22.0,
+      "main_prod_done|m1|c6": 46.0,
+      "main_prod_start|m1|c2": 46.0,
+      "main_prod_done|m1|c2": 75.0,
+      "main_prod_start|m1|c3": 75.0,
+      "main_prod_done|m1|c3": 99.0,
+      "sub_prod_start|s0|c1": 34.36568055487916,
+      "sub_prod_done|s0|c1": 57.36568055487916,
+      "sub_prod_start|s0|c0": 57.36568055487916,
+      "sub_prod_done|s0|c0": 81.36568055487916,
+      "sub_prod_start|s0|c4": 81.36568055487916,
+      "sub_prod_done|s0|c4": 106.36568055487916,
+      "sub_prod_start|s1|c5": 59.135437767890075,
+      "sub_prod_done|s1|c5": 83.13543776789007,
+      "sub_prod_start|s1|c6": 83.13543776789007,
+      "sub_prod_done|s1|c6": 107.13543776789007,
+      "sub_prod_start|s1|c2": 130.99390965369983,
+      "sub_prod_done|s1|c2": 155.99390965369983,
+      "sub_prod_start|s1|c3": 155.99390965369983,
+      "sub_prod_done|s1|c3": 177.99390965369983,
+      "handoff|c0": 50.0,
+      "handoff|c1": 34.36568055487916,
+      "handoff|c2": 130.99390965369983,
+      "handoff|c3": 130.99390965369983,
+      "handoff|c4": 76.0,
+      "handoff|c5": 59.135437767890075,
+      "handoff|c6": 59.135437767890075
+    },
+    "customer_completion_times": {
+      "c0": 81.36568055487916,
+      "c1": 170.36568055487916,
+      "c2": 175.2482232611975,
+      "c3": 189.56604432447384,
+      "c4": 163.36568055487916,
+      "c5": 102.97605820145603,
+      "c6": 146.80529795454171
+    },
+    "first_customer_completion": 81.36568055487916,
+    "median_customer_completion": 163.36568055487916,
+    "p90_customer_completion": 180.97535168650802,
+    "last_customer_completion": 189.56604432447384,
+    "main_handover_waiting": 9.478350215220814,
+    "sub_handover_waiting": 57.268638890241675,
+    "overlap_minutes": 121.0,
+    "overlap_ratio": 0.7245508982035929,
+    "total_travel_time": 812.7176848487298
+  },
+  "validated_upper": 282.2159228996776,
+  "validation_passed": true,
+  "replay_adjustment": 0.0,
+  "execution_status": "COMPLETED",
+  "method": "mobile",
+  "technical": false,
+  "protocol_hash": "58075d25afd386d42e05a676e164d6023e0c153b3c086f3962b273b6a93a89a6",
+  "recovery_protocol_hash": "15df9e290b2028d382d92a62819d1a53bd7133f11afedf19bafe3611654c8419",
+  "input_sha256": "b8738c254206c1d034d87e45ebafb5808034b60bcce145e808a0c0e7ee31b4dd",
+  "worker_pid": 25968,
+  "recovery_reason": "Original status-file replacement aborted parent receipt collection; missing receipt only.",
+  "started_utc": "2026-09-14T13:41:32.806812+00:00",
+  "completed_utc": "2026-09-14T13:45:48.312059+00:00",
+  "worker_wall_seconds": 255.5
+}

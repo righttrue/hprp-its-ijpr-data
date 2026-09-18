@@ -1,0 +1,257 @@
+{
+  "solver": "TPDR-MILP-Gurobi-canonical-audited",
+  "model_version": "tpdr-milp-1.0.1-canonical-audited",
+  "solver_file_sha256": "f9d381dd067ecab2300dbbd929d09fd0c865eb85bbde5658f52ce019870dc85c",
+  "model_builder_file_sha256": "bf458c45194e9c38176a09aaf51ca8b507cd3e12c738cd2af436ec69b9c3552d",
+  "solver_configuration_equivalence": "optimization parameters match tpdr-milp-1.0.0; only canonical postsolve reporting is added",
+  "search_controls": {
+    "feasibility_tolerance": 1e-06,
+    "integrality_tolerance": 1e-05,
+    "numeric_focus": 0,
+    "integrality_focus": 0,
+    "mip_gap": 0.0
+  },
+  "instance_id": "hprp_c5_d3_m2_s2_tr060_ps025_sd010_seed203",
+  "instance_hash": "a9baba9dfed4191e43636e9565eb8e97447313837ddd98bc0951492296b22204",
+  "instance_file_sha256": "9d281639bdfbf721939f679a26793db0ebdc4683ffe73fba7d894200ab167ce8",
+  "source_file": "C:\\Users\\korea\\Dropbox\\Project\\03.AdditiveManufacturing\\05.Final_Study\\data\\instances\\fixed_mobile_mean25_20260914\\hprp_c5_d3_m2_s2_tr060_ps025_sd010_seed203.json",
+  "customers": 5,
+  "stage1_machines": 2,
+  "stage2_machines": 2,
+  "delivery_vehicles": 4,
+  "resource_mapping": "P1=main, P2=sub, V=main+sub",
+  "status": "optimal",
+  "gurobi_status": 2,
+  "objective": 286.0957203128237,
+  "best_bound": 286.0957203128236,
+  "mip_gap_pct": 0.0,
+  "runtime_seconds": 0.5179998874664307,
+  "wall_elapsed_seconds": 0.5402503000223078,
+  "time_limit_seconds": 3600.0,
+  "threads": 1,
+  "seed": 203,
+  "node_count": 760.0,
+  "solution_count": 10,
+  "variables": 313,
+  "binary_variables": 244,
+  "constraints": 695,
+  "horizon_bound": 923.8914869684179,
+  "big_m": 1037.5400681298208,
+  "runtime_environment": {
+    "python_version": "3.11.11",
+    "gurobi_version": "12.0.1",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "logical_cpu_count": 28
+  },
+  "error": "",
+  "gurobi_objective": 286.0957203128236,
+  "canonical_objective_adjustment": 1.1368683772161603e-13,
+  "canonical_objective_tolerance": 1e-06,
+  "optimality_claim_withdrawn": false,
+  "solution": {
+    "machine_schedule": {
+      "stage_1": {
+        "p1_0": [
+          {
+            "customer": "c3",
+            "start": 0.0,
+            "finish": 23.0,
+            "duration": 23.0
+          },
+          {
+            "customer": "c2",
+            "start": 23.0,
+            "finish": 47.0,
+            "duration": 24.0
+          },
+          {
+            "customer": "c1",
+            "start": 47.0,
+            "finish": 71.0,
+            "duration": 24.0
+          }
+        ],
+        "p1_1": [
+          {
+            "customer": "c4",
+            "start": 0.0,
+            "finish": 24.0,
+            "duration": 24.0
+          },
+          {
+            "customer": "c0",
+            "start": 24.0,
+            "finish": 48.0,
+            "duration": 24.0
+          }
+        ]
+      },
+      "stage_2": {
+        "p2_0": [
+          {
+            "customer": "c3",
+            "start": 23.0,
+            "finish": 48.0,
+            "duration": 25.0
+          },
+          {
+            "customer": "c2",
+            "start": 48.0,
+            "finish": 72.0,
+            "duration": 24.0
+          }
+        ],
+        "p2_1": [
+          {
+            "customer": "c4",
+            "start": 24.0,
+            "finish": 51.0,
+            "duration": 27.0
+          },
+          {
+            "customer": "c0",
+            "start": 51.0,
+            "finish": 72.0,
+            "duration": 21.0
+          },
+          {
+            "customer": "c1",
+            "start": 72.0,
+            "finish": 98.0,
+            "duration": 26.0
+          }
+        ]
+      }
+    },
+    "routes": {
+      "v_0": [
+        "c0",
+        "c2"
+      ],
+      "v_1": [
+        "c1"
+      ],
+      "v_2": [
+        "c4"
+      ],
+      "v_3": [
+        "c3"
+      ]
+    },
+    "selected_arcs": {
+      "v_0": [
+        [
+          "o",
+          "c0"
+        ],
+        [
+          "c0",
+          "c2"
+        ],
+        [
+          "c2",
+          "op"
+        ]
+      ],
+      "v_1": [
+        [
+          "o",
+          "c1"
+        ],
+        [
+          "c1",
+          "op"
+        ]
+      ],
+      "v_2": [
+        [
+          "o",
+          "c4"
+        ],
+        [
+          "c4",
+          "op"
+        ]
+      ],
+      "v_3": [
+        [
+          "o",
+          "c3"
+        ],
+        [
+          "c3",
+          "op"
+        ]
+      ]
+    },
+    "vehicle_timing": {
+      "v_0": {
+        "used": true,
+        "departure": 72.0,
+        "return": 285.76716440414367,
+        "arrivals": {
+          "c0": 128.0357029044876,
+          "c2": 184.64842232336025
+        }
+      },
+      "v_1": {
+        "used": true,
+        "departure": 98.0,
+        "return": 286.0957203128237,
+        "arrivals": {
+          "c1": 192.04786015641184
+        }
+      },
+      "v_2": {
+        "used": true,
+        "departure": 51.0,
+        "return": 263.94130646729866,
+        "arrivals": {
+          "c4": 157.47065323364933
+        }
+      },
+      "v_3": {
+        "used": true,
+        "departure": 48.0,
+        "return": 275.29716232280595,
+        "arrivals": {
+          "c3": 161.64858116140297
+        }
+      }
+    },
+    "customer_vehicle": {
+      "c0": "v_0",
+      "c1": "v_1",
+      "c2": "v_0",
+      "c3": "v_3",
+      "c4": "v_2"
+    },
+    "makespan": 286.0957203128237,
+    "timing_policy": "earliest feasible times for the MILP discrete incumbent"
+  },
+  "solution_validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "validation": {
+    "valid": true,
+    "maximum_violation": 0.0,
+    "violation_count": 0,
+    "violations": [],
+    "tolerance": 1e-06
+  },
+  "validated_upper": 286.0957203128237,
+  "validation_passed": true,
+  "replay_adjustment": 0.0,
+  "execution_status": "COMPLETED",
+  "method": "fixed",
+  "technical": false,
+  "protocol_hash": "58075d25afd386d42e05a676e164d6023e0c153b3c086f3962b273b6a93a89a6",
+  "input_sha256": "9d281639bdfbf721939f679a26793db0ebdc4683ffe73fba7d894200ab167ce8",
+  "completed_utc": "2026-09-14T12:19:44.204841+00:00",
+  "worker_pid": 12004,
+  "worker_wall_seconds": 0.5929999999934807
+}

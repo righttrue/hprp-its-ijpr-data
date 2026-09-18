@@ -5,17 +5,13 @@ This repository contains the research data supporting the manuscript
 Synchronised Inter-Vehicle Transfers" submitted to the *International Journal
 of Production Research*.
 
-## Current manuscript evidence (14 September 2026)
+## Current manuscript evidence (18 September 2026)
 
-The current manuscript uses 25 random instances for the valid-inequality
-comparison, 30 random instances for the fixed-facility comparison, 250
-Augerat-coordinate-derived instances, and 195 Amazon/Ng-derived scenarios.
-The newly added raw records comprise 8,350 Augerat experiment runs and 390
-Amazon experiment runs. See
-[`docs/CURRENT_MANUSCRIPT_DATA_20260914.md`](docs/CURRENT_MANUSCRIPT_DATA_20260914.md)
-for exact inputs, protocols, raw records, summaries, and manuscript tables.
-Older evidence remains in the repository for provenance and should not be
-pooled with the current experiment cohorts.
+See [`docs/revision_20260918/README.md`](docs/revision_20260918/README.md) for the
+current cohorts, exact input and run inventories, paper-label mapping, configuration
+verification and figure/table artifacts. This revision covers 4,081 distinct records
+and 372 inputs, including calibration data. Earlier evidence remains for provenance
+and must not be pooled with the current manuscript cohorts.
 
 ## Public release scope
 

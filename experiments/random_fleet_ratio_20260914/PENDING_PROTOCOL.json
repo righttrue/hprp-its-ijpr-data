@@ -1,0 +1,102 @@
+{
+  "id": "random_fleet_ratio_20260914",
+  "status": "COMPLETE_AND_REVALIDATED",
+  "user_requested_customer_counts": [
+    20,
+    30,
+    40,
+    50
+  ],
+  "user_requested_main_sub_ratios": [
+    "1:1",
+    "1:2",
+    "2:1"
+  ],
+  "total_fleet": 6,
+  "configurations": [
+    {
+      "ratio": "1:1",
+      "main": 3,
+      "sub": 3
+    },
+    {
+      "ratio": "1:2",
+      "main": 2,
+      "sub": 4
+    },
+    {
+      "ratio": "2:1",
+      "main": 4,
+      "sub": 2
+    }
+  ],
+  "candidate_rule": "ceil(n/5)",
+  "fleet_constraints": "1<=M<=D, 1<=S<=D; each <=floor(n/2). Equality and M>S explicitly included in this experiment.",
+  "base_instances_per_size": 5,
+  "base_instances": 20,
+  "planned_inputs": 60,
+  "processing_mean": 25,
+  "processing_sd": 2.5,
+  "paired_factors": [
+    "customer coordinates",
+    "depot",
+    "candidate coordinates",
+    "candidate count",
+    "per-order stage processing times"
+  ],
+  "lns_search_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seconds_per_run": 60,
+  "planned_lns_runs": 300,
+  "planned_milp_runs": 0,
+  "threads_per_run": 1,
+  "max_workers": 20,
+  "cross_experiment_overlap": true,
+  "queue_after": [
+    "fixed_mobile_mean25_20260914",
+    "random_milp_lns_extension_20260914",
+    "augerat_radial_placement_20260914"
+  ],
+  "primary_comparison": "Paired seed-mean makespan relative to M:S=1:1, by customer count",
+  "interpretation_scope": "Allocation of a fixed total fleet across production stages and delivery roles; not the effect of adding vehicles",
+  "new_inputs_generated": 36,
+  "new_optimization_runs": 0,
+  "design_revision": "shared-data-reuse-v1",
+  "master_plan": "experiments/shared_data_reuse_20260914/PLAN_KO.md",
+  "base_source": "data/instances/sequential_c5_50_dceil5_subgtmain_v2",
+  "data_seeds_per_size": [
+    500,
+    501,
+    502,
+    503,
+    504
+  ],
+  "shared_milp_comparison_inputs": 24,
+  "shared_lns_runs": 120,
+  "additional_lns_runs_at_fleet_stage": 180,
+  "base_manifest": "experiments/shared_data_reuse_20260914/RANDOM_BASE_MANIFEST.json",
+  "shared_cell_plan": "experiments/shared_data_reuse_20260914/RANDOM_SHARED_CELL_PLAN.json",
+  "original_fleet_objectives_reused": false,
+  "shared_lns_status": "COMPLETE_AND_REVALIDATED",
+  "shared_lns_result_manifest": "analysis/random_shared24_milp_lns_20260915/RECORD_MANIFEST.json",
+  "shared_input_manifest": "experiments/random_milp_lns_extension_20260914/SHARED24_INPUT_MANIFEST.json",
+  "shared_lns_completed": 120,
+  "remaining_lns_runs": 0,
+  "total_inputs_available": 60,
+  "input_manifest": "experiments/random_fleet_ratio_20260914/INPUT_MANIFEST.json",
+  "preparation_audit": "experiments/random_fleet_ratio_20260914/PREPARATION_AUDIT.json",
+  "reused_record_manifest": "experiments/random_fleet_ratio_20260914/REUSED_LNS_RECORDS.json",
+  "execution_results": "results/random_fleet_ratio_additional_20260915",
+  "started_utc": "2026-09-15T01:39:04.596495+00:00",
+  "pid": 37744,
+  "process_create_time": 1789436344.0005083,
+  "execution_protocol_hash": "c247407e3487c9cf2d53e8d50a64dad776e84d7643cabd143d8813dc746ae16e",
+  "additional_lns_completed": 180,
+  "total_lns_validated": 300,
+  "validation_summary": "analysis/random_fleet_ratio_20260915/VALIDATION_SUMMARY.json"
+}

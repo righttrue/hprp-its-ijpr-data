@@ -1,0 +1,66 @@
+{
+  "id": "fixed_mobile_mean50_20260915",
+  "status": "RUNNING_CURRENT_VERSION_MOBILE",
+  "created_utc": "2026-09-15T01:11:03.633045+00:00",
+  "authorization": "User requested adding fixed/mobile comparison at mean production time 50; preserve prior maximum-data-reuse and sequential execution instructions.",
+  "queue_after": "random_fleet_ratio_20260914",
+  "pairs": 30,
+  "customer_counts": [
+    5,
+    7,
+    10
+  ],
+  "instances_per_size": 10,
+  "data_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "processing_mean": 50,
+  "processing_sd": 5,
+  "mobile_resources": {
+    "main": 2,
+    "sub": 2,
+    "candidates": 3
+  },
+  "fixed_resources": {
+    "stage1_machines": 2,
+    "stage2_machines": 2,
+    "delivery_vehicles": 4
+  },
+  "target_result_records": 60,
+  "existing_candidate_records": 60,
+  "existing_candidates_hash_check": "PASS",
+  "existing_results_accepted_for_current_protocol": 30,
+  "new_solves_required": 30,
+  "new_solves_upper_bound": 60,
+  "new_optimization_runs": 0,
+  "solve_settings": {
+    "seconds": 3600,
+    "threads": 1,
+    "max_workers": 20,
+    "seed_rule": "data_seed",
+    "warm_start": false,
+    "cross_experiment_parallel": false
+  },
+  "reuse_rule": "Before accepting existing results, inspect input/model/solver dependencies, protocol, runtime and schedule feasibility against the matched mean25 comparison. Record explicit accept/reject reasons. Reuse compatible successful results; run only absent or incompatible result keys. Retain valid time-limit results, never retry solely for an unresolved comparison.",
+  "analysis": "Use validated feasible upper bounds and opposing lower bounds to classify mobile lower, fixed lower, unresolved. Preserve all30pairs. Compare means25and50 on matched original layouts, separately report execution batches.",
+  "numerical_repair_policy": "Inspect existing incomplete numerical-repair record and preserve it. Do not automatically restart its crashed job; independently document whether the original completed comparison receipt is usable.",
+  "input_manifest": "INPUT_MANIFEST.json",
+  "existing_record_manifest": "EXISTING_RECORD_CANDIDATES.json",
+  "reused_fixed_records": 30,
+  "rejected_historical_mobile_records": 30,
+  "reuse_audit": "experiments/fixed_mobile_mean50_20260915/REUSE_AUDIT.json",
+  "execution_results": "results/fixed_mobile_mean50_20260915",
+  "pid": 34920,
+  "process_create_time": 1789437334.4867065,
+  "started_utc": "2026-09-15T01:55:35.020052+00:00",
+  "execution_protocol_hash": "2b7bbfa06372f505887967d3d9a125e6dad758ac264f3078402b7a9d252dd840"
+}

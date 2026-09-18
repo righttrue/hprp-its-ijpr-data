@@ -1,0 +1,34 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpost}{3pt}
+\begin{longtable}{@{}p{.14\linewidth}>{\raggedright\arraybackslash}p{\dimexpr.86\linewidth-2\tabcolsep\relax}@{}}
+\caption*{\parbox{\linewidth}{\footnotesize\textbf{Table~\thetable.} Decision variables of the \HPRP.}}\label{tab:variables}\\
+\toprule
+Variable & Definition \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\textbf{Table~\thetable.} Continued.}\\
+\toprule
+Variable & Definition \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{\footnotesize Continued on next page.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$x_{ij}^m$ & 1 if main vehicle $m$ traverses $(i,j)\in A^M$; 0 otherwise. \\
+$x_{ij}^s$ & 1 if sub vehicle $s$ traverses $(i,j)\in A^S$; 0 otherwise. \\
+$\psi_{dc}^{ms}$ & 1 if order $c$ is transferred from main vehicle $m$ to sub vehicle $s$ at node $d$; 0 otherwise. \\
+$y_{cc'}^k$ & 1 if order $c$ precedes $c'$ on vehicle $k$, and 0 if $c'$ precedes $c$, when both orders are assigned to $k$; arbitrary otherwise, for $c<c'$. \\
+$a_i^k$ & Arrival time of vehicle $k$ at a visited node or the return depot $o'$. \\
+$\ell_i^k$ & Departure time of vehicle $k$ at a transfer or customer node; departure from $o$ is the constant zero. \\
+$v_c^k,u_c^k$ & Start and completion times of the operation for order $c$ on vehicle $k$. \\
+$t_c$ & Transfer time of order $c$. \\
+$T_{\max}$ & Fleet makespan. \\
+\end{longtable}
+\endgroup

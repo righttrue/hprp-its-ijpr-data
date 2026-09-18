@@ -1,3 +1,7 @@
+# Current revision: 18 September 2026
+
+Use [the revision index](revision_20260918/README.md) and its inventories for the current paper. The map below is historical.
+
 # Paper-to-artifact map
 
 This map links the manuscript's computational claims to public evidence. Paths

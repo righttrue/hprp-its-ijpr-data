@@ -1,0 +1,450 @@
+{
+  "method": "lns",
+  "objective": 262.92845677892336,
+  "valid": true,
+  "status": "feasible",
+  "solver_version": "hprp-its-bit-lns-1.0.0",
+  "search_config": {
+    "iterations": 1000000000,
+    "time_limit": 60,
+    "seed": 0,
+    "min_remove_fraction": 0.1,
+    "max_remove_fraction": 0.35,
+    "initial_worse_fraction": 0.05,
+    "initial_acceptance_probability": 0.5,
+    "final_temperature_ratio": 0.001,
+    "local_search_passes": 1,
+    "local_search_first_improvement": true,
+    "local_search_policy": "improving_best",
+    "activation_probability": 0.15,
+    "d_relocate_probability": 0.1,
+    "repair_noise": 0.1,
+    "verbose_interval": 0,
+    "assert_role_boundaries": true,
+    "deactivation_probability": 0.15
+  },
+  "iterations": 131419,
+  "elapsed": 60.00027030002093,
+  "worker_wall_seconds": 60.01600000000326,
+  "deadline_overrun_seconds": 0.00027030002092942595,
+  "history": [
+    [
+      0,
+      321.3870021960216,
+      321.3870021960216
+    ],
+    [
+      10,
+      292.3568055872452,
+      292.3568055872452
+    ],
+    [
+      13,
+      275.2938280780902,
+      275.2938280780902
+    ],
+    [
+      14,
+      262.92845677892336,
+      262.92845677892336
+    ]
+  ],
+  "telemetry": {
+    "framework": "bidirectional D activation/deactivation -> assignment-only ALNS -> feasibility projection -> conditional order-only LS -> SA",
+    "operators": {
+      "assignment_destroy": {
+        "calls": 131419,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 285474,
+        "evaluated": 0,
+        "seconds": 0.31745081016561016
+      },
+      "assignment_regret2_repair": {
+        "calls": 131419,
+        "changed": 54775,
+        "accepted": 76026,
+        "new_best": 3,
+        "generated": 285474,
+        "evaluated": 0,
+        "seconds": 6.25898890721146
+      },
+      "assignment_projection": {
+        "calls": 131419,
+        "changed": 0,
+        "accepted": 0,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 6.60017099743709
+      },
+      "activate_d": {
+        "calls": 287,
+        "changed": 287,
+        "accepted": 161,
+        "new_best": 1,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.005587899882812053
+      },
+      "relocate_d_ownership": {
+        "calls": 13229,
+        "changed": 6598,
+        "accepted": 125,
+        "new_best": 0,
+        "generated": 0,
+        "evaluated": 0,
+        "seconds": 0.5434940994600765
+      },
+      "route_order_relocate": {
+        "calls": 4,
+        "changed": 1,
+        "accepted": 1,
+        "new_best": 0,
+        "generated": 83,
+        "evaluated": 83,
+        "seconds": 0.028574600000865757
+      },
+      "deactivate_d": {
+        "calls": 19620,
+        "changed": 19376,
+        "accepted": 160,
+        "new_best": 0,
+        "generated": 58202,
+        "evaluated": 0,
+        "seconds": 0.23834359919419512
+      }
+    },
+    "dag_evaluations": 131503,
+    "accepted": 76026,
+    "improving_accepted": 1529,
+    "rejected": 55393,
+    "acceptance_rate": 0.5785008256036037,
+    "assignment_values_changed": 96553,
+    "initial_active_d": [
+      "d1"
+    ],
+    "best_active_d": [
+      "d0",
+      "d1"
+    ],
+    "final_current_active_d": [
+      "d0",
+      "d1"
+    ],
+    "minimum_accepted_active_d_count": 1,
+    "maximum_accepted_active_d_count": 2,
+    "initial_construction_attempts": 1,
+    "initial_construction_seed": 0,
+    "config": {
+      "iterations": 1000000000,
+      "time_limit": 60,
+      "seed": 0,
+      "min_remove_fraction": 0.1,
+      "max_remove_fraction": 0.35,
+      "initial_worse_fraction": 0.05,
+      "initial_acceptance_probability": 0.5,
+      "final_temperature_ratio": 0.001,
+      "local_search_passes": 1,
+      "local_search_first_improvement": true,
+      "local_search_policy": "improving_best",
+      "activation_probability": 0.15,
+      "d_relocate_probability": 0.1,
+      "repair_noise": 0.1,
+      "verbose_interval": 0,
+      "assert_role_boundaries": true,
+      "deactivation_probability": 0.15
+    },
+    "construction_objective": 321.3870021960216,
+    "initial_ls_objective": 321.3870021960216,
+    "role_boundary_assertions": true
+  },
+  "best_solution": {
+    "objective": 262.92845677892336,
+    "main_routes": {
+      "m0": [
+        "d1",
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c4",
+        "c2"
+      ],
+      "s1": [
+        "d1",
+        "c0",
+        "c3",
+        "c1",
+        "c5"
+      ]
+    },
+    "assigned_d": {
+      "c0": "d1",
+      "c4": "d0",
+      "c1": "d1",
+      "c3": "d1",
+      "c5": "d1",
+      "c2": "d0"
+    },
+    "unused_d": [],
+    "main_production": {
+      "m0": [
+        "c0",
+        "c3",
+        "c1",
+        "c5",
+        "c4",
+        "c2"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c4",
+        "c2"
+      ],
+      "s1": [
+        "c0",
+        "c3",
+        "c1",
+        "c5"
+      ]
+    }
+  },
+  "solution": {
+    "main_routes": {
+      "m0": [
+        "d1",
+        "d0"
+      ]
+    },
+    "sub_routes": {
+      "s0": [
+        "d0",
+        "c4",
+        "c2"
+      ],
+      "s1": [
+        "d1",
+        "c0",
+        "c3",
+        "c1",
+        "c5"
+      ]
+    },
+    "main_production": {
+      "m0": [
+        "c0",
+        "c3",
+        "c1",
+        "c5",
+        "c4",
+        "c2"
+      ]
+    },
+    "sub_production": {
+      "s0": [
+        "c4",
+        "c2"
+      ],
+      "s1": [
+        "c0",
+        "c3",
+        "c1",
+        "c5"
+      ]
+    },
+    "assignments": {
+      "c0": {
+        "d": "d1",
+        "main": "m0",
+        "sub": "s1"
+      },
+      "c4": {
+        "d": "d0",
+        "main": "m0",
+        "sub": "s0"
+      },
+      "c1": {
+        "d": "d1",
+        "main": "m0",
+        "sub": "s1"
+      },
+      "c3": {
+        "d": "d1",
+        "main": "m0",
+        "sub": "s1"
+      },
+      "c5": {
+        "d": "d1",
+        "main": "m0",
+        "sub": "s1"
+      },
+      "c2": {
+        "d": "d0",
+        "main": "m0",
+        "sub": "s0"
+      }
+    }
+  },
+  "solution_validation": {
+    "valid": true,
+    "reason": "",
+    "objective": 262.92845677892336,
+    "event_times": {
+      "source": 0.0,
+      "main_depart|m0|o": 0.0,
+      "main_arrive|m0|d1": 91.2414379544733,
+      "main_depart|m0|d1": 111.0,
+      "main_arrive|m0|d0": 160.01020301937137,
+      "main_depart|m0|d0": 161.0,
+      "main_arrive|m0|op": 225.28841264178172,
+      "sub_depart|s0|o": 0.0,
+      "sub_arrive|s0|d0": 64.28841264178172,
+      "sub_depart|s0|d0": 161.0,
+      "sub_arrive|s0|c4": 197.40054944640258,
+      "sub_depart|s0|c4": 197.40054944640258,
+      "sub_arrive|s0|c2": 211.3289377235867,
+      "sub_depart|s0|c2": 211.3289377235867,
+      "sub_arrive|s0|op": 256.97978656564,
+      "sub_depart|s1|o": 0.0,
+      "sub_arrive|s1|d1": 91.2414379544733,
+      "sub_depart|s1|d1": 111.0,
+      "sub_arrive|s1|c0": 137.01922366251537,
+      "sub_depart|s1|c0": 137.01922366251537,
+      "sub_arrive|s1|c3": 185.86592262979462,
+      "sub_depart|s1|c3": 185.86592262979462,
+      "sub_arrive|s1|c1": 198.03144769039108,
+      "sub_depart|s1|c1": 198.03144769039108,
+      "sub_arrive|s1|c5": 209.07680870757832,
+      "sub_depart|s1|c5": 209.07680870757832,
+      "sub_arrive|s1|op": 262.92845677892336,
+      "main_prod_start|m0|c0": 0.0,
+      "main_prod_done|m0|c0": 27.0,
+      "main_prod_start|m0|c3": 27.0,
+      "main_prod_done|m0|c3": 57.0,
+      "main_prod_start|m0|c1": 57.0,
+      "main_prod_done|m0|c1": 82.0,
+      "main_prod_start|m0|c5": 82.0,
+      "main_prod_done|m0|c5": 111.0,
+      "main_prod_start|m0|c4": 111.0,
+      "main_prod_done|m0|c4": 136.0,
+      "main_prod_start|m0|c2": 136.0,
+      "main_prod_done|m0|c2": 161.0,
+      "sub_prod_start|s0|c4": 160.01020301937137,
+      "sub_prod_done|s0|c4": 186.01020301937137,
+      "sub_prod_start|s0|c2": 186.01020301937137,
+      "sub_prod_done|s0|c2": 211.01020301937137,
+      "sub_prod_start|s1|c0": 91.2414379544733,
+      "sub_prod_done|s1|c0": 114.2414379544733,
+      "sub_prod_start|s1|c3": 114.2414379544733,
+      "sub_prod_done|s1|c3": 140.2414379544733,
+      "sub_prod_start|s1|c1": 140.2414379544733,
+      "sub_prod_done|s1|c1": 165.2414379544733,
+      "sub_prod_start|s1|c5": 165.2414379544733,
+      "sub_prod_done|s1|c5": 190.2414379544733,
+      "handoff|c0": 91.2414379544733,
+      "handoff|c1": 91.2414379544733,
+      "handoff|c2": 161.0,
+      "handoff|c3": 91.2414379544733,
+      "handoff|c4": 160.01020301937137,
+      "handoff|c5": 111.0
+    },
+    "customer_completion_times": {
+      "c0": 137.01922366251537,
+      "c1": 198.03144769039108,
+      "c2": 211.3289377235867,
+      "c3": 185.86592262979462,
+      "c4": 197.40054944640258,
+      "c5": 209.07680870757832
+    },
+    "first_customer_completion": 137.01922366251537,
+    "median_customer_completion": 197.71599856839683,
+    "p90_customer_completion": 210.2028732155825,
+    "last_customer_completion": 211.3289377235867,
+    "main_handover_waiting": 0.0,
+    "sub_handover_waiting": 212.19193978133464,
+    "overlap_minutes": 129.25164097384467,
+    "overlap_ratio": 0.8616776064922979,
+    "total_travel_time": 607.9781475564448
+  },
+  "independently_validated": true,
+  "schedule_metrics": {
+    "main": {
+      "travel_time": 204.5400536156264,
+      "visit_waiting_time": 20.748359026155327,
+      "production_time": 161.0,
+      "production_travel_overlap": 140.25164097384467,
+      "overlap_per_production": 0.8711282048064887,
+      "overlap_per_travel": 0.685692794612281,
+      "used_vehicles": 1,
+      "machine_idle_from_zero_to_return": 64.28841264178172
+    },
+    "sub": {
+      "travel_time": 403.43809394081836,
+      "visit_waiting_time": 116.47014940374498,
+      "production_time": 150.0,
+      "production_travel_overlap": 129.25164097384467,
+      "overlap_per_production": 0.8616776064922979,
+      "overlap_per_travel": 0.3203754006254179,
+      "used_vehicles": 2,
+      "machine_idle_from_zero_to_return": 369.90824334456335
+    },
+    "total": {
+      "production_time": 311.0,
+      "travel_time": 607.9781475564448,
+      "production_travel_overlap": 269.50328194768935,
+      "overlap_per_production": 0.8665700384170075,
+      "overlap_per_travel": 0.44327790896903674
+    },
+    "transfer_wait_per_order": {
+      "c0": {
+        "main": 0.0,
+        "sub": 0.0
+      },
+      "c4": {
+        "main": 0.0,
+        "sub": 95.72179037758966
+      },
+      "c1": {
+        "main": 0.0,
+        "sub": 0.0
+      },
+      "c3": {
+        "main": 0.0,
+        "sub": 0.0
+      },
+      "c5": {
+        "main": 19.758562045526702,
+        "sub": 19.758562045526702
+      },
+      "c2": {
+        "main": 0.9897969806286255,
+        "sub": 96.71158735821828
+      }
+    },
+    "active_transfer_count": 2,
+    "orders_per_transfer": {
+      "d0": 2,
+      "d1": 4
+    }
+  },
+  "validation_passed": true,
+  "execution_status": "COMPLETED",
+  "instance_id": "R_n6_m1_s2_mu25_seed500",
+  "instance_hash": "d5956407e6818508f528a4f59f10be7b8396b6e0b503de3c22dc604a8c0250d5",
+  "input_path": "data/instances/random_small_approved_20260915/R_n6_m1_s2_mu25_seed500.json",
+  "input_sha256": "2960fda2c8a3c115a7f3a8aa5e63fce53c99a271eb8fb7ed11c1a508e219176a",
+  "run_seed": 0,
+  "data_seed": 500,
+  "protocol_hash": "220e699f9fb6b59af0c11b4eb10929c7c8a6fe4d518c7fc09f938725a372b28c",
+  "purposes": [
+    "small_milp_lns"
+  ],
+  "worker_pid": 25572,
+  "started_utc": "2026-09-14T23:20:30.209356+00:00",
+  "completed_utc": "2026-09-14T23:21:30.226560+00:00"
+}

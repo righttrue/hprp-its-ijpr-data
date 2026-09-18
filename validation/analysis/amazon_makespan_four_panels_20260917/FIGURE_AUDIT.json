@@ -1,0 +1,249 @@
+{
+  "status": "PASS",
+  "source_summary_sha256": "c17754f188e6910dd5f8b63995c975be2359fb18b1fe442b839c76509750b35d",
+  "source_manifest_sha256": "5c93c9c20e98b28c27d6998a0a94a3f76ed66de1bb4122c6b0181c6ff4eb1968",
+  "lns_instance_means_checked": 195,
+  "lns_runs_checked": 1950,
+  "milp_records_checked_against_manifest": 195,
+  "memory_limit_records_hash_checked": 39,
+  "aggregation": "Each LNS observation is the mean of ten 60-second runs for one instance. Boxplots show distributions across instances, not across seeds. MILP uses one final feasible incumbent per instance.",
+  "plotted_customer_counts": [
+    5,
+    10,
+    25,
+    50
+  ],
+  "text_only_customer_count": 99,
+  "boxplot": "Q1-Q3 box, median line, mean diamond, whiskers to the most extreme values within 1.5 IQR of the quartiles, hollow-circle outliers. One panel per customer count, with explicitly labelled independent y-axis ranges.",
+  "box_statistics": [
+    {
+      "customers": 5,
+      "method": "LNS",
+      "count": 39,
+      "q1": 366.97,
+      "median": 386.83,
+      "q3": 420.72833333333335,
+      "mean": 395.32299145299146,
+      "whisker_low": 347.7816666666667,
+      "whisker_high": 467.83,
+      "outliers": []
+    },
+    {
+      "customers": 5,
+      "method": "MILP",
+      "count": 39,
+      "q1": 366.97,
+      "median": 386.83,
+      "q3": 419.8883333333334,
+      "mean": 394.99247863247865,
+      "whisker_low": 347.7816666666667,
+      "whisker_high": 467.83,
+      "outliers": []
+    },
+    {
+      "customers": 10,
+      "method": "LNS",
+      "count": 39,
+      "q1": 494.04583333333335,
+      "median": 512.7546666666667,
+      "q3": 522.5541666666667,
+      "mean": 509.7305341880342,
+      "whisker_low": 460.69166666666666,
+      "whisker_high": 560.7565,
+      "outliers": [
+        566.8611666666667
+      ]
+    },
+    {
+      "customers": 10,
+      "method": "MILP",
+      "count": 39,
+      "q1": 501.53499999999997,
+      "median": 515.9133333333333,
+      "q3": 524.5641666666667,
+      "mean": 514.6734188034188,
+      "whisker_low": 469.60333333333335,
+      "whisker_high": 556.1516666666666,
+      "outliers": [
+        571.8266666666667,
+        460.69166666666666,
+        580.5816666666667
+      ]
+    },
+    {
+      "customers": 25,
+      "method": "LNS",
+      "count": 39,
+      "q1": 635.3601666666666,
+      "median": 647.9733333333334,
+      "q3": 683.2615000000001,
+      "mean": 657.1035042735043,
+      "whisker_low": 619.0191666666667,
+      "whisker_high": 721.5486666666667,
+      "outliers": []
+    },
+    {
+      "customers": 25,
+      "method": "MILP",
+      "count": 39,
+      "q1": 697.95,
+      "median": 721.495,
+      "q3": 758.5658333333333,
+      "mean": 727.2038888888889,
+      "whisker_low": 645.4516666666667,
+      "whisker_high": 805.8716666666667,
+      "outliers": []
+    },
+    {
+      "customers": 50,
+      "method": "LNS",
+      "count": 39,
+      "q1": 688.8398333333333,
+      "median": 704.1501666666667,
+      "q3": 742.5321666666666,
+      "mean": 715.1182393162393,
+      "whisker_low": 677.1918333333333,
+      "whisker_high": 784.8325,
+      "outliers": []
+    },
+    {
+      "customers": 50,
+      "method": "MILP",
+      "count": 1,
+      "value": 1390.4266666666667
+    }
+  ],
+  "missing_incumbents": "Omitted, never zero or interpolated. The sole 50-customer MILP incumbent is an open square, not a box. All 99-customer results are excluded from the figure; the absence of MILP feasible solutions at that size is explained in the text.",
+  "annotations": "Panel customer count titles and labelled axes only; distribution definitions and sample counts in caption.",
+  "single_50_customer_instance": {
+    "instance_id": "amzng_r02_c050_t30",
+    "route_id": "RouteID_2b8df66d-fcd4-438e-931c-3b84b36a5c6b",
+    "customers": "50",
+    "temperature_c": "30",
+    "main": "4",
+    "sub": "6",
+    "transfer_candidates": "10",
+    "lns_runs": "10",
+    "lns_mean": "744.4998333333333",
+    "lns_median": "746.405",
+    "lns_sd": "21.934338579491126",
+    "lns_cv_pct": "2.946184484862136",
+    "lns_best_of10_600s_aggregate": "708.6066666666667",
+    "mean_iterations": "9037.2",
+    "mean_search_seconds": "60.00313839002047",
+    "milp_status": "time_limit_feasible",
+    "milp_upper": "1390.4266666666667",
+    "milp_lower": "584.6666666666728",
+    "analytic_lb0": "584.6666666666666",
+    "combined_lb": "584.6666666666728",
+    "mean_bound_gap_pct": "21.468529542987657",
+    "mean_optimum_relative_error_upper_bound_pct": "27.337485746862974",
+    "actual_mean_optimality_gap_pct": "",
+    "mean_improvement_over_milp_incumbent_pct": "46.455296695498745",
+    "mean_total_travel_time": "715.0745",
+    "mean_overlap_ratio": "0.050069080197643466"
+  },
+  "fleet_sizes_change_with_customers": true,
+  "new_optimisation_runs": 0,
+  "summary": [
+    {
+      "customers": 5,
+      "instances": 39,
+      "lns_runs": 390,
+      "main": 1,
+      "sub": 1,
+      "transfer_candidates": 1,
+      "lns_mean": 395.32299145299146,
+      "lns_min": 347.7816666666667,
+      "lns_max": 467.83,
+      "gurobi_feasible": 39,
+      "gurobi_mean_available": 394.99247863247865,
+      "gurobi_min_available": 347.7816666666667,
+      "gurobi_max_available": 467.83,
+      "lns_mean_on_gurobi_feasible": 395.32299145299146,
+      "milp_status_counts": {
+        "optimal": 39
+      }
+    },
+    {
+      "customers": 10,
+      "instances": 39,
+      "lns_runs": 390,
+      "main": 1,
+      "sub": 2,
+      "transfer_candidates": 2,
+      "lns_mean": 509.7305341880342,
+      "lns_min": 460.69166666666666,
+      "lns_max": 566.8611666666667,
+      "gurobi_feasible": 39,
+      "gurobi_mean_available": 514.6734188034188,
+      "gurobi_min_available": 460.69166666666666,
+      "gurobi_max_available": 580.5816666666667,
+      "lns_mean_on_gurobi_feasible": 509.7305341880342,
+      "milp_status_counts": {
+        "time_limit_feasible": 39
+      }
+    },
+    {
+      "customers": 25,
+      "instances": 39,
+      "lns_runs": 390,
+      "main": 2,
+      "sub": 3,
+      "transfer_candidates": 5,
+      "lns_mean": 657.1035042735043,
+      "lns_min": 619.0191666666667,
+      "lns_max": 721.5486666666667,
+      "gurobi_feasible": 39,
+      "gurobi_mean_available": 727.2038888888889,
+      "gurobi_min_available": 645.4516666666667,
+      "gurobi_max_available": 805.8716666666667,
+      "lns_mean_on_gurobi_feasible": 657.1035042735043,
+      "milp_status_counts": {
+        "time_limit_feasible": 39
+      }
+    },
+    {
+      "customers": 50,
+      "instances": 39,
+      "lns_runs": 390,
+      "main": 4,
+      "sub": 6,
+      "transfer_candidates": 10,
+      "lns_mean": 715.1182393162393,
+      "lns_min": 677.1918333333333,
+      "lns_max": 784.8325,
+      "gurobi_feasible": 1,
+      "gurobi_mean_available": 1390.4266666666667,
+      "gurobi_min_available": 1390.4266666666667,
+      "gurobi_max_available": 1390.4266666666667,
+      "lns_mean_on_gurobi_feasible": 744.4998333333333,
+      "milp_status_counts": {
+        "time_limit_no_solution": 38,
+        "time_limit_feasible": 1
+      }
+    },
+    {
+      "customers": 99,
+      "instances": 39,
+      "lns_runs": 390,
+      "main": 7,
+      "sub": 12,
+      "transfer_candidates": 20,
+      "lns_mean": 850.2795042735042,
+      "lns_min": 789.5278333333333,
+      "lns_max": 931.5378333333333,
+      "gurobi_feasible": 0,
+      "gurobi_mean_available": null,
+      "gurobi_min_available": null,
+      "gurobi_max_available": null,
+      "lns_mean_on_gurobi_feasible": null,
+      "milp_status_counts": {
+        "memory_limit_no_solution": 39
+      }
+    }
+  ],
+  "figure_sha256": {
+    "png": "7a5ac0d515408c804888df64857c50179ba94d03fe53b8e9d5b909f29e9329de"
+  }
+}

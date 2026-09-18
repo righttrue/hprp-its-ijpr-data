@@ -1,0 +1,58 @@
+{
+  "status": "WAITING_FOR_OTHER_EXPERIMENTS",
+  "authorization": "User requested 30 matched fixed/mobile pairs with mean processing time 25, to run only after other experiments finish.",
+  "source_pairs": 30,
+  "new_inputs": 30,
+  "planned_milp_solves": 60,
+  "customer_counts": [
+    5,
+    7,
+    10
+  ],
+  "instances_per_size": 10,
+  "data_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "processing_mean": 25,
+  "processing_sd": 2.5,
+  "processing_rule": "Regenerate original paired Normal(100,10) draws at scale 0.25 before half-up integer rounding; do not halve rounded mean-50 values.",
+  "spatial_pairing": "Customer and candidate coordinates, depot, Euclidean travel and fleets exactly match the original 30 mean-50 inputs.",
+  "mobile_resources": {
+    "main": 2,
+    "sub": 2,
+    "candidates": 3
+  },
+  "fixed_resources": {
+    "stage1_machines": 2,
+    "stage2_machines": 2,
+    "delivery_vehicles": 4
+  },
+  "solve_settings": {
+    "seconds": 3600,
+    "threads": 1,
+    "workers": 20,
+    "seed_rule": "data_seed",
+    "cross_experiment_parallel": false,
+    "mixed_milp_lns": false
+  },
+  "dependency": {
+    "known_runner": "experiments/coefficient_cv_20260914/run_cv.py",
+    "completion_marker": "results/coefficient_cv_20260914/COMPLETE.json",
+    "observed_pid": 31456,
+    "observed_process_creation_time": 1789385572.5567884,
+    "require_no_other_running_experiments": true
+  },
+  "generator_sha256": "531bfe3fba45eb937367dd9de5be51cf8b63b866cba58cb938cd56d63057c4af",
+  "manifest_sha256": "ca56aaeecb1d9abde7343d7228613beb9b8ef8580cfa8607eb1b1f30358a7100",
+  "analysis": "Keep all 30 pairs including time limits, failures, and unresolved cases. Certify direction only using independently validated feasible upper bounds and the opposing lower bound. Preserve mean-50 evidence; add a separate mean-25 block to the table only after completion and validation.",
+  "execution_note": "Inputs prepared only. Before starting, freeze solver/runner hashes, validate resource policy and a small correctness preflight, check existing compatible receipts to avoid duplicate solves, and confirm all other experiment processes have exited. No optimizer has been launched by prepare.py."
+}
