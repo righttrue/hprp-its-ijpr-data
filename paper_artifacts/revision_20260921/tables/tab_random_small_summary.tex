@@ -1,0 +1,39 @@
+\begin{table}
+  \tbl{Gurobi and LNS on small instances solved to optimality.}
+  {\begin{tabular}{@{}lrrrrrrr@{}}
+  \toprule
+  \multirow{2}{*}{Instance} & \multicolumn{3}{c}{Gurobi (MILP)} & \multicolumn{3}{c}{LNS} & \multirow{2}{*}{\shortstack{Mean gap to\\[-1pt]optimum (\%)}} \\
+  \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+   & Optimum & LB & Time (s) & Best & Mean & Time (s) & \\
+  \midrule
+  \texttt{R\_5\_m1\_s1\_25 (a)} & 335.89 & 335.89 & 0.14 & 335.89 & 335.89 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_5\_m1\_s1\_25 (b)} & 340.96 & 340.96 & 0.40 & 340.96 & 340.96 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_5\_m1\_s1\_25 (c)} & 402.22 & 402.22 & 0.31 & 402.22 & 402.22 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_5\_m1\_s1\_25 (d)} & 358.77 & 358.77 & 0.41 & 358.77 & 358.77 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_5\_m1\_s1\_25 (e)} & 334.84 & 334.84 & 0.40 & 334.84 & 334.84 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_5\_m1\_s1\_25 (f)} & 389.06 & 389.06 & 0.34 & 389.06 & 389.06 & 60$^{*}$ & 0.000 \\
+  \addlinespace[2pt]
+  \texttt{R\_6\_m1\_s2\_25 (a)} & 262.93 & 262.93 & 9.06 & 262.93 & 262.93 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_6\_m1\_s2\_25 (b)} & 301.73 & 301.71 & 14.51 & 301.73 & 301.73 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_6\_m1\_s2\_25 (c)} & 276.22 & 276.22 & 3.33 & 276.22 & 276.22 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_6\_m1\_s2\_25 (d)} & 263.80 & 263.80 & 5.20 & 263.80 & 263.80 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_6\_m1\_s2\_25 (e)} & 265.49 & 265.49 & 3.36 & 265.49 & 265.49 & 60$^{*}$ & 0.000 \\
+  \addlinespace[2pt]
+  \texttt{R\_7\_m1\_s2\_25 (a)} & 324.36 & 324.36 & 14.83 & 324.36 & 324.36 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_7\_m1\_s2\_25 (b)} & 304.76 & 304.76 & 108.75 & 304.76 & 304.76 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_7\_m1\_s2\_25 (c)} & 330.10 & 330.09 & 166.64 & 330.10 & 330.10 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_7\_m1\_s2\_25 (d)} & 343.48 & 343.45 & 65.57 & 343.48 & 343.49 & 60$^{*}$ & 0.003 \\
+  \texttt{R\_7\_m1\_s2\_25 (e)} & 338.60 & 338.60 & 34.71 & 338.69 & 338.69 & 60$^{*}$ & 0.026 \\
+  \addlinespace[2pt]
+  \texttt{R\_8\_m1\_s2\_25 (a)} & 326.81 & 326.78 & 2141.32 & 326.81 & 326.81 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_8\_m1\_s2\_25 (b)} & 355.94 & 355.91 & 1055.00 & 356.21 & 356.52 & 60$^{*}$ & 0.163 \\
+  \texttt{R\_8\_m1\_s2\_25 (c)} & 346.79 & 346.76 & 895.48 & 346.79 & 346.79 & 60$^{*}$ & 0.000 \\
+  \texttt{R\_8\_m1\_s2\_25 (d)} & 297.53 & 297.52 & 262.74 & 297.53 & 297.53 & 60$^{*}$ & 0.000 \\
+  \addlinespace[2pt]
+  \texttt{R\_9\_m1\_s2\_25 (a)} & 377.40 & 377.37 & 2603.56 & 377.40 & 381.26 & 60$^{*}$ & 1.024 \\
+  \texttt{R\_9\_m1\_s2\_25 (c)} & 368.27 & 368.24 & 1054.82 & 368.79 & 368.79 & 60$^{*}$ & 0.141 \\
+  \bottomrule
+  \end{tabular}}
+  \tabnote{Optimality is certified by Gurobi (OPTIMAL status) within solver tolerances. Makespans and final lower bounds (LB) are in model time units. LNS best and mean use five runs. Times are per run; $^{*}$ denotes a reached time limit. Mean gap is $100(\bar z_{\mathrm{LNS}}-z^*)/z^*$, where $z^*$ is the Gurobi optimum; positive values indicate higher LNS makespans. Gaps use unrounded values. The six five-customer instances are shared with Table~\ref{tab:random_milp_lns_instances}.}
+  \label{tab:random_small_summary}
+  \end{table}

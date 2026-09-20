@@ -1,66 +1,43 @@
 # HPRP-ITS research data
 
-This repository contains the research data supporting the manuscript
-"Integrated Planning of Two-Stage Mobile Production and Routing with
-Synchronised Inter-Vehicle Transfers" submitted to the *International Journal
-of Production Research*.
+Data supporting *Integrated Planning of Two-Stage Mobile Production and Routing
+with Synchronized Inter-Vehicle Transfers*.
 
-## Current manuscript evidence (18 September 2026)
+## Current manuscript: 21 September 2026
 
-See [`docs/revision_20260918/README.md`](docs/revision_20260918/README.md) for the
-current cohorts, exact input and run inventories, paper-label mapping, configuration
-verification and figure/table artifacts. This revision covers 4,081 distinct records
-and 372 inputs, including calibration data. Earlier evidence remains for provenance
-and must not be pooled with the current manuscript cohorts.
+**372 inputs · 4,081 unique computational records · 6 tables · 7 figures**
 
-## Public release scope
-
-The repository provides:
-
-- generated synthetic and literature-calibrated instances;
-- registered experiment protocols and immutable identifiers;
-- raw computational records and aggregate summaries;
-- validation evidence;
-- table and figure artifacts used in the manuscript; and
-- provenance, licences, source URLs, and checksums for third-party inputs.
-
-Source code, solver implementations, analysis programs, notebooks, executable
-binaries, and proprietary software are intentionally **not included** in this
-data-only release. Code may be released separately after author approval.
-
-## Repository layout
-
-| Path | Contents |
+| Data | Contents |
 |---|---|
-| `data/` | Instances, empirical-case inputs, provenance, and selection metadata |
-| `experiments/` | Registered protocols, configuration records, and experiment-level summaries |
-| `results/` | Raw computational records, aggregates, logs, and validation summaries |
-| `validation/` | Read-only validation evidence; executable audit programs are excluded |
-| `paper_artifacts/` | Tables and figures corresponding to the manuscript |
-| `docs/` | Data dictionary, provenance notes, availability statement, and artifact map |
-| `MANIFEST.sha256` | SHA-256 inventory of the public release |
+| Random instances | MILP/LNS comparison, valid inequalities, fixed/mobile production, fleet allocation and parameter selection |
+| Amazon-derived scenarios | 195 inputs combining 13 delivery networks, five customer sizes and three processing conditions |
 
-See [`docs/PAPER_TO_ARTIFACT_MAP.md`](docs/PAPER_TO_ARTIFACT_MAP.md) to trace
-manuscript claims to their supporting data and
-[`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) for field definitions.
+Start with the [current data index](docs/revision_20260921/README.md).
+It links each manuscript table/figure to exact inputs, raw results and checksums.
+The [preparation guide](docs/revision_20260921/DATA_PREPARATION.md) explains how the
+data were constructed; the [data dictionary](docs/DATA_DICTIONARY.md) defines fields.
 
-## Integrity
+## Files
 
-`MANIFEST.sha256` records a SHA-256 checksum for every released file other than
-the manifest itself. Text-file hashes use LF-normalised content so that they are
-stable across Windows and Linux checkouts.
+| Directory | Contents |
+|---|---|
+| `data/` | Input instances and source provenance |
+| `results/` | Saved computational records |
+| `experiments/` | Protocols and configurations |
+| `validation/` | Validation receipts and aggregate analysis data |
+| `paper_artifacts/revision_20260921/` | Current table fragments, figures and captions |
+| `docs/revision_20260921/` | Exact inventories, paper mapping and processing summaries |
 
-## Third-party material
+This is a **data-only** repository; source code and the full manuscript are not
+included. Historical cohorts, including Augerat, are retained for provenance but
+are not part of the current manuscript. Use the current inventories rather than
+pooling all files in the repository.
 
-Third-party printable geometries and proprietary software binaries are not
-redistributed. Item-level source URLs, attribution, licences, provenance, and
-checksums are retained where applicable. See
-[`docs/THIRD_PARTY_DATA.md`](docs/THIRD_PARTY_DATA.md).
+## Integrity and attribution
 
-## Licence and citation
+[MANIFEST.sha256](MANIFEST.sha256) inventories the repository files. Text checksums
+normalize line endings to LF; the current revision also has its own SHA256SUMS.
 
-Original contributions are licensed under
-[CC BY 4.0](LICENSE.md). Amazon-derived inputs retain the source dataset's
-CC BY-NC 4.0 terms; other third-party inputs remain subject to their original
-terms. Please cite the dataset using [`CITATION.cff`](CITATION.cff). A permanent
-archival DOI will be added after the versioned data release is deposited.
+Original contributions use [CC BY 4.0](LICENSE.md). Amazon-derived material retains
+CC BY-NC 4.0 terms; other third-party rights remain applicable. See
+[third-party sources](docs/THIRD_PARTY_DATA.md) and [CITATION.cff](CITATION.cff).

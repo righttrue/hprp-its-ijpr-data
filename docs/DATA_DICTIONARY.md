@@ -1,5 +1,7 @@
 # Data dictionary
 
+Current cohorts and exact counts are defined by the [21 September 2026 inventories](revision_20260921/README.md). Historical schemas remain documented below.
+
 ## Synthetic instance JSON
 
 The random and Augerat-coordinate-derived instance schema is version 4.
@@ -43,9 +45,10 @@ manifest is the authority for schema, file hashes, and suite construction.
 | `processing_time_main`, `processing_time_sub` | Ng-derived paired print and dissolution minutes assigned to synthetic orders |
 | `provenance` | Amazon source stops, assigned support-setting rows, and transfer-node selections |
 
-`data/amazon_ng_case/manifest.json` lists all 195 input hashes. The 390 result
-records are one MILP and one 60-second LNS run per input. Earlier valid runs
-carried into the final v5 workspace are not additional observations.
+`data/amazon_ng_case/manifest.json` lists all 195 input hashes. The current manuscript
+uses ten 60-second LNS runs and one MILP record per input: 1,950 LNS and 195 MILP
+records. The older one-LNS-per-input cohort remains historical; reused records must
+not be counted twice.
 
 ## Augerat-coordinate-derived instance JSON
 
